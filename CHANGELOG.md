@@ -6,6 +6,11 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ## [Unreleased]
 
+### Changed
+
+<!-- bcf-automation-changelog:1207503211:dependabot:451:5c0dabf70155cf61802d8740d383f8b2efc9339c86eabf6104e3b75c0837da42 -->
+- Automated dependency update `dependabot` from PR #451: `pydantic` from `==2.13.4` to `==2.14.4` (`pyproject.toml`, `requirements-governance.txt`).
+
 ## [2.3.16] - 2026-11-16
 
 ### Fixed
