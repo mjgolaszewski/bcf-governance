@@ -6,6 +6,10 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ## [Unreleased]
 
+### Added
+
+- Prepare optional, isolated observation of the exact current controller and its loaded runtime image; reject unsupported or mismatched subjects without substituting candidate code. Observation does not grant native-model approval or release authority.
+
 ## [2.3.16] - 2026-11-16
 
 ### Fixed
