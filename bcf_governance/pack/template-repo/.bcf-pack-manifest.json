@@ -546,7 +546,7 @@
     },
     "scripts/_bcf_runtime/bootstrap/ownership.py": {
       "operation": "copy",
-      "sha256": "443425d22bd41300c3991ff0082f2d31deef039b0a1c55ee5202b6ba3b2d3a2b"
+      "sha256": "1bec22cec6792494c324d6948bbcaec1f2f68e822a657efd0c907466c296fcc7"
     },
     "scripts/_bcf_runtime/break_glass_recovery.py": {
       "installation_scope": "self_authority",
@@ -626,6 +626,18 @@
       "operation": "copy",
       "sha256": "8e345b11f9fb7b38a0b3248bff9aa2d233710c2064c33bd8a49515e91400edc5"
     },
+    "scripts/_bcf_runtime/ci_controller_loaded_runtime_image.py": {
+      "operation": "copy",
+      "sha256": "bd52762934eda069c5b67bd007f8855dc656ae3caca51d4fa280f00a32d0e99a"
+    },
+    "scripts/_bcf_runtime/ci_controller_loaded_runtime_observer.py": {
+      "operation": "copy",
+      "sha256": "c09e57e881ef3d5abad6189b9e99b2e95d2e00e106766bae2b7281d16f901191"
+    },
+    "scripts/_bcf_runtime/ci_controller_loaded_runtime_parser.py": {
+      "operation": "copy",
+      "sha256": "44dbdee1aad79550b0425b3d73e8e7386c1fb002793a68570939c503192896f6"
+    },
     "scripts/_bcf_runtime/ci_controller_policy.py": {
       "operation": "copy",
       "sha256": "4bc070de4a88b734ab1bd2072e5ac8c98233a1b5eec953f8ebc80aeaad7a8042"
@@ -637,6 +649,10 @@
     "scripts/_bcf_runtime/ci_controller_provider.py": {
       "operation": "copy",
       "sha256": "b0c12316be627d6f60a5dff9539cc3d6a95694df1f5f5f50b65de9bb823ffec9"
+    },
+    "scripts/_bcf_runtime/ci_controller_runtime_observer.py": {
+      "operation": "copy",
+      "sha256": "20c2968e9b60d42b312cf6b3a0bfd9cc468280c50e76c34a241f1b765c7f460a"
     },
     "scripts/_bcf_runtime/ci_exact_main_truth.py": {
       "operation": "copy",
@@ -660,7 +676,7 @@
     },
     "scripts/_bcf_runtime/ci_github_artifacts.py": {
       "operation": "copy",
-      "sha256": "2319b81f464b56d07eca982c73f38806abd6e4a3443fcdef003558ee19a7461a"
+      "sha256": "c86e869fa7d3139f6898c2497d80e278d162575a486a1931b2471f70a96ec54b"
     },
     "scripts/_bcf_runtime/ci_github_authority.py": {
       "operation": "copy",
@@ -672,7 +688,7 @@
     },
     "scripts/_bcf_runtime/ci_github_bootstrap.py": {
       "operation": "copy",
-      "sha256": "91110efd73286c417c5fcfdf208bc6e6624d43cb9f210c43ceaecd0e32518e10"
+      "sha256": "30ccbed67eedfa8bd38b3caf1dabe43d43dda56d16b4fbd74bb12ed0c174633d"
     },
     "scripts/_bcf_runtime/ci_github_bundle.py": {
       "operation": "copy",
@@ -696,7 +712,7 @@
     },
     "scripts/_bcf_runtime/ci_github_commands.py": {
       "operation": "copy",
-      "sha256": "c3a29d8f958f8373f88ecfb6cf0415e6bd9107454ee6a3ad59439dcf4eef23bb"
+      "sha256": "f9c14ebd63e66c4bf33b0bb5019f4ab6cd8288ecfa5d0cbdc137dc01bd54de03"
     },
     "scripts/_bcf_runtime/ci_github_controller.py": {
       "operation": "copy",
@@ -956,7 +972,7 @@
     },
     "scripts/_bcf_runtime/dependency_assurance.py": {
       "operation": "copy",
-      "sha256": "a8591400aa5d65a22e5f7a25ac19f98f300417761233ff1668571c224143500c"
+      "sha256": "65d8341c3d8d8a43320edf5a7a5a506608dd3e72262732525b871e11e5e94176"
     },
     "scripts/_bcf_runtime/doctor_governance_pack.py": {
       "operation": "copy",
@@ -1005,6 +1021,14 @@
     "scripts/_bcf_runtime/evidence_planning.py": {
       "operation": "copy",
       "sha256": "c141623cd8b450739b81883c754a15e12cd8116e1cc1cdfc370fec041c559054"
+    },
+    "scripts/_bcf_runtime/evidence_process_environment.py": {
+      "operation": "copy",
+      "sha256": "62316bd2b3ed7f5684138559d15783eeb692ddf9b72f2aa0e2d696d639fb060d"
+    },
+    "scripts/_bcf_runtime/evidence_process_supervisor.py": {
+      "operation": "copy",
+      "sha256": "9982b9f210f6a478a6fc202545a8738456d9d8ee902d386a6cdbe3ba71fe8bb9"
     },
     "scripts/_bcf_runtime/evidence_reuse_attestations.py": {
       "operation": "copy",
@@ -1402,6 +1426,22 @@
       "operation": "copy",
       "sha256": "0a0606ba63715f58ff364d3f53e54cd735d849e98e0bdf2eb743b1cf58d75335"
     },
+    "scripts/_bcf_runtime/native_archive_subject.py": {
+      "operation": "copy",
+      "sha256": "dac1b2c2748a4f13b9642baeb739f19b00fb2eabaf4ff96a82f133f70c79c1be"
+    },
+    "scripts/_bcf_runtime/native_elf_dependencies.py": {
+      "operation": "copy",
+      "sha256": "c733bab9356da8653657757bff37230cf61528c90dd9ada8da95901c71bfe46f"
+    },
+    "scripts/_bcf_runtime/native_image_files.py": {
+      "operation": "copy",
+      "sha256": "f2e76051319bd8ac4f34695197b296a09c1bb751934a8a44a1b0c21020484221"
+    },
+    "scripts/_bcf_runtime/native_loader_closure.py": {
+      "operation": "copy",
+      "sha256": "d90df50cf464dbab6e7051393fd385c8a8c127c3213ac6311eb3c95cbdd97b68"
+    },
     "scripts/_bcf_runtime/negative_control_execution.py": {
       "operation": "copy",
       "sha256": "e37104807632197bc765a3dd99aa59f3201b7c30b54d23440b10512d888b306e"
@@ -1745,7 +1785,7 @@
     },
     "scripts/_bcf_runtime/semantic_yaml.py": {
       "operation": "copy",
-      "sha256": "6ed5c56b2486a8c645c242fd1934d4ce5499d55465c3874806091369fbf850d4"
+      "sha256": "55558e4fedca2f8c2c243c68efc14bc807d23740b31c6d32ba96cbe68188f925"
     },
     "scripts/_bcf_runtime/test_duration_observations.py": {
       "operation": "copy",
@@ -1973,11 +2013,6 @@
     ],
     "scripts/_bcf_runtime/ci_prospective_telemetry.py": [
       "7bb6d555ab073f37b279acf663602911edce5611688eb2e75228f646f223f6f3"
-    ],
-    "scripts/_bcf_runtime/evidence_process_supervisor.py": [
-      "71fd1f0627f2556feeaf7cd9c39f7a8c36d2089d3ac4956446abaee78d9b796f",
-      "7e387bccfd47ffef1f7d77cf1b4cb5dd200b64d082ca30e275e53a20b9ce3e0b",
-      "8d1c44e8062b34189096e00eaaf93ecb3947b634cbc7fbf4d5d516207d4cffcb"
     ],
     "scripts/_bcf_runtime/exception_messages.py": [
       "1ef22b52cd096a63d2c956bc41c492fc07cb2a05611178f977fd92fd8578fc67"

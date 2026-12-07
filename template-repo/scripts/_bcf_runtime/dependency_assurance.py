@@ -14,6 +14,10 @@ from typing import Any
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
+from .native_archive_subject import native_archive_subject as native_archive_subject
+from .native_image_files import native_archive_file_population as native_archive_file_population
+from .native_loader_closure import native_archive_loader_closure as native_archive_loader_closure
+
 
 class DependencyAssuranceError(ValueError):
     """Raised when exact dependency assurance cannot be constructed."""
@@ -205,3 +209,19 @@ def cyclonedx_sbom(inventory: InstalledDependencyInventory) -> dict[str, Any]:
         "components": list(inventory.components),
         "dependencies": list(inventory.dependencies),
     }
+
+
+def _native_scan_json(raw: bytes) -> dict[str, Any]:
+    """Decode one unambiguous JSON document without accepting hidden fields."""
+    def mapping(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate native scan JSON field")
+            result[key] = value
+        return result
+    value = json.loads(raw, object_pairs_hook=mapping,
+                       parse_constant=lambda value: (_ for _ in ()).throw(ValueError("nonfinite native JSON")))
+    if not isinstance(value, dict):
+        raise ValueError("native scan JSON must be an object")
+    return value
