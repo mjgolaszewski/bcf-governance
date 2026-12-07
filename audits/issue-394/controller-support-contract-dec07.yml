@@ -3,7 +3,7 @@ authority: false
 owner: home:bcf-394-release-train-terminal:bcf-394-sentinel
 bounded_scope: maintained controller observation support, source copied from retained qualified2.5implementation; no model
   approval or release
-active_checkout: /docker/bcf-394-release-train-terminal
+active_checkout: declared-checkout
 active_branch: feat/394-controller-support
 official_remote: https://github.com/mjgolaszewski/bcf-governance.git
 base_commit: d180a5c6fd85f3c012a75b4ada9322ddd1a0b008

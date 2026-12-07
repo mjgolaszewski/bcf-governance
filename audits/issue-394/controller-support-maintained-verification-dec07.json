@@ -14,79 +14,79 @@
     "reason": "same exact clean source/test/dependency subject; only omitted declared build inputs repaired in fixture",
     "inputs": [
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/subject.json",
+        "path": "owner-stage/controller-support-maintained-final-20261207/subject.json",
         "sha256": "795b0c27e117394948e3e4460ae49f81f105a2d26cc91f100fdb8e8df250792d",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/production-inputs.json",
+        "path": "owner-stage/controller-support-maintained-final-20261207/production-inputs.json",
         "sha256": "bdc4252697618392e0427943593e066e53210202ecca5a1d46e0e2ddb48b80a4",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/source.xml",
+        "path": "owner-stage/controller-support-maintained-final-20261207/source.xml",
         "sha256": "1f17c41115097d00a08984bf687756144b509fb09043c294ea287e599b4af95a",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/source.stdout",
+        "path": "owner-stage/controller-support-maintained-final-20261207/source.stdout",
         "sha256": "d68d41c640d1a49ac98e2df055622b15269d8e77b66e2365b6487b204229f7dc",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/source.stderr",
+        "path": "owner-stage/controller-support-maintained-final-20261207/source.stderr",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/architecture.xml",
+        "path": "owner-stage/controller-support-maintained-final-20261207/architecture.xml",
         "sha256": "932765ff9c8f0319b79075ecea7d835244c0ca7d02372ad90152e3ff40102de7",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/architecture.stdout",
+        "path": "owner-stage/controller-support-maintained-final-20261207/architecture.stdout",
         "sha256": "84a1198a5275372b3244a0014806b98f9d52a6e3791510df3cd5f92b7a113f1b",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/architecture.stderr",
+        "path": "owner-stage/controller-support-maintained-final-20261207/architecture.stderr",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/lint.stdout",
+        "path": "owner-stage/controller-support-maintained-final-20261207/lint.stdout",
         "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/lint.stderr",
+        "path": "owner-stage/controller-support-maintained-final-20261207/lint.stderr",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/typecheck.stdout",
+        "path": "owner-stage/controller-support-maintained-final-20261207/typecheck.stdout",
         "sha256": "ca16d6d1a06c6903f5407ba5268cb8b5eb5d8c7811b7532282916ec31807c328",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/typecheck.stderr",
+        "path": "owner-stage/controller-support-maintained-final-20261207/typecheck.stderr",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
       },
       {
-        "path": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/source-environment.stdout",
+        "path": "owner-stage/controller-support-maintained-final-20261207/source-environment.stdout",
         "sha256": "0c09b8e6e9d751107884f14940111a837e2f791c8be11f1a6be0ade36b87e893",
         "subject": "7037182d29dbd4aac800b6fed504b06d73ce9a82",
         "new_execution": false
@@ -102,7 +102,7 @@
   "installed_origin": {
     "package_files": 807,
     "all_exact": true,
-    "origin": "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/environment/lib/python3.12/site-packages/bcf_governance",
+    "origin": "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/environment/lib/python3.12/site-packages/bcf_governance",
     "authority": false
   },
   "architecture": {
@@ -115,13 +115,13 @@
     {
       "name": "build",
       "args": [
-        "/docker/bcf-394-release-train-terminal/.venv/bin/python",
+        "declared-checkout/.venv/bin/python",
         "-m",
         "build",
         "--wheel",
         "--no-isolation",
         "--outdir",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/dist"
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/dist"
       ],
       "returncode": 0,
       "seconds": 1.769267494790256
@@ -133,7 +133,7 @@
         "-m",
         "venv",
         "--without-pip",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/environment"
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/environment"
       ],
       "returncode": 0,
       "seconds": 0.06416559708304703
@@ -141,23 +141,23 @@
     {
       "name": "install-dependencies",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
-        "/docker/.staging/bcf-394-sentinel/installer-wheelhouse-input/pip-26.2.2-py3-none-any.whl/pip",
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
+        "owner-stage/installer-wheelhouse-input/pip-26.2.2-py3-none-any.whl/pip",
         "install",
         "--no-index",
         "--no-cache-dir",
         "--require-hashes",
         "--only-binary=:all:",
         "--find-links",
-        "/docker/.staging/bcf-394-sentinel/release-wheelhouse-input-xml-runtime/wheelhouse",
+        "owner-stage/release-wheelhouse-input-xml-runtime/wheelhouse",
         "--find-links",
-        "/docker/.staging/bcf-394-sentinel/main-integration-20261124-46950/verified-dev-wheelhouse",
+        "owner-stage/main-integration-20261124-46950/verified-dev-wheelhouse",
         "--find-links",
-        "/docker/.staging/bcf-394-sentinel/installer-wheelhouse-input",
+        "owner-stage/installer-wheelhouse-input",
         "--find-links",
-        "/docker/.staging/bcf-394-sentinel/main-integration-20261125-47553/typing-inputs",
+        "owner-stage/main-integration-20261125-47553/typing-inputs",
         "-r",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/requirements.lock"
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/requirements.lock"
       ],
       "returncode": 0,
       "seconds": 4.777018268126994
@@ -165,12 +165,12 @@
     {
       "name": "install-wheel",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
-        "/docker/.staging/bcf-394-sentinel/installer-wheelhouse-input/pip-26.2.2-py3-none-any.whl/pip",
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
+        "owner-stage/installer-wheelhouse-input/pip-26.2.2-py3-none-any.whl/pip",
         "install",
         "--no-index",
         "--no-deps",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/dist/bcf_governance-2.3.16-py3-none-any.whl"
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/dist/bcf_governance-2.3.16-py3-none-any.whl"
       ],
       "returncode": 0,
       "seconds": 3.4742479359265417
@@ -178,7 +178,7 @@
     {
       "name": "installed-pip-check",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
         "-m",
         "pip",
         "check"
@@ -189,10 +189,10 @@
     {
       "name": "installed-origin",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
         "-I",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/origin.py",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207"
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/origin.py",
+        "owner-stage/controller-support-maintained-build-input-repair-20261207"
       ],
       "returncode": 0,
       "seconds": 0.21561898291110992
@@ -200,7 +200,7 @@
     {
       "name": "installed-tests",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/python",
         "-m",
         "pytest",
         "-q",
@@ -224,8 +224,8 @@
         "tests/test_supervisor_result_contract.py",
         "tests/test_supervisor_control_duplicates.py",
         "tests/test_supervisor_request_family.py",
-        "--basetemp=/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed-temp",
-        "--junitxml=/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed.xml"
+        "--basetemp=owner-stage/controller-support-maintained-build-input-repair-20261207/installed-temp",
+        "--junitxml=owner-stage/controller-support-maintained-build-input-repair-20261207/installed.xml"
       ],
       "returncode": 0,
       "seconds": 16.48482928192243
@@ -233,7 +233,7 @@
     {
       "name": "installed-cli",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/bcf",
+        "owner-stage/controller-support-maintained-build-input-repair-20261207/installed/environment/bin/bcf",
         "ci",
         "--help"
       ],
@@ -245,9 +245,9 @@
     {
       "name": "identity-and-lint-repair",
       "args": [
-        "/docker/bcf-394-release-train-terminal/.venv/bin/python",
-        "/docker/.staging/bcf-394-sentinel/controller-support-identity-repair-dec07.py",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207"
+        "declared-checkout/.venv/bin/python",
+        "owner-stage/controller-support-identity-repair-dec07.py",
+        "owner-stage/controller-support-maintained-final-20261207"
       ],
       "returncode": 0,
       "seconds": 0.46673813788220286
@@ -255,7 +255,7 @@
     {
       "name": "source-environment",
       "args": [
-        "/docker/bcf-394-release-train-terminal/.venv/bin/python",
+        "declared-checkout/.venv/bin/python",
         "-I",
         "-c",
         "import sys,json,importlib.metadata;print(json.dumps(dict(python=sys.version,distributions={d.metadata[\"Name\"]:d.version for d in importlib.metadata.distributions()}),sort_keys=True))"
@@ -266,7 +266,7 @@
     {
       "name": "lint",
       "args": [
-        "/docker/bcf-394-release-train-terminal/.venv/bin/python",
+        "declared-checkout/.venv/bin/python",
         "-m",
         "ruff",
         "check",
@@ -310,7 +310,7 @@
     {
       "name": "typecheck",
       "args": [
-        "/docker/bcf-394-release-train-terminal/.venv/bin/python",
+        "declared-checkout/.venv/bin/python",
         "-m",
         "mypy",
         "bcf_governance/tooling/bootstrap/ownership.py",
@@ -336,7 +336,7 @@
     {
       "name": "architecture",
       "args": [
-        "/docker/bcf-394-release-train-terminal/.venv/bin/python",
+        "declared-checkout/.venv/bin/python",
         "-m",
         "pytest",
         "-q",
@@ -345,8 +345,8 @@
         "tests/test_self_governance_contracts.py",
         "-k",
         "production_modules_respect_self_governance_loc_cap or source_layout_maps_to_declared_package_layers or tooling_modules_map_to_exactly_one_context or packaged_code_does_not_import_public_wrapper_package or cli_and_source_wrappers_remain_thin",
-        "--basetemp=/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/architecture-temp",
-        "--junitxml=/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/architecture.xml"
+        "--basetemp=owner-stage/controller-support-maintained-final-20261207/architecture-temp",
+        "--junitxml=owner-stage/controller-support-maintained-final-20261207/architecture.xml"
       ],
       "returncode": 0,
       "seconds": 4.275573302991688
@@ -354,7 +354,7 @@
     {
       "name": "source",
       "args": [
-        "/docker/bcf-394-release-train-terminal/.venv/bin/python",
+        "declared-checkout/.venv/bin/python",
         "-m",
         "pytest",
         "-q",
@@ -378,8 +378,8 @@
         "tests/test_supervisor_result_contract.py",
         "tests/test_supervisor_control_duplicates.py",
         "tests/test_supervisor_request_family.py",
-        "--basetemp=/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/source-temp",
-        "--junitxml=/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/source.xml"
+        "--basetemp=owner-stage/controller-support-maintained-final-20261207/source-temp",
+        "--junitxml=owner-stage/controller-support-maintained-final-20261207/source.xml"
       ],
       "returncode": 0,
       "seconds": 16.35080997692421
@@ -387,13 +387,13 @@
     {
       "name": "build",
       "args": [
-        "/docker/bcf-394-release-train-terminal/.venv/bin/python",
+        "declared-checkout/.venv/bin/python",
         "-m",
         "build",
         "--wheel",
         "--no-isolation",
         "--outdir",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/dist"
+        "owner-stage/controller-support-maintained-final-20261207/dist"
       ],
       "returncode": 0,
       "seconds": 1.6184182078577578
@@ -405,7 +405,7 @@
         "-m",
         "venv",
         "--without-pip",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/installed/environment"
+        "owner-stage/controller-support-maintained-final-20261207/installed/environment"
       ],
       "returncode": 0,
       "seconds": 0.06420645699836314
@@ -413,23 +413,23 @@
     {
       "name": "install-dependencies",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/installed/environment/bin/python",
-        "/docker/.staging/bcf-394-sentinel/installer-wheelhouse-input/pip-26.2.2-py3-none-any.whl/pip",
+        "owner-stage/controller-support-maintained-final-20261207/installed/environment/bin/python",
+        "owner-stage/installer-wheelhouse-input/pip-26.2.2-py3-none-any.whl/pip",
         "install",
         "--no-index",
         "--no-cache-dir",
         "--require-hashes",
         "--only-binary=:all:",
         "--find-links",
-        "/docker/.staging/bcf-394-sentinel/release-wheelhouse-input-xml-runtime/wheelhouse",
+        "owner-stage/release-wheelhouse-input-xml-runtime/wheelhouse",
         "--find-links",
-        "/docker/.staging/bcf-394-sentinel/main-integration-20261124-46950/verified-dev-wheelhouse",
+        "owner-stage/main-integration-20261124-46950/verified-dev-wheelhouse",
         "--find-links",
-        "/docker/.staging/bcf-394-sentinel/installer-wheelhouse-input",
+        "owner-stage/installer-wheelhouse-input",
         "--find-links",
-        "/docker/.staging/bcf-394-sentinel/main-integration-20261125-47553/typing-inputs",
+        "owner-stage/main-integration-20261125-47553/typing-inputs",
         "-r",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/requirements.lock"
+        "owner-stage/controller-support-maintained-final-20261207/requirements.lock"
       ],
       "returncode": 0,
       "seconds": 4.729448929196224
@@ -437,12 +437,12 @@
     {
       "name": "install-wheel",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/installed/environment/bin/python",
-        "/docker/.staging/bcf-394-sentinel/installer-wheelhouse-input/pip-26.2.2-py3-none-any.whl/pip",
+        "owner-stage/controller-support-maintained-final-20261207/installed/environment/bin/python",
+        "owner-stage/installer-wheelhouse-input/pip-26.2.2-py3-none-any.whl/pip",
         "install",
         "--no-index",
         "--no-deps",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/dist/bcf_governance-2.3.16-py3-none-any.whl"
+        "owner-stage/controller-support-maintained-final-20261207/dist/bcf_governance-2.3.16-py3-none-any.whl"
       ],
       "returncode": 0,
       "seconds": 3.373833026038483
@@ -450,7 +450,7 @@
     {
       "name": "installed-pip-check",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/installed/environment/bin/python",
+        "owner-stage/controller-support-maintained-final-20261207/installed/environment/bin/python",
         "-m",
         "pip",
         "check"
@@ -461,10 +461,10 @@
     {
       "name": "installed-origin",
       "args": [
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/installed/environment/bin/python",
+        "owner-stage/controller-support-maintained-final-20261207/installed/environment/bin/python",
         "-I",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207/installed/origin.py",
-        "/docker/.staging/bcf-394-sentinel/controller-support-maintained-final-20261207"
+        "owner-stage/controller-support-maintained-final-20261207/installed/origin.py",
+        "owner-stage/controller-support-maintained-final-20261207"
       ],
       "returncode": 1,
       "seconds": 0.16569888801313937
@@ -478,12 +478,18 @@
   "preserved_full_2_5_source": "7634ec43388489f3ace0bca03a4eb480017c0c36",
   "native_model_qualified": false,
   "provider_admitted": false,
-  "raw_manifest_sha256": "0f97d75c7e76722be7e42acd60b0969e1c78cf855dd266a770349ac957e12299",
+  "raw_manifest_sha256": "61b2a8879d2053f0c85bee73bb5b51b0cb258111e3fbb5f124d012cd1a86b515",
   "limits": [
     "Separate424source/424freshinstalled actualcohorts on7037182; source16filemypy/5arch/lint reused after unchangedcode/testsubject, not fabricated singlerun",
     "807exactpackagefiles; first803wheel failure was omittedMANIFEST.in inbuildfixture, repaired bycompleteGitarchive. No sourcehiddenfile exclusion or package policy waiver",
     "16prod support modules and4nativecontextregistrations, defaultsandninecoordinate selection preserved; noncertifying observations only",
     "P32-P0-01..07 meanings preserved with incomplete maintainedstatuses;08support incompletependingcanonical/provider. Full2.5implementation/history remains7634, not currentmaintaineddelivery",
     "No provider/current-N native/model/frame/namespace qualification, no P32 or2.5release closure. HistoricalP31artifact exactd180proof stillrequirescanonical providerauthentication andhistorytransaction; originalN attempt1custody not replaced byattempt2"
-  ]
+  ],
+  "original_raw_manifest_sha256": "0f97d75c7e76722be7e42acd60b0969e1c78cf855dd266a770349ac957e12299",
+  "public_path_projection": {
+    "owner-stage": "owner-scoped staging root",
+    "declared-checkout": "declared active checkout",
+    "scope": "Only public path labels and displayed argv prefixes normalized; retained compressed raw bytes, original command outcomes and their hashes unchanged. Original projection preserved in owner custody."
+  }
 }
