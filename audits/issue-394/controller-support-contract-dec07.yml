@@ -251,3 +251,29 @@ deferred_full_2_5_wrapper_test_files:
   delivered: false
 test_scope_correction: Only two newly copied, non-maintained broader2.5lease/evidence-wrapper test files are deferred. Original2.5tests/history
   remain at7634ec43. No preexisting maintained test removed. Relevant support424controls retained.
+preserved_workitem_identity_checkpoint: 7634ec43388489f3ace0bca03a4eb480017c0c36
+current_dependency_dispositions:
+- path: audits/issue-394/evidence-xml-contract.json
+  available_on_maintained_subject: false
+  retained_source: 7634ec43388489f3ace0bca03a4eb480017c0c36:audits/issue-394/evidence-xml-contract.json
+  status: unresolved_current_availability
+  consequence: No fullfoundation/workitem/phase closure credit; only support08source/installed component qualification is
+    attempted
+- path: audits/issue-394/launcher-custody-contract.json
+  available_on_maintained_subject: false
+  retained_source: 7634ec43388489f3ace0bca03a4eb480017c0c36:audits/issue-394/launcher-custody-contract.json
+  status: unresolved_current_availability
+  consequence: No fullfoundation/workitem/phase closure credit; only support08source/installed component qualification is
+    attempted
+- path: audits/issue-394/submit-normalization-slice.yml
+  available_on_maintained_subject: false
+  retained_source: 7634ec43388489f3ace0bca03a4eb480017c0c36:audits/issue-394/submit-normalization-slice.yml
+  status: unresolved_current_availability
+  consequence: No fullfoundation/workitem/phase closure credit; only support08source/installed component qualification is
+    attempted
+- path: audits/issue-394/workplan.yml
+  available_on_maintained_subject: false
+  retained_source: 7634ec43388489f3ace0bca03a4eb480017c0c36:audits/issue-394/workplan.yml
+  status: unresolved_current_availability
+  consequence: No fullfoundation/workitem/phase closure credit; only support08source/installed component qualification is
+    attempted

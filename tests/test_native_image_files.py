@@ -139,7 +139,7 @@ def test_unmodelled_metadata_refuses(attribute, value):
         header = bytearray(raw)
         header[100:108] = b'0017777\0'
         header[148:156] = b'        '
-        header[148:156] = ('{:06o}\0 '.format(sum(header[:512]))).encode()
+        header[148:156] = (f'{sum(header[:512]):06o}\0 ').encode()
         raw = bytes(header)
     with tarfile.open(fileobj=io.BytesIO(raw), mode='r:') as archive:
         assert getattr(archive.next(), attribute) == value
@@ -175,7 +175,7 @@ def test_negative_device_number_refuses(offset):
     raw = bytearray(layer([('device', 'character_device', (5, 1))]))
     raw[offset:offset + 8] = b'\xff' * 8
     raw[148:156] = b'        '
-    raw[148:156] = ('{:06o}\0 '.format(sum(raw[:512]))).encode()
+    raw[148:156] = (f'{sum(raw[:512]):06o}\0 ').encode()
     with pytest.raises(owner.DependencyAssuranceError, match='native image file'):
         owner.native_archive_file_population(**raw_arguments([bytes(raw)]))
 
@@ -185,7 +185,7 @@ def test_oversize_device_number_refuses(offset):
     raw = bytearray(layer([('device', 'character_device', (5, 1))]))
     raw[offset:offset + 8] = b'\x80' + (2**32).to_bytes(7, 'big')
     raw[148:156] = b'        '
-    raw[148:156] = ('{:06o}\0 '.format(sum(raw[:512]))).encode()
+    raw[148:156] = (f'{sum(raw[:512]):06o}\0 ').encode()
     with pytest.raises(owner.DependencyAssuranceError, match='native image file'):
         owner.native_archive_file_population(**raw_arguments([bytes(raw)]))
 
@@ -195,7 +195,7 @@ def test_device_with_payload_bytes_refuses():
     raw[124:136] = b'00000000001\0'
     raw[512] = ord('x')
     raw[148:156] = b'        '
-    raw[148:156] = ('{:06o}\0 '.format(sum(raw[:512]))).encode()
+    raw[148:156] = (f'{sum(raw[:512]):06o}\0 ').encode()
     with pytest.raises(owner.DependencyAssuranceError, match='native image file'):
         owner.native_archive_file_population(**raw_arguments([bytes(raw)]))
 
@@ -246,7 +246,7 @@ def test_hardlink_metadata_change_cannot_mutate_shared_inode_implicitly():
     raw = bytearray(layer([('target', 'file', b'old'), ('alias', 'hardlink', 'target')]))
     raw[1024 + 100:1024 + 108] = b'0000600\0'
     raw[1024 + 148:1024 + 156] = b'        '
-    raw[1024 + 148:1024 + 156] = ('{:06o}\0 '.format(sum(raw[1024:1536]))).encode()
+    raw[1024 + 148:1024 + 156] = (f'{sum(raw[1024:1536]):06o}\0 ').encode()
     with pytest.raises(owner.DependencyAssuranceError, match='native image file'):
         owner.native_archive_file_population(**raw_arguments([bytes(raw)]))
 
