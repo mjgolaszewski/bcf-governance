@@ -238,7 +238,14 @@ def test_splinter_launcher_executes_oversized_and_exact_selectors(selector_launc
     assert not list((repo.parent / "owned-temporary").iterdir())
 
 
-@pytest.mark.parametrize("bad", ["", "a\nb", "a\rb", "a\0b", 7])
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "", "a\nb", "a\rb", "a\0b", 7,
+        "a\vb", "a\fb", "a\x1cb", "a\x1db", "a\x1eb", "a\x85b",
+        "a\u2028b", "a\u2029b",
+    ],
+)
 def test_splinter_launcher_rejects_ambiguous_selectors_before_allocation(
     selector_launcher, monkeypatch: pytest.MonkeyPatch, bad: object,
     capsys: pytest.CaptureFixture[str],
