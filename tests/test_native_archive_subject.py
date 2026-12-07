@@ -7,6 +7,7 @@ import tarfile
 from pathlib import Path
 
 import pytest
+
 from bcf_governance.tooling import dependency_assurance as owner
 
 ROOT = Path(__file__).resolve().parents[1]

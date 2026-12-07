@@ -13,6 +13,7 @@ from typing import Any
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
+
 from .native_archive_subject import native_archive_subject as native_archive_subject
 from .native_image_files import native_archive_file_population as native_archive_file_population
 from .native_loader_closure import native_archive_loader_closure as native_archive_loader_closure

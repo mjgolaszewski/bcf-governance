@@ -94,7 +94,7 @@ def native_command_is_bound() -> bool:
 
 
 @overload
-def run_admitted_command(command: Sequence[str], *, unbound_runner: Callable[..., _Result],
+def run_admitted_command(command: Sequence[str], *, unbound_runner: Callable[..., _Result],  # noqa: UP047 - retain published Python3.11 syntax
                          capture_output: Literal[True], text: Literal[True],
                          **kwargs: Any) -> _Result | subprocess.CompletedProcess[str]: ...
 
@@ -106,7 +106,7 @@ def run_admitted_command(command: Sequence[str], *, unbound_runner: None = None,
 
 
 @overload
-def run_admitted_command(command: Sequence[str], *, unbound_runner: Callable[..., _Result],
+def run_admitted_command(command: Sequence[str], *, unbound_runner: Callable[..., _Result],  # noqa: UP047 - retain published Python3.11 syntax
                          **kwargs: Any) -> _Result | _NativeResult: ...
 
 
