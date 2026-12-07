@@ -145,3 +145,113 @@ def test_self_test_splinters_use_distinct_worktrees_and_locked_toolchains() -> N
     assert 'Path(temporary.name) / f"pytest-{splinter_id}"' in source
     assert '".github/scripts/bootstrap_test_toolchain.py"' in source
     assert '"worktree", "remove", "--force",' in source
+
+
+@pytest.fixture
+def selector_launcher(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    import importlib.util
+    import subprocess
+    from types import SimpleNamespace
+
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location(
+        "selector_gate_fixture", root / ".github/scripts/run_self_governance_gate.py"
+    )
+    assert spec is not None and spec.loader is not None
+    gate = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    repo = tmp_path / "source"
+    repo.mkdir()
+    (repo / "pytest.ini").write_text(
+        "[pytest]\ndisable_test_id_escaping_and_forfeit_all_rights_to_community_support = True\n",
+        encoding="utf-8",
+    )
+    (repo / "test_selection.py").write_text(
+        "import pytest\n"
+        "def test_plain(): pass\n"
+        "@pytest.mark.parametrize('value', [1, 2], ids=['with space', 'café'])\n"
+        "def test_names(value): assert value in (1, 2)\n"
+        "@pytest.mark.parametrize('value', [1], ids=['x' * 262144])\n"
+        "def test_long(value): assert value == 1\n",
+        encoding="utf-8",
+    )
+    bootstrap = repo / ".github/scripts/bootstrap_test_toolchain.py"
+    bootstrap.parent.mkdir(parents=True)
+    bootstrap.write_text("# Isolated launcher fixture; no external toolchain allocation.\n")
+    policy = repo / "governance/gate-contracts.yml"
+    policy.parent.mkdir()
+    policy.write_text("gates: {}\n")
+    (repo / ".gitignore").write_text(".artifacts/\n")
+    for args in (
+        ["init", "--quiet"], ["config", "user.email", "fixture@example.invalid"],
+        ["config", "user.name", "Fixture"], ["add", "."],
+        ["commit", "--quiet", "-m", "exact selector fixture"],
+    ):
+        subprocess.run(["git", "-c", "core.hooksPath=/dev/null", *args], cwd=repo, check=True)
+    monkeypatch.setattr(gate, "REPO_ROOT", repo)
+    monkeypatch.setattr(gate, "GATE_CONTRACTS_PATH", policy)
+    monkeypatch.setattr(gate, "load_test_duration_observations", lambda _: {})
+    monkeypatch.setattr(gate, "toolchain_sha256", lambda *_: "c" * 64)
+    monkeypatch.setattr(gate.os, "cpu_count", lambda: 2)
+    monkeypatch.delenv("BCF_PRIOR_SPLINTER_PROOF_ROOT", raising=False)
+    for name, value in {
+        "GITHUB_REPOSITORY": "fixture/repo", "GITHUB_REPOSITORY_ID": "1",
+        "GITHUB_RUN_ID": "1", "GITHUB_RUN_ATTEMPT": "1", "GITHUB_JOB": "fixture",
+        "BCF_EVIDENCE_SHARD": "fixture",
+    }.items():
+        monkeypatch.setenv(name, value)
+    parent = allocate_execution_state(
+        repo,
+        {"execution_state": EXECUTION_STATE_POLICY, "runtime_root": ".artifacts/runtime",
+         "database": {"storage": "repository_bind_mount"}},
+        session_id="selector-fixture", workload_id="test", execution_id="positive",
+        invocation={},
+    )
+    for name, value in parent.environment().items():
+        monkeypatch.setenv(name, value)
+    temporary = tmp_path / "owned-temporary"
+    temporary.mkdir()
+    monkeypatch.setattr(gate.tempfile, "tempdir", str(temporary))
+    selectors = [
+        "test_selection.py::test_plain",
+        "test_selection.py::test_names[with space]",
+        "test_selection.py::test_names[café]",
+        "test_selection.py::test_long[" + "x" * 262144 + "]",
+    ]
+    nodes = {value.replace("test_selection.py", "test_selection", 1): value for value in selectors}
+    monkeypatch.setattr(
+        gate, "collect_selector_map", lambda *_, **__: SimpleNamespace(entries=nodes)
+    )
+    contract = {"splinter": {"algorithm": "stable_lpt_v1", "max_splinters": 1,
+                             "minimum_cpus": 1, "report": ".artifacts/test.partition.json"}}
+    try:
+        yield gate, repo, contract, nodes, selectors
+    finally:
+        retire_execution_state(parent)
+
+
+def test_splinter_launcher_executes_oversized_and_exact_selectors(selector_launcher) -> None:
+    gate, repo, contract, nodes, selectors = selector_launcher
+    junit = repo / ".artifacts/test.xml"
+    assert max(len(value.encode("utf-8")) for value in selectors) > 262144
+    assert gate._run_test_splinters("test", contract, junit) == 0
+    assert set(gate._junit_nodes(junit)) == set(nodes)
+    assert not list((repo.parent / "owned-temporary").iterdir())
+
+
+@pytest.mark.parametrize("bad", ["", "a\nb", "a\rb", "a\0b", 7])
+def test_splinter_launcher_rejects_ambiguous_selectors_before_allocation(
+    selector_launcher, monkeypatch: pytest.MonkeyPatch, bad: object,
+) -> None:
+    gate, repo, contract, nodes, _selectors = selector_launcher
+    nodes.clear()
+    nodes["test_selection::test_plain"] = bad
+
+    def refuse(*_args, **_kwargs):
+        pytest.fail("malformed selector reached allocation or toolchain work")
+
+    monkeypatch.setattr(gate, "toolchain_sha256", refuse)
+    monkeypatch.setattr(gate.tempfile, "TemporaryDirectory", refuse)
+    monkeypatch.setattr(gate, "allocate_child_execution_state", refuse)
+    with pytest.raises((SystemExit, ValueError), match="selector|inventory"):
+        gate._run_test_splinters("test", contract, repo / ".artifacts/test.xml")

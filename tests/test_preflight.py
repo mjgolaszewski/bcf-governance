@@ -1343,9 +1343,61 @@ def test_authored_phase_state_rejects_malformed_referenced_hotfix_before_work(
     tmp_path: Path,
 ) -> None:
     repo = tmp_path / "repo"
-    _copy_current_authored_phase_state(repo)
-    malformed = repo / "phases/phase-31-hotfix04.yml"
-    payload = yaml.safe_load(malformed.read_text(encoding="utf-8"))
+    active = _copy_current_authored_phase_state(repo)
+    ledger_path = repo / "plans/phase-ledger.yml"
+    ledger = yaml.safe_load(ledger_path.read_text(encoding="utf-8"))
+    records = [
+        *ledger["hotfix_lane"]["open_records"],
+        *ledger["hotfix_lane"]["remediation_history"],
+    ]
+    known_ids = {record["id"] for record in records}
+    phase_number = int(active["id"][1:])
+    hotfix_number = 1
+    while True:
+        hotfix_id = f"{active['id']}-HF{hotfix_number:02d}"
+        relative = f"phases/phase-{phase_number:02d}-hotfix{hotfix_number:02d}.yml"
+        malformed = repo / relative
+        if hotfix_id not in known_ids and not malformed.exists():
+            break
+        hotfix_number += 1
+    payload = yaml.safe_load(
+        (REPO_ROOT / "template-repo/phases/phase-NN-hotfixNN.yml").read_text(
+            encoding="utf-8"
+        )
+    )
+    payload["document"].update(
+        name=f"{hotfix_id} fixture hotfix",
+        id=f"fixture-{hotfix_id.lower()}",
+        generated_at_utc="2026-12-07T00:00:00Z",
+        path=relative,
+    )
+    payload["hotfix"].update(
+        id=hotfix_id,
+        mode="full",
+        related_phase_id=active["id"],
+        hotfix_number=hotfix_number,
+        summary="Synthetic referenced hotfix for authored-state admission",
+    )
+    payload["execution_evidence"]["planned_commands"] = [
+        "python3 scripts/validate_governance_yaml.py --repo-root ."
+    ]
+    payload["execution_evidence"]["notes"] = ["Valid fixture note"]
+    ledger["hotfix_lane"]["open_records"].append(
+        {
+            "id": hotfix_id,
+            "mode": "full",
+            "status": "active",
+            "triggered_by_commits": ["a" * 40],
+            "failing_workflows": ["fixture-governance"],
+            "root_cause": "Synthetic referenced hotfix fixture",
+            "remediated_in_phase": active["id"],
+            "hotfix_log": relative,
+            "canonical_artifacts": [str(active["plan"])],
+        }
+    )
+    ledger_path.write_text(yaml.safe_dump(ledger, sort_keys=False), encoding="utf-8")
+    malformed.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
+    validate_authored_phase_state(repo)
     payload["execution_evidence"]["notes"][0] = {"not": "a string"}
     malformed.write_text(yaml.safe_dump(payload, sort_keys=False), encoding="utf-8")
 
