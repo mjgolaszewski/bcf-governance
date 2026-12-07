@@ -178,11 +178,6 @@ source_packet:
   sha256: 7a0fd4c6a598eaaa455b35a07c4350b02dd04de75979673539dd4236f11c7b8f
   base_sha256: null
   delivered: false
-- path: tests/test_evidence_process_supervisor.py
-  retained: prepared-source--tests__test_evidence_process_supervisor.py.gz
-  sha256: 5564b8355449330549fa0fec58a4c6e5f33b6d626172e84e058bed09d6ac6aac
-  base_sha256: null
-  delivered: false
 - path: tests/test_native_archive_subject.py
   retained: prepared-source--tests__test_native_archive_subject.py.gz
   sha256: 90c1879ddbcbe17200231acb9a75e75f55a53e07bf2864134e3d582596c48af3
@@ -206,11 +201,6 @@ source_packet:
 - path: tests/test_native_image_pax.py
   retained: prepared-source--tests__test_native_image_pax.py.gz
   sha256: 702102fa1f675d4e0aea757cce4fd51b74fb64a362cb865f067cf4f4d39adfe0
-  base_sha256: null
-  delivered: false
-- path: tests/test_native_lease_custody.py
-  retained: prepared-source--tests__test_native_lease_custody.py.gz
-  sha256: dcac01217589b4b3fa4b44b007b970620069503f11e3525431bb2ad4e3885e27
   base_sha256: null
   delivered: false
 - path: tests/test_native_loader_closure.py
@@ -248,3 +238,16 @@ source_packet:
   sha256: 622e4eafe3c7e643bc48f074e6487ee378eab146c830bd281a31d5a12c5ba13d
   base_sha256: null
   delivered: false
+deferred_full_2_5_wrapper_test_files:
+- path: tests/test_evidence_process_supervisor.py
+  retained: prepared-source--tests__test_evidence_process_supervisor.py.gz
+  sha256: 5564b8355449330549fa0fec58a4c6e5f33b6d626172e84e058bed09d6ac6aac
+  base_sha256: null
+  delivered: false
+- path: tests/test_native_lease_custody.py
+  retained: prepared-source--tests__test_native_lease_custody.py.gz
+  sha256: dcac01217589b4b3fa4b44b007b970620069503f11e3525431bb2ad4e3885e27
+  base_sha256: null
+  delivered: false
+test_scope_correction: Only two newly copied, non-maintained broader2.5lease/evidence-wrapper test files are deferred. Original2.5tests/history
+  remain at7634ec43. No preexisting maintained test removed. Relevant support424controls retained.
