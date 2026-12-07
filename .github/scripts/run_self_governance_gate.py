@@ -162,7 +162,8 @@ def _run_test_splinters(
         if not isinstance(selectors, list) or not selectors or any(
             not isinstance(value, str)
             or not value
-            or any(separator in value for separator in ("\0", "\r", "\n"))
+            or "\0" in value
+            or str.splitlines(value) != [value]
             for value in selectors
         ):
             _fail(gate, "test splinter selectors must be nonempty single-line strings")
