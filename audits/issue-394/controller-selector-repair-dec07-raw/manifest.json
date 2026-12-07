@@ -1,0 +1,359 @@
+[
+  {
+    "stage": "controller-support-policy-layout-reconcile-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-policy-layout-reconcile-20261207--terminal.json.gz",
+    "uncompressed_sha256": "b8fa92127f15ea970abdf1fa53013038aa5434d78655fd1518486a6dcdfe24db",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-policy-layout-reconcile-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-policy-layout-reconcile-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "dc70bb433ec97090f5eb598b77fde3aedb37f98dab16a33922dfa47d23b95db5",
+    "uncompressed_bytes": 454
+  },
+  {
+    "stage": "controller-support-policy-layout-reconcile-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-policy-layout-reconcile-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-policy-layout-reconcile-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-policy-layout-reconcile-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "6768a7ea6ebabd68be6f699fae5cb9c1f4a543b94e5580b998c98f0399739265",
+    "uncompressed_bytes": 196
+  },
+  {
+    "stage": "controller-support-policy-layout-reconcile-20261207",
+    "name": "layout-verification.json",
+    "retained": "controller-support-policy-layout-reconcile-20261207--layout-verification.json.gz",
+    "uncompressed_sha256": "eb08f2fda7d5b53dddc054fcafc6064022e79c897247159d85d69d6e0f3c5b6f",
+    "uncompressed_bytes": 305
+  },
+  {
+    "stage": "controller-support-policy-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-policy-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "11b5b90678f8c3c636e9da9ed4b460e4255f85172711ada980d0ee075f61e08f",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-policy-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-policy-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "cc7c590cdf321fd2119003b8718ba89ed6bab82820fde9f48e4a1084cc374975",
+    "uncompressed_bytes": 488
+  },
+  {
+    "stage": "controller-support-policy-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-policy-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "e107e7d817ee8e5694d2465cbef08964e6d769da5d198e203cb8e3a414cb0c35",
+    "uncompressed_bytes": 313
+  },
+  {
+    "stage": "controller-support-policy-submit-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-policy-submit-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-dependency-repair-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-dependency-repair-20261207--terminal.json.gz",
+    "uncompressed_sha256": "f3fc3d61e5761af2bfa746bdd7eca910067c2bd7cc7794a94d8b8e634650c1fc",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-dependency-repair-20261207",
+    "name": "input.json",
+    "retained": "controller-support-dependency-repair-20261207--input.json.gz",
+    "uncompressed_sha256": "2ef7b07bf97c117d575a6ae9a79ec29985efd67980bc834a5497a2879a0b3551",
+    "uncompressed_bytes": 558
+  },
+  {
+    "stage": "controller-support-dependency-repair-20261207",
+    "name": "dependency-audit.json",
+    "retained": "controller-support-dependency-repair-20261207--dependency-audit.json.gz",
+    "uncompressed_sha256": "55f9673bd32ea9e8459ccb637d8059cbb361596cdc42733d45713d86792d80bb",
+    "uncompressed_bytes": 6255
+  },
+  {
+    "stage": "controller-support-dependency-repair-20261207",
+    "name": "result.json",
+    "retained": "controller-support-dependency-repair-20261207--result.json.gz",
+    "uncompressed_sha256": "f479f809dc6b8c988be7609de4ec2c49dc7f432815c1838775cb1d0c2f2164b9",
+    "uncompressed_bytes": 149
+  },
+  {
+    "stage": "controller-support-patched-toolchain-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-patched-toolchain-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "630ad8363a6cb2f106468c23a34f4eac0026d534eb55b89c9d2b3ce748f29151",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-patched-toolchain-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-patched-toolchain-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "cecaff8747068723e3f5151eb49776629aa03460af6f571ba039b325a4d7e77e",
+    "uncompressed_bytes": 488
+  },
+  {
+    "stage": "controller-support-patched-toolchain-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-patched-toolchain-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "3b163f83eb408c7d8985de568762a0737accf7b3c419c7d959037aa6db2fad47",
+    "uncompressed_bytes": 2881
+  },
+  {
+    "stage": "controller-support-patched-toolchain-submit-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-patched-toolchain-submit-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-test-repair-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-test-repair-20261207--terminal.json.gz",
+    "uncompressed_sha256": "651a309b61d32f97356eee85837cd3e6cf57b27a93cfce2e6b341cc67c09d43d",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-test-repair-20261207",
+    "name": "results.json",
+    "retained": "controller-support-test-repair-20261207--results.json.gz",
+    "uncompressed_sha256": "10678d5819233b93bf30a32a25439989a1fca7280ff960f1e497529e5c76cf82",
+    "uncompressed_bytes": 1063
+  },
+  {
+    "stage": "controller-support-test-repair-20261207",
+    "name": "contract-red.xml",
+    "retained": "controller-support-test-repair-20261207--contract-red.xml.gz",
+    "uncompressed_sha256": "e7a4fb5f3f9a73f81d6dd0fadfb036272b5843cbde6f443f65f4be226a559a91",
+    "uncompressed_bytes": 7008
+  },
+  {
+    "stage": "controller-support-test-repair-20261207",
+    "name": "contract-red.stdout",
+    "retained": "controller-support-test-repair-20261207--contract-red.stdout.gz",
+    "uncompressed_sha256": "2e91b9b67b46d72f4f5d667be2280615b6a058c50e1fb497e9728fad93e345e8",
+    "uncompressed_bytes": 7050
+  },
+  {
+    "stage": "controller-support-test-repair-20261207",
+    "name": "contract-red.stderr",
+    "retained": "controller-support-test-repair-20261207--contract-red.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-test-repair-20261207",
+    "name": "lint.stdout",
+    "retained": "controller-support-test-repair-20261207--lint.stdout.gz",
+    "uncompressed_sha256": "c7bbe2983efd3ce15b36302b8cce41d8bfcafbda6d42fb2b7b5a4490d4b2e498",
+    "uncompressed_bytes": 4029
+  },
+  {
+    "stage": "controller-support-test-repair-20261207",
+    "name": "lint.stderr",
+    "retained": "controller-support-test-repair-20261207--lint.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-test-repair-green-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-test-repair-green-20261207--terminal.json.gz",
+    "uncompressed_sha256": "36704b46a482ec9cc223fa02a9a5c5d022a52fb8b28fa9d0fc7ea196b654e0af",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-test-repair-green-20261207",
+    "name": "results.json",
+    "retained": "controller-support-test-repair-green-20261207--results.json.gz",
+    "uncompressed_sha256": "1187f7a86fc5297f186fc3c5e8a4685c7ea51a9813073b32b60f1370b0cbaaee",
+    "uncompressed_bytes": 1613
+  },
+  {
+    "stage": "controller-support-test-repair-green-20261207",
+    "name": "affected-green.xml",
+    "retained": "controller-support-test-repair-green-20261207--affected-green.xml.gz",
+    "uncompressed_sha256": "24b9e381878c4e7fe5af03e4592caf43f03bd5b62469059fb3fbdd42af65368f",
+    "uncompressed_bytes": 10344
+  },
+  {
+    "stage": "controller-support-test-repair-green-20261207",
+    "name": "affected-green.stdout",
+    "retained": "controller-support-test-repair-green-20261207--affected-green.stdout.gz",
+    "uncompressed_sha256": "fbf132efbd6f2796f8773fdd0f906aa0274ec919da8eefe4232e7ceb458f37f3",
+    "uncompressed_bytes": 7293
+  },
+  {
+    "stage": "controller-support-test-repair-green-20261207",
+    "name": "affected-green.stderr",
+    "retained": "controller-support-test-repair-green-20261207--affected-green.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-test-repair-green-20261207",
+    "name": "lint.stdout",
+    "retained": "controller-support-test-repair-green-20261207--lint.stdout.gz",
+    "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "uncompressed_bytes": 19
+  },
+  {
+    "stage": "controller-support-test-repair-green-20261207",
+    "name": "lint.stderr",
+    "retained": "controller-support-test-repair-green-20261207--lint.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-test-repair-control-fix-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-test-repair-control-fix-20261207--terminal.json.gz",
+    "uncompressed_sha256": "9d28d5688d8f3e6c81fb472583319d803a9f621ef525783aa5b8afbb8b4d2b8b",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-test-repair-control-fix-20261207",
+    "name": "results.json",
+    "retained": "controller-support-test-repair-control-fix-20261207--results.json.gz",
+    "uncompressed_sha256": "dc0810d4922a04cc2dac26b98600b235cf4a46d2507696fc70902896f9c484f7",
+    "uncompressed_bytes": 1173
+  },
+  {
+    "stage": "controller-support-test-repair-control-fix-20261207",
+    "name": "affected-green.xml",
+    "retained": "controller-support-test-repair-control-fix-20261207--affected-green.xml.gz",
+    "uncompressed_sha256": "bdce02df8dd5b90a9ec0835bfbcbf8b91f746cbec7a2022797399043cf3771fc",
+    "uncompressed_bytes": 4431
+  },
+  {
+    "stage": "controller-support-test-repair-control-fix-20261207",
+    "name": "affected-green.stdout",
+    "retained": "controller-support-test-repair-control-fix-20261207--affected-green.stdout.gz",
+    "uncompressed_sha256": "ab1c5f2e376e33557bc9cd04e28e96c8d85a67c79fb3999a69d32277df6b3b20",
+    "uncompressed_bytes": 946
+  },
+  {
+    "stage": "controller-support-test-repair-control-fix-20261207",
+    "name": "affected-green.stderr",
+    "retained": "controller-support-test-repair-control-fix-20261207--affected-green.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-test-repair-control-fix-20261207",
+    "name": "lint.stdout",
+    "retained": "controller-support-test-repair-control-fix-20261207--lint.stdout.gz",
+    "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "uncompressed_bytes": 19
+  },
+  {
+    "stage": "controller-support-test-repair-control-fix-20261207",
+    "name": "lint.stderr",
+    "retained": "controller-support-test-repair-control-fix-20261207--lint.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-test-repair-control-fix-20261207",
+    "name": "build-metadata-preservation.json",
+    "retained": "controller-support-test-repair-control-fix-20261207--build-metadata-preservation.json.gz",
+    "uncompressed_sha256": "2d11c20e0174073f8c0fb3fea020a3fdba8dbc587e21a80456dbf6377b825f87",
+    "uncompressed_bytes": 1278
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-selector-lines-20261207--terminal.json.gz",
+    "uncompressed_sha256": "a4572a8290b2f3751a345ea7978e77cea9e4069be34e748e116844e707d23465",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "results.json",
+    "retained": "controller-support-selector-lines-20261207--results.json.gz",
+    "uncompressed_sha256": "2c2d63cae14afd3d39dc011c8736761c4f1d03e57815d8fd46b9ac6b713f7e6c",
+    "uncompressed_bytes": 1833
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "affected-green.xml",
+    "retained": "controller-support-selector-lines-20261207--affected-green.xml.gz",
+    "uncompressed_sha256": "9358457ed9111432cf1f0a747b03cc09fcb82eb544791ec136d288ed9514b8f8",
+    "uncompressed_bytes": 5658
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "affected-green.stdout",
+    "retained": "controller-support-selector-lines-20261207--affected-green.stdout.gz",
+    "uncompressed_sha256": "379e16da928a32c41d2e9f6d7ceb1db7a23da7637e1afe9a96b5074359ab684b",
+    "uncompressed_bytes": 945
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "affected-green.stderr",
+    "retained": "controller-support-selector-lines-20261207--affected-green.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "line-boundary-red.xml",
+    "retained": "controller-support-selector-lines-20261207--line-boundary-red.xml.gz",
+    "uncompressed_sha256": "fbd59e1c5b8d4277a59980cccba5c65f3711d712a046cd3cc5789ad0d74c9bdb",
+    "uncompressed_bytes": 7723
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "line-boundary-red.stdout",
+    "retained": "controller-support-selector-lines-20261207--line-boundary-red.stdout.gz",
+    "uncompressed_sha256": "471a46f8b619d0ab8f4807ce7ea4d7dd546d8b5e8791600cdd96d14f756826fa",
+    "uncompressed_bytes": 6574
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "line-boundary-red.stderr",
+    "retained": "controller-support-selector-lines-20261207--line-boundary-red.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "lint.stdout",
+    "retained": "controller-support-selector-lines-20261207--lint.stdout.gz",
+    "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "uncompressed_bytes": 19
+  },
+  {
+    "stage": "controller-support-selector-lines-20261207",
+    "name": "lint.stderr",
+    "retained": "controller-support-selector-lines-20261207--lint.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-patched-toolchain-submit-20261207",
+    "name": "test.splinter-3.xml.gz",
+    "retained": "prior-e0c17771--test.splinter-3.xml.gz",
+    "compressed_sha256": "c2a34146569f07d6e4b3d494877529869e69483423bd20cb0d2440cd5630af30",
+    "qualified_gate": false
+  },
+  {
+    "stage": "controller-support-patched-toolchain-submit-20261207",
+    "name": "test.splinter-2.xml.gz",
+    "retained": "prior-e0c17771--test.splinter-2.xml.gz",
+    "compressed_sha256": "9c589edf30ba456af3d4efe770a1d14618da73d1aea043a492bc7f4f5f3f3b9b",
+    "qualified_gate": false
+  }
+]
