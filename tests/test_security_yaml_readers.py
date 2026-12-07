@@ -1,3 +1,8 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 import yaml
 
@@ -31,3 +36,41 @@ def test_graph_loader_keeps_yaml12_on_key_and_safe_booleans():
     assert load_yaml_bytes(b'on: {enabled: true, disabled: false}\n', source="workflow") == {
         "on": {"enabled": True, "disabled": False},
     }
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("name: safe\n", {"name": "safe"}),
+    ("name: first\nname: second\n", None),
+    ('payload: !!python/object/apply:builtins.str ["unsafe"]\n', None),
+    ("name: first\n---\nname: second\n", None),
+])
+def test_semantic_safe_loader_disposes_on_success_and_refusal(monkeypatch, text, expected):
+    from bcf_governance.tooling import semantic_yaml
+
+    disposed = []
+    original = semantic_yaml._UniqueKeyLoader.dispose
+
+    def dispose(loader):
+        disposed.append(loader)
+        original(loader)
+
+    monkeypatch.setattr(semantic_yaml._UniqueKeyLoader, "dispose", dispose)
+    if expected is None:
+        with pytest.raises(SemanticYAMLError):
+            semantic_yaml.load_unique_yaml_text(text)
+    else:
+        assert semantic_yaml.load_unique_yaml_text(text) == expected
+    assert len(disposed) == 1
+
+
+def test_semantic_safe_loader_passes_native_bandit_without_suppression():
+    root = Path(__file__).resolve().parents[1]
+    scan = subprocess.run(
+        [sys.executable, "-m", "bandit", "-ll", "-f", "json", "-q",
+         "bcf_governance/tooling/semantic_yaml.py"],
+        cwd=root, capture_output=True, text=True, timeout=30, check=False,
+    )
+    report = json.loads(scan.stdout)
+    assert scan.returncode == 0, report["results"]
+    assert report["results"] == []
+    assert report["errors"] == []
