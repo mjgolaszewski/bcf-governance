@@ -1,0 +1,250 @@
+schema_version: '1.0'
+authority: false
+owner: home:bcf-394-release-train-terminal:bcf-394-sentinel
+bounded_scope: maintained controller observation support, source copied from retained qualified2.5implementation; no model
+  approval or release
+active_checkout: /docker/bcf-394-release-train-terminal
+active_branch: feat/394-controller-support
+official_remote: https://github.com/mjgolaszewski/bcf-governance.git
+base_commit: d180a5c6fd85f3c012a75b4ada9322ddd1a0b008
+preserved_2_5_checkpoint: 7634ec43388489f3ace0bca03a4eb480017c0c36
+invariant: Only exact authenticated effective controller bytes execute under bounded process custody; executable/loaded-file
+  observations remain noncertifying and cannot grant model context or phase/release authority.
+targets:
+- &id001
+  path: bcf_governance/tooling/bootstrap/ownership.py
+  retained: prepared-source--bcf_governance__tooling__bootstrap__ownership.py.gz
+  sha256: 1bec22cec6792494c324d6948bbcaec1f2f68e822a657efd0c907466c296fcc7
+  base_sha256: 443425d22bd41300c3991ff0082f2d31deef039b0a1c55ee5202b6ba3b2d3a2b
+  delivered: false
+- &id002
+  path: bcf_governance/tooling/ci_controller_loaded_runtime_image.py
+  retained: prepared-source--bcf_governance__tooling__ci_controller_loaded_runtime_image.py.gz
+  sha256: bd52762934eda069c5b67bd007f8855dc656ae3caca51d4fa280f00a32d0e99a
+  base_sha256: null
+  delivered: false
+- &id003
+  path: bcf_governance/tooling/ci_controller_loaded_runtime_observer.py
+  retained: prepared-source--bcf_governance__tooling__ci_controller_loaded_runtime_observer.py.gz
+  sha256: c09e57e881ef3d5abad6189b9e99b2e95d2e00e106766bae2b7281d16f901191
+  base_sha256: null
+  delivered: false
+- &id004
+  path: bcf_governance/tooling/ci_controller_loaded_runtime_parser.py
+  retained: prepared-source--bcf_governance__tooling__ci_controller_loaded_runtime_parser.py.gz
+  sha256: 44dbdee1aad79550b0425b3d73e8e7386c1fb002793a68570939c503192896f6
+  base_sha256: null
+  delivered: false
+- &id005
+  path: bcf_governance/tooling/ci_controller_runtime_observer.py
+  retained: prepared-source--bcf_governance__tooling__ci_controller_runtime_observer.py.gz
+  sha256: 20c2968e9b60d42b312cf6b3a0bfd9cc468280c50e76c34a241f1b765c7f460a
+  base_sha256: null
+  delivered: false
+- &id006
+  path: bcf_governance/tooling/ci_github_artifacts.py
+  retained: prepared-source--bcf_governance__tooling__ci_github_artifacts.py.gz
+  sha256: c86e869fa7d3139f6898c2497d80e278d162575a486a1931b2471f70a96ec54b
+  base_sha256: 2319b81f464b56d07eca982c73f38806abd6e4a3443fcdef003558ee19a7461a
+  delivered: false
+- &id007
+  path: bcf_governance/tooling/ci_github_bootstrap.py
+  retained: prepared-source--bcf_governance__tooling__ci_github_bootstrap.py.gz
+  sha256: 30ccbed67eedfa8bd38b3caf1dabe43d43dda56d16b4fbd74bb12ed0c174633d
+  base_sha256: 91110efd73286c417c5fcfdf208bc6e6624d43cb9f210c43ceaecd0e32518e10
+  delivered: false
+- &id008
+  path: bcf_governance/tooling/ci_github_commands.py
+  retained: prepared-source--bcf_governance__tooling__ci_github_commands.py.gz
+  sha256: f9c14ebd63e66c4bf33b0bb5019f4ab6cd8288ecfa5d0cbdc137dc01bd54de03
+  base_sha256: c3a29d8f958f8373f88ecfb6cf0415e6bd9107454ee6a3ad59439dcf4eef23bb
+  delivered: false
+- &id009
+  path: bcf_governance/tooling/dependency_assurance.py
+  retained: prepared-source--bcf_governance__tooling__dependency_assurance.py.gz
+  sha256: d4cb75d0050b88050855f68cde7c533d5452670e8e054854925f0afdf98e93ba
+  base_sha256: a8591400aa5d65a22e5f7a25ac19f98f300417761233ff1668571c224143500c
+  delivered: false
+- &id010
+  path: bcf_governance/tooling/evidence_process_environment.py
+  retained: prepared-source--bcf_governance__tooling__evidence_process_environment.py.gz
+  sha256: 62316bd2b3ed7f5684138559d15783eeb692ddf9b72f2aa0e2d696d639fb060d
+  base_sha256: null
+  delivered: false
+- &id011
+  path: bcf_governance/tooling/evidence_process_supervisor.py
+  retained: prepared-source--bcf_governance__tooling__evidence_process_supervisor.py.gz
+  sha256: d603128f73b1618914b98d2b5c56c0c51f60300939e47a5b9c0d98d097fd2f00
+  base_sha256: null
+  delivered: false
+- &id012
+  path: bcf_governance/tooling/native_archive_subject.py
+  retained: prepared-source--bcf_governance__tooling__native_archive_subject.py.gz
+  sha256: dac1b2c2748a4f13b9642baeb739f19b00fb2eabaf4ff96a82f133f70c79c1be
+  base_sha256: null
+  delivered: false
+- &id013
+  path: bcf_governance/tooling/native_elf_dependencies.py
+  retained: prepared-source--bcf_governance__tooling__native_elf_dependencies.py.gz
+  sha256: c733bab9356da8653657757bff37230cf61528c90dd9ada8da95901c71bfe46f
+  base_sha256: null
+  delivered: false
+- &id014
+  path: bcf_governance/tooling/native_image_files.py
+  retained: prepared-source--bcf_governance__tooling__native_image_files.py.gz
+  sha256: f2e76051319bd8ac4f34695197b296a09c1bb751934a8a44a1b0c21020484221
+  base_sha256: null
+  delivered: false
+- &id015
+  path: bcf_governance/tooling/native_loader_closure.py
+  retained: prepared-source--bcf_governance__tooling__native_loader_closure.py.gz
+  sha256: d90df50cf464dbab6e7051393fd385c8a8c127c3213ac6311eb3c95cbdd97b68
+  base_sha256: null
+  delivered: false
+- &id016
+  path: bcf_governance/tooling/semantic_yaml.py
+  retained: prepared-source--bcf_governance__tooling__semantic_yaml.py.gz
+  sha256: 55558e4fedca2f8c2c243c68efc14bc807d23740b31c6d32ba96cbe68188f925
+  base_sha256: 6ed5c56b2486a8c645c242fd1934d4ce5499d55465c3874806091369fbf850d4
+  delivered: false
+governance_owner: existing self-governance validation context; four exact native modules added
+contracts_reused:
+- controller-runtime-bootstrap protocol1.0, allnine current-controllercoordinates, oldNunsupported/defaultshape preserved
+- loaded-runtime protocol1.0 exact mappedfile/image applicability with unresolvedkernel populations retained
+- existing process environment capability and guarded supervisor control protocol
+baseline_reuse: Existing93/94contract-first RED and qualifiedsource tests remain exactsubject historical evidence; maintained424source
+  diagnostic is noncertifying and not installed or canonical qualification.
+required_controls:
+- wrong current controller coordinate or substituted worker before launch
+- 'old effectiveN has no worker: unsupported with no candidatefallback'
+- actual process isolation timeout and complete loadedfile/image refusal controls
+- unchanged defaultbootstrap and actual optionalCLI flags
+- fresh isolated installed package applicability and existing full maintained canonical/provider gates
+forbidden:
+- workflow pins authored byagent
+- attempt2custody substituted for originalattempt1
+- runtime/model/namespace/frame approval from observedhashes
+- P32closure or2.5releaseclaim
+- modified immutable2.3.16publishedassets
+- dropping mandatory maintained gates or sourcepopulation
+remaining:
+- normal protectedoperation context ingress/producer ordering and actual native/model qualification in full2.5branch
+- P31computed closure and controller originalartifact custody remain existing authority requirements
+- source/installed qualification and canonical prospective/provider build/install/probe/promotion not established by preparation
+source_packet:
+- *id001
+- *id002
+- *id003
+- *id004
+- *id005
+- *id006
+- *id007
+- *id008
+- *id009
+- *id010
+- *id011
+- *id012
+- *id013
+- *id014
+- *id015
+- *id016
+- path: tests/_wheel_fixture.py
+  retained: prepared-source--tests___wheel_fixture.py.gz
+  sha256: 8b2412a99d92d35a098fc2c4406c81c9c00c2b5dec8f6ddf27ca812a75ea7b67
+  base_sha256: c67bde25af3ebd6458b236cdf751a1d320cf20c7c20b7f4dc4f42ff5accc118b
+  delivered: false
+- path: tests/test_ci_github_bootstrap.py
+  retained: prepared-source--tests__test_ci_github_bootstrap.py.gz
+  sha256: d652f2850ecdfc2b57cb2ffa90f15b05bb3ed1e3c44373d47580ddde84353054
+  base_sha256: 7109d194047523002b82af49902c9c2ceb98ad0a896a2b25977920276b536991
+  delivered: false
+- path: tests/test_controller_loaded_runtime_bootstrap.py
+  retained: prepared-source--tests__test_controller_loaded_runtime_bootstrap.py.gz
+  sha256: f6bfdbb668119f563e8cb2accd17777a10c547962be3ac020ef6a6f63a832f7b
+  base_sha256: null
+  delivered: false
+- path: tests/test_controller_loaded_runtime_image.py
+  retained: prepared-source--tests__test_controller_loaded_runtime_image.py.gz
+  sha256: 1733caba39e4ac934fc5da2bbc541994bf67f16731cef7c1285be3ce2c31555c
+  base_sha256: null
+  delivered: false
+- path: tests/test_controller_loaded_runtime_observation.py
+  retained: prepared-source--tests__test_controller_loaded_runtime_observation.py.gz
+  sha256: 38c45fb7d7869e1d28a7eb0d6a57bd77f3b2750e0481ba806e3f767b7c975ee1
+  base_sha256: null
+  delivered: false
+- path: tests/test_controller_runtime_bootstrap.py
+  retained: prepared-source--tests__test_controller_runtime_bootstrap.py.gz
+  sha256: 7a0fd4c6a598eaaa455b35a07c4350b02dd04de75979673539dd4236f11c7b8f
+  base_sha256: null
+  delivered: false
+- path: tests/test_evidence_process_supervisor.py
+  retained: prepared-source--tests__test_evidence_process_supervisor.py.gz
+  sha256: 5564b8355449330549fa0fec58a4c6e5f33b6d626172e84e058bed09d6ac6aac
+  base_sha256: null
+  delivered: false
+- path: tests/test_native_archive_subject.py
+  retained: prepared-source--tests__test_native_archive_subject.py.gz
+  sha256: 90c1879ddbcbe17200231acb9a75e75f55a53e07bf2864134e3d582596c48af3
+  base_sha256: null
+  delivered: false
+- path: tests/test_native_image_contents.py
+  retained: prepared-source--tests__test_native_image_contents.py.gz
+  sha256: 270365b5346ce3b1fe6a0942514f8712d802ca1ef8a506ae5581ec5b2ce57c69
+  base_sha256: null
+  delivered: false
+- path: tests/test_native_image_files.py
+  retained: prepared-source--tests__test_native_image_files.py.gz
+  sha256: 7c4e9af8af60feb93b6ee59f6a85b76e36caadbb22ed1233bcd58b889f105afc
+  base_sha256: null
+  delivered: false
+- path: tests/test_native_image_linkpath.py
+  retained: prepared-source--tests__test_native_image_linkpath.py.gz
+  sha256: dc181753d57448c2c3885dbf6edfa29c5494f583b3e905a7d8f9f65abd7828e9
+  base_sha256: null
+  delivered: false
+- path: tests/test_native_image_pax.py
+  retained: prepared-source--tests__test_native_image_pax.py.gz
+  sha256: 702102fa1f675d4e0aea757cce4fd51b74fb64a362cb865f067cf4f4d39adfe0
+  base_sha256: null
+  delivered: false
+- path: tests/test_native_lease_custody.py
+  retained: prepared-source--tests__test_native_lease_custody.py.gz
+  sha256: dcac01217589b4b3fa4b44b007b970620069503f11e3525431bb2ad4e3885e27
+  base_sha256: null
+  delivered: false
+- path: tests/test_native_loader_closure.py
+  retained: prepared-source--tests__test_native_loader_closure.py.gz
+  sha256: bbb4693914dc89bef01ebc5b684cdf7bfd9e45440b78b94d8265c75eb4977da4
+  base_sha256: null
+  delivered: false
+- path: tests/test_process_environment_owner.py
+  retained: prepared-source--tests__test_process_environment_owner.py.gz
+  sha256: e6c3e62e81eeeea6cb1aa0df2d30180725a6f60551efc1d82cc444e1f4e91e75
+  base_sha256: null
+  delivered: false
+- path: tests/test_supervisor_child_environment.py
+  retained: prepared-source--tests__test_supervisor_child_environment.py.gz
+  sha256: b1c77821847b4b4fb4d142357b2a6f16536bf6347d963c463ba360c9c42a1fed
+  base_sha256: null
+  delivered: false
+- path: tests/test_supervisor_control_duplicates.py
+  retained: prepared-source--tests__test_supervisor_control_duplicates.py.gz
+  sha256: 7c49c2c86095c915b8a5d0dbff53881b7b9cb40e9b011170fd742133914d2b70
+  base_sha256: null
+  delivered: false
+- path: tests/test_supervisor_request_family.py
+  retained: prepared-source--tests__test_supervisor_request_family.py.gz
+  sha256: 8a6d25b3ca26b5aec2265ba06276d6fd3395493de02d41d7530f0670f7ae5ecd
+  base_sha256: null
+  delivered: false
+- path: tests/test_supervisor_result_contract.py
+  retained: prepared-source--tests__test_supervisor_result_contract.py.gz
+  sha256: 434dba813fe41ca568d2dbcef479196cc30dbb9291dd2ab12e2efe398e09e95a
+  base_sha256: null
+  delivered: false
+- path: tests/test_supervisor_site_startup.py
+  retained: prepared-source--tests__test_supervisor_site_startup.py.gz
+  sha256: 622e4eafe3c7e643bc48f074e6487ee378eab146c830bd281a31d5a12c5ba13d
+  base_sha256: null
+  delivered: false
