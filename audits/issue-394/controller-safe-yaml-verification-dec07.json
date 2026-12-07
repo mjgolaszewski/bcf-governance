@@ -1,0 +1,59 @@
+{
+  "authority": false,
+  "subject": "e31537187e0f7e68b444b344cac834f7467b022c",
+  "scope": "existing semantic YAML SafeLoader owner; explicit read/dispose lifecycle, unchanged refusal and policy",
+  "prior_canonical": {
+    "subject": "78af1eebb5c4bb1aae603554ae5646e9eb0bc3f0",
+    "result": "FAILED security-vulnerability-scan",
+    "failure_bundle": "3ae122c46d8a2d229153bbaaca71683c03ec92ea6ff702dace1b7feeac3e29a3",
+    "observed_passing_receipts": [
+      "security-dependency-audit",
+      "security-sbom",
+      "typecheck",
+      "security-secret-scan",
+      "test"
+    ],
+    "observed_test_receipt": {
+      "positive_tests": 3954,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "behavioral_controls": 204,
+      "result": "passed"
+    },
+    "retention_limit": "Earlier positive receipts were observed during native run; native terminal retired prospective session. Three completed raw splinter JUnit reports retained as diagnostics, not complete reusable test proof. No receipt reconstruction or cross-subject qualification."
+  },
+  "actual_findings": {
+    "scanner": "Bandit B506",
+    "severity": "MEDIUM",
+    "locations": [
+      "bcf_governance/tooling/semantic_yaml.py:61",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/semantic_yaml.py:61"
+    ],
+    "root": "yaml.load with existing duplicate-rejecting SafeLoader subclass flagged; no unsafe constructor accepted by focused controls"
+  },
+  "contract_first": {
+    "contract": "46f41910",
+    "red": "native scanner test failed B506;13other controls passed",
+    "implementation": "e3153718",
+    "green": {
+      "affected_tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "scoped_lint": "PASS"
+    }
+  },
+  "review": {
+    "reviewer": "native_gap",
+    "result": "no material findings; same SafeLoader and exception/refusal semantics; disposal guaranteed after read; mirror qualification remains canonical"
+  },
+  "remaining": [
+    "canonical mirror/projection regeneration",
+    "full canonical qualification of new exact subject",
+    "provider/current-controller installed qualification",
+    "all open full2.5 release obligations"
+  ],
+  "whole_requirements_closed": 0,
+  "raw_manifest_sha256": "8a1d9ea67e3d4a67d73e94536afb6a12aff7868b8dae89e4e26d29c5a06ef03d"
+}
