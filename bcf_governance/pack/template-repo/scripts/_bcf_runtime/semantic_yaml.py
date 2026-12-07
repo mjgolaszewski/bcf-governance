@@ -58,7 +58,11 @@ _UniqueKeyLoader.add_constructor(
 def load_unique_yaml_text(text: str | bytes) -> Any:
     """Decode governed YAML without discarding duplicate authored keys."""
     try:
-        return yaml.load(text, Loader=_UniqueKeyLoader)
+        loader = _UniqueKeyLoader(text)
+        try:
+            return loader.get_single_data()
+        finally:
+            loader.dispose()
     except (UnicodeError, TypeError, yaml.YAMLError, SemanticYAMLError) as exc:
         raise SemanticYAMLError(str(exc)) from exc
 

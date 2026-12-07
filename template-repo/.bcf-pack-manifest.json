@@ -1785,7 +1785,7 @@
     },
     "scripts/_bcf_runtime/semantic_yaml.py": {
       "operation": "copy",
-      "sha256": "55558e4fedca2f8c2c243c68efc14bc807d23740b31c6d32ba96cbe68188f925"
+      "sha256": "e8688176bfd03ce8f1312ed59fd0474022a40eafdf83c0dd29b34d37c7073bc0"
     },
     "scripts/_bcf_runtime/test_duration_observations.py": {
       "operation": "copy",
