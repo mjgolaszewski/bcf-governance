@@ -1,0 +1,513 @@
+[
+  {
+    "stage": "controller-support-canonical-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-canonical-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "2006ac0dc7f90ffc081317aff7731590cc7e35d3da97e9ed4b43d1ee2d7e2b8d",
+    "uncompressed_bytes": 347
+  },
+  {
+    "stage": "controller-support-canonical-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-canonical-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-canonical-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-canonical-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "13ccdbb6bf4c9ecf00d10a6a94c8571d340a433ccab509b4e84354feb823c123",
+    "uncompressed_bytes": 33
+  },
+  {
+    "stage": "controller-support-canonical-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-canonical-20261207--terminal.json.gz",
+    "uncompressed_sha256": "5479d7fffdd3761f005b01c567c6ea80d59d2cf54d3435a21cb806981d1bcb3a",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-canonical-authenticated-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-canonical-authenticated-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "3f5f64806edd8c1d007f9c81c7b0a5c56d98f8571f95c64b366d4c79d2f1276a",
+    "uncompressed_bytes": 346
+  },
+  {
+    "stage": "controller-support-canonical-authenticated-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-canonical-authenticated-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-canonical-authenticated-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-canonical-authenticated-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "4174ac57e839b708c6c7d3ed2718daf303a889ed2fdfc5dbfac8650898822a48",
+    "uncompressed_bytes": 77
+  },
+  {
+    "stage": "controller-support-canonical-authenticated-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-canonical-authenticated-20261207--terminal.json.gz",
+    "uncompressed_sha256": "b6749ec8bf1c5d85ca6f24267f08a628951be77baab5316881968671fe7c42b4",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-changelog-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-changelog-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "3df26b79ae6aa5605b2214825fcd6eaae4a5d1c6c5903fe9e967c9152bd8e00b",
+    "uncompressed_bytes": 489
+  },
+  {
+    "stage": "controller-support-changelog-submit-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-changelog-submit-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-changelog-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-changelog-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "344273e90b316ffefea61160adf45f1eae22b8e54c0fa06798dcbf97b87c3a4a",
+    "uncompressed_bytes": 72
+  },
+  {
+    "stage": "controller-support-changelog-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-changelog-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "766ef94e95225f786c041a1d7cc63373b15dd34fe9fabcd739e1730652f72b9f",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-changelog-submit-20261207",
+    "name": "audit-permission-repair.json",
+    "retained": "controller-support-changelog-submit-20261207--audit-permission-repair.json.gz",
+    "uncompressed_sha256": "ef46ae2b89f892cc90256cc097160bb2b81134c570dea176e0053d89dec0d58f",
+    "uncompressed_bytes": 248
+  },
+  {
+    "stage": "controller-support-context-reconcile-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-context-reconcile-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "3735440a968fb438e06aa977920ba02c34735eb1369a854bca3bf0bcfb8abfa4",
+    "uncompressed_bytes": 2064
+  },
+  {
+    "stage": "controller-support-context-reconcile-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-context-reconcile-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-context-reconcile-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-context-reconcile-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "dc5cd6e3b9f5020d599d5a59f3b5738f11443d33e3386d27072d38778f33c9b6",
+    "uncompressed_bytes": 89
+  },
+  {
+    "stage": "controller-support-context-reconcile-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-context-reconcile-20261207--terminal.json.gz",
+    "uncompressed_sha256": "b373e07596e18e23cd64494875b247151ccc8afc3963c9e658383332a0755f22",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-editorial-owner-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-editorial-owner-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "ed9da9e96a0fcd36b51f4a7d39ecfb392129a593a728f6d7ff5a7443aa54fb26",
+    "uncompressed_bytes": 488
+  },
+  {
+    "stage": "controller-support-editorial-owner-submit-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-editorial-owner-submit-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-editorial-owner-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-editorial-owner-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "c09b3395d7e9a3681d1bc7699c465afa7b8b8ae559c0c92ec10d9d01a27c315d",
+    "uncompressed_bytes": 3116
+  },
+  {
+    "stage": "controller-support-editorial-owner-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-editorial-owner-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "9a17527ccf23bdda948aa344f5b1743fef21aa18543fd9174b9ac75f9adff118",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-editorial-owner-submit-20261207",
+    "name": "audit-permission-repair.json",
+    "retained": "controller-support-editorial-owner-submit-20261207--audit-permission-repair.json.gz",
+    "uncompressed_sha256": "77d6e039471486229c5b5805b22204c18cc689b1074bd6c5f3570b95431077fb",
+    "uncompressed_bytes": 248
+  },
+  {
+    "stage": "controller-support-exposure-inventory-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-exposure-inventory-20261207--terminal.json.gz",
+    "uncompressed_sha256": "60c4b85120852c82254f818e6f9d4aa61015cdbf6d469826976affb8631d32d5",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-exposure-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-exposure-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "b95a43669bbca3607e10a3cc3028f98b106c79289cdb70f7ddd5aa53066252a9",
+    "uncompressed_bytes": 489
+  },
+  {
+    "stage": "controller-support-exposure-submit-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-exposure-submit-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-exposure-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-exposure-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "203e5e6ef74a24ea443405f902d6f74587c3ce94d26983637c5ae778f5ac6229",
+    "uncompressed_bytes": 116
+  },
+  {
+    "stage": "controller-support-exposure-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-exposure-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "17690d8612ef08b7d820d931b3b35881d452e60323766c98b7621990bd71da5d",
+    "uncompressed_bytes": 269
+  },
+  {
+    "stage": "controller-support-exposure-submit-20261207",
+    "name": "audit-permission-repair.json",
+    "retained": "controller-support-exposure-submit-20261207--audit-permission-repair.json.gz",
+    "uncompressed_sha256": "446a04320d52cf1596e86bdc484af457fe80a93bd62a28311acfc00562b22c84",
+    "uncompressed_bytes": 248
+  },
+  {
+    "stage": "controller-support-matrix-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-matrix-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "8e4a668fe479c285bfe1f3b910ec1b2401d7679a6014e7174d310ee520cd4203",
+    "uncompressed_bytes": 488
+  },
+  {
+    "stage": "controller-support-matrix-submit-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-matrix-submit-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-matrix-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-matrix-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "23f94702144c79a685b889a5f4e864aec2742f42fb4213f6b92e74c9bc26a57e",
+    "uncompressed_bytes": 95
+  },
+  {
+    "stage": "controller-support-matrix-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-matrix-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "23af6d9373ffefa786a63bed046b567fac79f9856e75cca86172e670deeda819",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-private-reconcile-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-private-reconcile-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "5db93e266d4be7f38ba7125ca9073b3881c53ced38a3015008449baa5aa9ca9f",
+    "uncompressed_bytes": 454
+  },
+  {
+    "stage": "controller-support-private-reconcile-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-private-reconcile-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-private-reconcile-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-private-reconcile-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "4f2031ad4aacfb7aa89798db67c54cbbe17dda5069a1846e78dfd4bed18d2dbc",
+    "uncompressed_bytes": 239
+  },
+  {
+    "stage": "controller-support-private-reconcile-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-private-reconcile-20261207--terminal.json.gz",
+    "uncompressed_sha256": "20de4208541fe11af16c6353b6b347bb71fb2c6f59be7c15a227c553505b8b96",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-promotion-repair-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-promotion-repair-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "d3cf2cf407f5e99fe618d02ca8c7e54fe44b938dc6663c9946eaead388cdfe0c",
+    "uncompressed_bytes": 453
+  },
+  {
+    "stage": "controller-support-promotion-repair-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-promotion-repair-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "91048cc733b8fcf5d2040d850bb3a129935fbfd89149aceedacc129e949a0e77",
+    "uncompressed_bytes": 196
+  },
+  {
+    "stage": "controller-support-promotion-repair-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-promotion-repair-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-promotion-repair-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-promotion-repair-20261207--terminal.json.gz",
+    "uncompressed_sha256": "a489c20c4e6d3a469b9094dcdc6f23ee2e3d6aa0528cecb1912c214a7b1b4a50",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-promotion-repair-20261207",
+    "name": "directory-repair.json",
+    "retained": "controller-support-promotion-repair-20261207--directory-repair.json.gz",
+    "uncompressed_sha256": "93d0d336fd73a487cde55ba43d1a40849748a81b4227b934dea780dd5be5871e",
+    "uncompressed_bytes": 1619
+  },
+  {
+    "stage": "controller-support-promotion-repair-20261207",
+    "name": "preserved-canonical-commits.json",
+    "retained": "controller-support-promotion-repair-20261207--preserved-canonical-commits.json.gz",
+    "uncompressed_sha256": "3ad7e529ef4ff82ebb386b0332132f475b07ef66b3e04687434e3d278b171357",
+    "uncompressed_bytes": 975
+  },
+  {
+    "stage": "controller-support-public-provenance-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-public-provenance-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "84d586268e23e600e72103243f1fc4789338abdac58f43874e8013e7ca73e86d",
+    "uncompressed_bytes": 488
+  },
+  {
+    "stage": "controller-support-public-provenance-submit-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-public-provenance-submit-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-public-provenance-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-public-provenance-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "4bf09c7a43b4cbe5445f777937eda037c542d4b23c3ab5037cacb07db94223f8",
+    "uncompressed_bytes": 3182
+  },
+  {
+    "stage": "controller-support-public-provenance-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-public-provenance-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "b90492fc88a891714c785ef3c134410de7698421440c5f968422e42dd0b6c730",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-public-provenance-submit-20261207",
+    "name": "provenance-preservation.json",
+    "retained": "controller-support-public-provenance-submit-20261207--provenance-preservation.json.gz",
+    "uncompressed_sha256": "cc35ad7e2c35d5bb8beee1034e1ff62fdcf32abd5393a2ff445e88c58522e645",
+    "uncompressed_bytes": 850
+  },
+  {
+    "stage": "controller-support-reconcile-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-reconcile-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "0ee69d99a5b02d4c62b83d3a85a5310b0d4160bb7d752791e246642e877f0e61",
+    "uncompressed_bytes": 392
+  },
+  {
+    "stage": "controller-support-reconcile-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-reconcile-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-reconcile-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-reconcile-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "d33bc1a045a6632748f709a1462bae43d22e06537e99299f0482255f6decb703",
+    "uncompressed_bytes": 83
+  },
+  {
+    "stage": "controller-support-reconcile-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-reconcile-20261207--terminal.json.gz",
+    "uncompressed_sha256": "e175f9a51e37189d438ced53e02b948330372f918385da1087d00856f38a2572",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-retention-apply-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-retention-apply-20261207--terminal.json.gz",
+    "uncompressed_sha256": "5c9ff04451e1d6e3f23580ec679f0dab387cb5ce68c40bae0d631b9d6b9fb4a9",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-retention-apply-20261207",
+    "name": "cleanup-result.json",
+    "retained": "controller-support-retention-apply-20261207--cleanup-result.json.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-retention-apply-20261207",
+    "name": "cleanup.stderr",
+    "retained": "controller-support-retention-apply-20261207--cleanup.stderr.gz",
+    "uncompressed_sha256": "e6ed2b04217ab3303ffb0ab93245d0187f58efb27c100648c28dc358950c70a0",
+    "uncompressed_bytes": 460
+  },
+  {
+    "stage": "controller-support-retention-apply-20261207",
+    "name": "retained-source-manifest.json",
+    "retained": "controller-support-retention-apply-20261207--retained-source-manifest.json.gz",
+    "uncompressed_sha256": "46107e735f516332b7fffcd279f015e94634a2bf571e50de467d6e474da4311c",
+    "uncompressed_bytes": 5223
+  },
+  {
+    "stage": "controller-support-retention-mapped-apply-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-retention-mapped-apply-20261207--terminal.json.gz",
+    "uncompressed_sha256": "81068b113b53aeea3ba270476983821120e74ca09426524ac5d100e2e782d991",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-retention-mapped-apply-20261207",
+    "name": "cleanup-result.json",
+    "retained": "controller-support-retention-mapped-apply-20261207--cleanup-result.json.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-retention-mapped-apply-20261207",
+    "name": "cleanup.stderr",
+    "retained": "controller-support-retention-mapped-apply-20261207--cleanup.stderr.gz",
+    "uncompressed_sha256": "2b00d9dc06ba149c63ae5fd63f2a89c9bdf2ee162e4f0552d722f67e0478fab8",
+    "uncompressed_bytes": 135
+  },
+  {
+    "stage": "controller-support-retention-mapped-apply-20261207",
+    "name": "retained-source-manifest.json",
+    "retained": "controller-support-retention-mapped-apply-20261207--retained-source-manifest.json.gz",
+    "uncompressed_sha256": "892a9a2a7ec76b883e4548326d2edfd0446573f1fdc2c077195a52aeacb7ea1d",
+    "uncompressed_bytes": 5223
+  },
+  {
+    "stage": "controller-support-retention-mutable-target-apply-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-retention-mutable-target-apply-20261207--terminal.json.gz",
+    "uncompressed_sha256": "982573e90d4ee6ed5b1b04bc5320c52750c97a7beaff2f757269e8e96b811497",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-retention-mutable-target-apply-20261207",
+    "name": "cleanup-result.json",
+    "retained": "controller-support-retention-mutable-target-apply-20261207--cleanup-result.json.gz",
+    "uncompressed_sha256": "61098d03333f0ea001e0272f63ed6f58587686a62cf25eed1c864b4913e80b05",
+    "uncompressed_bytes": 19385
+  },
+  {
+    "stage": "controller-support-retention-mutable-target-apply-20261207",
+    "name": "cleanup.stderr",
+    "retained": "controller-support-retention-mutable-target-apply-20261207--cleanup.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-retention-mutable-target-apply-20261207",
+    "name": "retained-source-manifest.json",
+    "retained": "controller-support-retention-mutable-target-apply-20261207--retained-source-manifest.json.gz",
+    "uncompressed_sha256": "4c5cd1b1f5e5d6cccb96d7e717532e1d4c55aa5c1db41274077c85348d0439a7",
+    "uncompressed_bytes": 5223
+  },
+  {
+    "stage": "controller-support-retention-plan-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-retention-plan-20261207--terminal.json.gz",
+    "uncompressed_sha256": "d8f73270a73dc3e74c22bf83928b22a15466e9fe41ed677cd1b70928d10cae0c",
+    "uncompressed_bytes": 271
+  },
+  {
+    "stage": "controller-support-retention-plan-20261207",
+    "name": "cleanup-plan.json",
+    "retained": "controller-support-retention-plan-20261207--cleanup-plan.json.gz",
+    "uncompressed_sha256": "49e5d8436ec3da7a599437357d4af5798393f9f3e234080f7ed25e2ef8648eaa",
+    "uncompressed_bytes": 19077
+  },
+  {
+    "stage": "controller-support-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "b9fb06dd4c1985f3fa86cda4dc1eaa960c89dcc4050eb3da41d4da200b6659c1",
+    "uncompressed_bytes": 488
+  },
+  {
+    "stage": "controller-support-submit-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-submit-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "54727290433d41f6d5beae9fb5d4781488d729bd14cb076d59223dea0e4d9af9",
+    "uncompressed_bytes": 80
+  },
+  {
+    "stage": "controller-support-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "0c3cfa7b4bb78efa598872b1ae242f430f6d5bcb71ae22fe4fb8fe448ee20352",
+    "uncompressed_bytes": 270
+  },
+  {
+    "stage": "controller-support-submit-pinned-node-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-submit-pinned-node-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "128575b0eb4b15e18706cf5564d053a47b9e3e6cfef4bbfac476d92bf1d75cb2",
+    "uncompressed_bytes": 489
+  },
+  {
+    "stage": "controller-support-submit-pinned-node-20261207",
+    "name": "canonical.stdout",
+    "retained": "controller-support-submit-pinned-node-20261207--canonical.stdout.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "uncompressed_bytes": 0
+  },
+  {
+    "stage": "controller-support-submit-pinned-node-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-submit-pinned-node-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "30f45090bd7d16bad22ba86b428dc111725d57ac1d05635f087445af1033eec8",
+    "uncompressed_bytes": 4158
+  },
+  {
+    "stage": "controller-support-submit-pinned-node-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-submit-pinned-node-20261207--terminal.json.gz",
+    "uncompressed_sha256": "f7c10073375c57ebd73fcc3ab0983f73bad81bcfaec6f52f7afb9c2f4e556452",
+    "uncompressed_bytes": 271
+  }
+]
