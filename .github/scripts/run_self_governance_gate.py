@@ -4,9 +4,7 @@ from __future__ import annotations
 
 import argparse
 import ast
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
-from importlib import metadata
 import json
 import os
 import shutil
@@ -15,18 +13,15 @@ import sys
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+from importlib import metadata
 from pathlib import Path
 
 import yaml
 
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
-from bcf_governance.tooling.governance_validation.environment_boundaries import (  # noqa: E402
-    EnvironmentBoundaryError,
-    validate_environment_boundaries,
-)
 from bcf_governance.tooling.dependency_assurance import (  # noqa: E402
     DependencyAssuranceError,
     audit_envelope,
@@ -38,9 +33,17 @@ from bcf_governance.tooling.evidence_scheduling import (  # noqa: E402
     compile_test_splinter_plan,
     validate_test_splinter_results,
 )
+from bcf_governance.tooling.governance_validation.environment_boundaries import (  # noqa: E402
+    EnvironmentBoundaryError,
+    validate_environment_boundaries,
+)
 from bcf_governance.tooling.runtime_capacity import (  # noqa: E402
     allocate_child_execution_state,
     retire_execution_state,
+)
+from bcf_governance.tooling.test_duration_observations import (  # noqa: E402
+    TestDurationObservationError,
+    load_test_duration_observations,
 )
 from bcf_governance.tooling.test_manifests import collect_selector_map  # noqa: E402
 from bcf_governance.tooling.test_splinter_proofs import (  # noqa: E402
@@ -49,10 +52,7 @@ from bcf_governance.tooling.test_splinter_proofs import (  # noqa: E402
     toolchain_sha256,
     write_successful_proof,
 )
-from bcf_governance.tooling.test_duration_observations import (  # noqa: E402
-    TestDurationObservationError,
-    load_test_duration_observations,
-)
+
 POLICY_PATH = REPO_ROOT / "governance/self-governance-policy.yml"
 GATE_CONTRACTS_PATH = REPO_ROOT / "governance/gate-contracts.yml"
 
@@ -157,6 +157,15 @@ def _run_test_splinters(
         identity=identity,
         resources_compatible=resources_compatible,
     )
+    for splinter in plan["splinters"]:
+        selectors = splinter["selectors"]
+        if not isinstance(selectors, list) or not selectors or any(
+            not isinstance(value, str)
+            or not value
+            or any(separator in value for separator in ("\0", "\r", "\n"))
+            for value in selectors
+        ):
+            _fail(gate, "test splinter selectors must be nonempty single-line strings")
     toolchain = toolchain_sha256(REPO_ROOT, Path(sys.executable))
     current_provider = {
         "repository": os.environ.get("GITHUB_REPOSITORY", "local"),
@@ -207,12 +216,17 @@ def _run_test_splinters(
         }
     leases = {}
     worktrees: dict[str, Path] = {}
+    selector_files: dict[str, Path] = {}
     temporary = tempfile.TemporaryDirectory(prefix="bcf-test-splinters-")
     try:
         for splinter in plan["splinters"]:
             splinter_id = str(splinter["id"])
             if splinter_id in reusable:
                 continue
+            selector_path = Path(temporary.name) / f"{splinter_id}.selectors.txt"
+            selector_path.write_text("\n".join(splinter["selectors"]) + "\n", encoding="utf-8")
+            selector_path.chmod(0o400)
+            selector_files[splinter_id] = selector_path
             lease = allocate_child_execution_state(
                 os.environ, execution_id=f"test:{splinter_id}"
             )
@@ -272,7 +286,7 @@ def _run_test_splinters(
                     "-q",
                     "-p",
                     "no:cacheprovider",
-                    *[str(value) for value in splinter["selectors"]],
+                    f"@{selector_files[splinter_id]}",
                     f"--basetemp={base_temp}",
                     f"--junitxml={splinter_junit}",
                 ],

@@ -1,29 +1,28 @@
 from __future__ import annotations
 
-import subprocess
-import sys
 import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 import yaml
 
 from bcf_governance.tooling import preflight
-from bcf_governance.tooling.governance_validation.common import (
-    GovernanceValidationError,
-)
-from bcf_governance.tooling.governance_validation.preflight_repository_context import (
-    pr_context,
-)
 from bcf_governance.tooling.governance_validation.authored_phase_state import (
     AuthoredPhaseStateError,
     validate_authored_phase_state,
 )
+from bcf_governance.tooling.governance_validation.common import (
+    GovernanceValidationError,
+)
 from bcf_governance.tooling.governance_validation.preflight_diagnostics import (
     write_preflight_diagnostic,
 )
-
+from bcf_governance.tooling.governance_validation.preflight_repository_context import (
+    pr_context,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 

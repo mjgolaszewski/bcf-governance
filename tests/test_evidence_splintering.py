@@ -16,7 +16,6 @@ from bcf_governance.tooling.runtime_capacity import (
     retire_execution_state,
 )
 
-
 IDENTITY = {
     "subject_commit": "a" * 40,
     "subject_tree": "b" * 40,
