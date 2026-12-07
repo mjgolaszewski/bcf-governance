@@ -15,6 +15,7 @@ class SemanticYAMLError(ValueError):
 class _YAMLConstructor(Protocol):
     """The pinned PyYAML constructor API is unannotated in its published stubs."""
     def construct_object(self, node: yaml.Node, deep: bool = False) -> Any: ...
+    def dispose(self) -> None: ...
 
 
 class _UniqueKeyLoader(yaml.SafeLoader):
@@ -59,10 +60,11 @@ def load_unique_yaml_text(text: str | bytes) -> Any:
     """Decode governed YAML without discarding duplicate authored keys."""
     try:
         loader = _UniqueKeyLoader(text)
+        constructor: _YAMLConstructor = loader
         try:
             return loader.get_single_data()
         finally:
-            loader.dispose()
+            constructor.dispose()
     except (UnicodeError, TypeError, yaml.YAMLError, SemanticYAMLError) as exc:
         raise SemanticYAMLError(str(exc)) from exc
 
