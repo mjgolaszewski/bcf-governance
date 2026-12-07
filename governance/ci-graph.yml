@@ -6,7 +6,7 @@ default_branch: main
 trusted_controller: {kind: self_governance_policy, policy_path: governance/self-governance-policy.yml}
 evidence_storage: {path: governance/evidence-storage.yml, sha256: e7616b0c43cc0106779b5bab99ec9c1e5e8d30cbc51bff57a3698cb82454fdaa}
 value_sources:
-  self-policy: {kind: yaml, path: governance/self-governance-policy.yml, sha256: 0de7672c904c9c30bb1f5052fbb79e19d22d4e4f2f54a38a685bfd75e50a4ff7}
+  self-policy: {kind: yaml, path: governance/self-governance-policy.yml, sha256: a45787e055521ee6ed848c1fba5a7df9382ce422fd80a63422cf2804d0c8dad4}
   release-contract: {kind: yaml, path: governance/public-contracts.yml, sha256: 9a20fa4009b3102a940beffd81cabe187dfbc42958a4278269578fc5518c30a6}
   protection-contract: {kind: yaml, path: governance/github-protection.yml, sha256: 5f8c6fcd0d569e17050f694571474faa0f7538d12a5d11cc51891cf01c59a53a}
   automation-contract: {kind: yaml, path: governance/automation-producers.yml, sha256: 74c02575f7599f9e4a82cacc60f6d60692ee81dd1f7bec20441e6b375cf77cce}
