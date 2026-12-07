@@ -47,6 +47,9 @@ memory_retention_policy:
   - preserve_replacement_reference_when_available
 environment_facts:
   current_repo_state:
+  - Dec07 maintainedsupport7037182:424source/424freshinstalled,807exactfiles,5arch/16filetype/lint/build/CLI PASS; separatecohorts
+    with unchangedsource reuse. Activebranchfeat/394-controller-support; full2.5head7634preserved/local/unpublished. P32active/incomplete/P33-P35dormant/0of82whole.
+    Canonical/provider/currentN/native/model/phase/release qualification remains. audits/issue-394/controller-support-maintained-verification-dec07.json
   - 'Dec07 bounded maintained support: active /docker/bcf-394-release-train-terminal branch feat/394-controller-support rooted
     at official d180; full2.5source/history preserved on feat/394-release-train-terminal at7634ec43. P32active/incomplete,
     P33-P35dormant,0of82whole closed. Contracts/tests first; prepared support is not yet integrated or installed-qualified.
