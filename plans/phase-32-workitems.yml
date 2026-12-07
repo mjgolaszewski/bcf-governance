@@ -51,6 +51,7 @@ workitems:
   status: TODO
   summary: Schema-validate and compile complete context-qualified lifecycle contracts through existing CI edges
   acceptance:
+  - Mechanically inventory workspace and source-history divergence and block retirement pending reviewed source dispositions
   - Declare one active checkout and branch per project with authoritative remote; register temporary worktrees by owner purpose
     and retirement boundary; distinguish historical local remotes from publication destinations
   - Checkpoint each bounded change on the declared branch and push to its declared remote; report dirty source and unpushed
