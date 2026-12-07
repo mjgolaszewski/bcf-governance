@@ -241,6 +241,7 @@ def test_splinter_launcher_executes_oversized_and_exact_selectors(selector_launc
 @pytest.mark.parametrize("bad", ["", "a\nb", "a\rb", "a\0b", 7])
 def test_splinter_launcher_rejects_ambiguous_selectors_before_allocation(
     selector_launcher, monkeypatch: pytest.MonkeyPatch, bad: object,
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     gate, repo, contract, nodes, _selectors = selector_launcher
     nodes.clear()
@@ -252,5 +253,10 @@ def test_splinter_launcher_rejects_ambiguous_selectors_before_allocation(
     monkeypatch.setattr(gate, "toolchain_sha256", refuse)
     monkeypatch.setattr(gate.tempfile, "TemporaryDirectory", refuse)
     monkeypatch.setattr(gate, "allocate_child_execution_state", refuse)
-    with pytest.raises((SystemExit, ValueError), match="selector|inventory"):
+    with pytest.raises((SystemExit, ValueError)) as failure:
         gate._run_test_splinters("test", contract, repo / ".artifacts/test.xml")
+    if isinstance(failure.value, SystemExit):
+        assert failure.value.code == 1
+        assert "selectors must be nonempty single-line strings" in capsys.readouterr().err
+    else:
+        assert "inventory" in str(failure.value)
