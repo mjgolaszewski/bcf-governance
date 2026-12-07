@@ -55,5 +55,26 @@
     "all open full2.5 release obligations"
   ],
   "whole_requirements_closed": 0,
-  "raw_manifest_sha256": "8a1d9ea67e3d4a67d73e94536afb6a12aff7868b8dae89e4e26d29c5a06ef03d"
+  "raw_manifest_sha256": "1350d29f32f87d80876fd08d23228bc85926763031375a4d9c86191852d3b12f",
+  "typed_disposal_followup": {
+    "subject": "6050999a2fd92c11a4d2c4bf0d3636847f4533da",
+    "actual_canonical_failure": {
+      "subject": "0a73342575e6a474f99d729123bfac22a52854db",
+      "gate": "typecheck",
+      "failure_bundle": "345c9464e04c38073548475d16bb9f50d8259b2233bcdbd56f514ba19a10df27",
+      "diagnostic": "Call to untyped PyYAML dispose in typed context",
+      "no_qualification": true
+    },
+    "repair": "existing typed PyYAML interface now declares dispose; same SafeLoader instance and lifecycle",
+    "qualification": {
+      "strict_mypy_modules": 344,
+      "strict_mypy": "PASS",
+      "affected_tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scoped_lint": "PASS"
+    },
+    "remaining": "canonical mirrors and full repaired-subject qualification"
+  }
 }

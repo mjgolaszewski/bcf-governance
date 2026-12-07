@@ -133,5 +133,65 @@
     "name": "guarded-job.stderr",
     "retained": "controller-support-safe-yaml-owned-repair-20261207--guarded-job.stderr.gz",
     "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "stage": "controller-support-safe-yaml-submit-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-safe-yaml-submit-20261207--terminal.json.gz",
+    "uncompressed_sha256": "31117684e995d5c3ee479069594d4335488c542cd46415eaf731aba357dc55f4"
+  },
+  {
+    "stage": "controller-support-safe-yaml-submit-20261207",
+    "name": "canonical-result.json",
+    "retained": "controller-support-safe-yaml-submit-20261207--canonical-result.json.gz",
+    "uncompressed_sha256": "012935ad0d5b0329c2841bc592438f87db2929e6355d5dda21371fa52fb19b5d"
+  },
+  {
+    "stage": "controller-support-safe-yaml-submit-20261207",
+    "name": "canonical.stderr",
+    "retained": "controller-support-safe-yaml-submit-20261207--canonical.stderr.gz",
+    "uncompressed_sha256": "ab78c08b1203345ad8bf9966671089d0a4903a4ce61f064a2f359ff0eb96d890"
+  },
+  {
+    "stage": "controller-support-safe-yaml-typed-dispose-20261207",
+    "name": "terminal.json",
+    "retained": "controller-support-safe-yaml-typed-dispose-20261207--terminal.json.gz",
+    "uncompressed_sha256": "da7be0d366723a156b670134575ace86e3961b04e23f7900fe9b65a0e58cd90f"
+  },
+  {
+    "stage": "controller-support-safe-yaml-typed-dispose-20261207",
+    "name": "results.json",
+    "retained": "controller-support-safe-yaml-typed-dispose-20261207--results.json.gz",
+    "uncompressed_sha256": "8a980eff7f619e1250654eb699db638be74d302376bd632b8ca345a04a6f70c8"
+  },
+  {
+    "stage": "controller-support-safe-yaml-typed-dispose-20261207",
+    "name": "affected-green.xml",
+    "retained": "controller-support-safe-yaml-typed-dispose-20261207--affected-green.xml.gz",
+    "uncompressed_sha256": "6c7a058c5dcc0ebd675bed4d385f432c067c46dcd054ed0580ade28eb093e9f4"
+  },
+  {
+    "stage": "controller-support-safe-yaml-typed-dispose-20261207",
+    "name": "affected-green.stdout",
+    "retained": "controller-support-safe-yaml-typed-dispose-20261207--affected-green.stdout.gz",
+    "uncompressed_sha256": "017b5c7376acdf0ead8e7d4103edfe6935e6c80fc30de3e5ed9d31860f97fa76"
+  },
+  {
+    "stage": "controller-support-safe-yaml-typed-dispose-20261207",
+    "name": "strict-mypy.stdout",
+    "retained": "controller-support-safe-yaml-typed-dispose-20261207--strict-mypy.stdout.gz",
+    "uncompressed_sha256": "03cf05de77aaffb8bdff2e97d276ad904a931ebc9e8056766d86657e43f76961"
+  },
+  {
+    "stage": "controller-support-safe-yaml-typed-dispose-20261207",
+    "name": "strict-mypy.stderr",
+    "retained": "controller-support-safe-yaml-typed-dispose-20261207--strict-mypy.stderr.gz",
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "stage": "controller-support-safe-yaml-typed-dispose-20261207",
+    "name": "lint.stdout",
+    "retained": "controller-support-safe-yaml-typed-dispose-20261207--lint.stdout.gz",
+    "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
   }
 ]
