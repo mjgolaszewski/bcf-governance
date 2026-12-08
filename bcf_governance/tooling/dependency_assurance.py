@@ -143,12 +143,13 @@ def selected_dependency_snapshot(python: Path, plan: object) -> dict[str, Any]:
             if name in roots and requirement.specifier and not requirement.specifier.contains(
                     versions[name], prereleases=True):
                 raise ValueError("installed root violates admitted requirement")
+        reference_order = {ref: index for index, ref in enumerate(refs)}
         for row, ref in zip(dependencies, refs, strict=True):
             if (not isinstance(row, dict) or set(row) != {"ref", "dependsOn"} or row["ref"] != ref
                     or not isinstance(row["dependsOn"], list)
                     or any(not isinstance(x, str) for x in row["dependsOn"])
-                    or row["dependsOn"] != sorted(set(row["dependsOn"]))
-                    or not set(row["dependsOn"]) <= set(refs)):
+                    or not set(row["dependsOn"]) <= set(refs)
+                    or row["dependsOn"] != sorted(set(row["dependsOn"]), key=reference_order.__getitem__)):
                 raise ValueError("invalid dependency edges")
         digest = hashlib.sha256(json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         if digest != response["inventory_sha256"]:

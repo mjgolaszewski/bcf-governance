@@ -132,3 +132,30 @@ def test_legacy_key_cannot_match_measured_route(environment_case, tmp_path):
     if legacy == measured:
         pytest.fail("measured route has no distinct installed-environment binding")
     assert owner.identity_digest(legacy) != owner.identity_digest(measured)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_dependency_edges_use_distribution_name_order(tmp_path, monkeypatch, reverse):
+    from bcf_governance.tooling import dependency_assurance as assurance
+
+    selected = tmp_path / "venv/bin/python"
+    names = ["example", "pip", "pip-api"]
+    refs = [f"pkg:pypi/{name}@1.0" for name in names]
+    children = refs[1:][::-1] if reverse else refs[1:]
+    inventory = {"roots": ["example"],
+        "components": [{"type": "library", "name": name, "version": "1.0", "bom-ref": ref}
+                       for name, ref in zip(names, refs, strict=True)],
+        "dependencies": [{"ref": ref, "dependsOn": children if index == 0 else []}
+                         for index, ref in enumerate(refs)]}
+    payload = {"schema_version": "1.0", "prefix": str(selected.parent.parent),
+        "inventory": inventory, "inventory_sha256": hashlib.sha256(
+            json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()).hexdigest()}
+    monkeypatch.setattr(subprocess, "run", lambda command, **kwargs:
+        subprocess.CompletedProcess(command, 0, json.dumps(payload), ""))
+    plan = {"requirements": ["example>=1"], "requires_python": ">=3.11",
+            "source_kind": "fixture", "source_sha256": "a" * 64}
+    if reverse:
+        with pytest.raises(assurance.DependencyAssuranceError):
+            assurance.selected_dependency_snapshot(selected, plan)
+    else:
+        assert assurance.selected_dependency_snapshot(selected, plan)["inventory"] == inventory
