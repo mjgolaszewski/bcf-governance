@@ -126,3 +126,15 @@ def test_reverse_coverage_is_complete_and_precedes_effect_aggregate(operation_ca
         contracts._validate_operations(root, payload, inventory)
     assert str(caught.value) == "unclassified public application operations: population:unclassified-a, population:unclassified-z"
     assert caught.value.operation_failures == ()
+
+
+def test_operation_validation_has_one_responsibility_owner():
+    import ast
+    from pathlib import Path
+    from bcf_governance.tooling import semantic_authority_operations as operations
+    assert contracts._validate_operations is operations._validate_operations
+    facade = ast.parse(Path(contracts.__file__).read_text())
+    owner = ast.parse(Path(operations.__file__).read_text())
+    assert not any(isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                   and node.name == "_validate_operations" for node in facade.body)
+    assert [node.name for node in owner.body if isinstance(node, ast.FunctionDef)] == ["_validate_operations"]

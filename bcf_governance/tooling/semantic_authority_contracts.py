@@ -19,6 +19,7 @@ from .semantic_authority_migrations import (
     SemanticMigrationError,
     validate_exact_base_migrations,
 )
+from .semantic_authority_operations import _validate_operations as _validate_operations
 from .semantic_derivations import (
     SemanticDerivationError,
     collect_provenance,
@@ -29,15 +30,24 @@ from .semantic_locking import atomic_write as atomic_write
 from .semantic_locking import render_lock_yaml as render_lock_yaml
 from .semantic_locking import sha256_bytes, stable_payload_digest
 from .semantic_operation_effects import (
-    SemanticOperationEffectError,
-    validate_operation_effects,
+    SemanticOperationEffectError as SemanticOperationEffectError,
+)
+from .semantic_operation_effects import (
+    validate_operation_effects as validate_operation_effects,
 )
 from .semantic_operation_python import (
     _expression_symbol,
-    _function_for_entrypoint,
     _module_aliases,
 )
-from .semantic_operation_registrations import TypedRegistrationError, discover_typed_registrations
+from .semantic_operation_python import (
+    _function_for_entrypoint as _function_for_entrypoint,
+)
+from .semantic_operation_registrations import (
+    TypedRegistrationError as TypedRegistrationError,
+)
+from .semantic_operation_registrations import (
+    discover_typed_registrations as discover_typed_registrations,
+)
 from .semantic_operation_typescript import (
     TypeScriptOperationPopulationError,
     discover_typescript_population,
@@ -496,113 +506,6 @@ def _validate_operation_structure(
     return population_ids
 
 
-def _validate_operations(
-    repo_root: Path, payload: dict[str, Any], inventory: dict[str, Any],
-    *, unresolved_dynamic_policy: str = "fail_closed",
-) -> list[dict[str, Any]]:
-    _schema(repo_root, "application-operations.schema.json", payload)
-    populations = payload["populations"]
-    _validate_operation_structure(payload)
-    # Specialize actual lexical handlers only for the explicit closed adapter.
-    # Copy the inventory: the caller never receives a fabricated cached graph.
-    inventory = {**inventory, "functions": list(inventory.get("functions", []))}
-    discovered = {}
-    typed_bindings = {}
-    for row in populations:
-        if row["adapter"] == "python_typed_registrations":
-            try:
-                entries, bound = discover_typed_registrations(repo_root, row, inventory)
-            except TypedRegistrationError as exc:
-                raise SemanticAuthorityError(str(exc)) from exc
-            discovered[str(row["id"])] = entries
-            inventory["functions"].extend(bound)
-            typed_bindings.update({item["symbol"]: item["registration_binding"] for item in bound})
-        else:
-            discovered[str(row["id"])] = (
-                _discover_population(repo_root, row, inventory)
-                if row["adapter"] == "typescript_exports"
-                else _discover_population(repo_root, row)
-            )
-    origin_cache: dict[tuple[int, str, tuple[tuple[str, str], ...]], dict[str, Any]] = {}
-    classified: dict[tuple[str, str], str] = {}
-    functions = {str(row["symbol"]): row for row in inventory.get("functions", [])}
-    observations: list[dict[str, Any]] = []
-    operation_failures: list[str] = []
-    observation_keys: dict[str, set[str]] = {}
-    for operation in payload["operations"]:
-        population_id = str(operation["population"])
-        key = str(operation["population_key"])
-        slot = (population_id, key)
-        if slot in classified:
-            raise SemanticAuthorityError(
-                f"public operation {population_id}:{key} is multiply classified by {classified[slot]} and {operation['id']}"
-            )
-        classified[slot] = str(operation["id"])
-        actual_symbol = discovered[population_id].get(key)
-        if actual_symbol is None:
-            raise SemanticAuthorityError(f"operation {operation['id']} is stale; {population_id}:{key} is not discovered")
-        if operation["entrypoints"] != [actual_symbol]:
-            raise SemanticAuthorityError(
-                f"operation {operation['id']} entrypoints must exactly match discovered {actual_symbol}"
-            )
-        kind = str(operation["semantic_kind"])
-        binding = typed_bindings.get(actual_symbol)
-        if binding is not None:
-            query = binding["dispatch"] == "ask"
-            if (kind != ("query" if query else "command")
-                    or bool(operation["authoritative_read"]) != query
-                    or bool(operation["authoritative_mutation"]) == query):
-                raise SemanticAuthorityError(
-                    f"operation {operation['id']} classification contradicts actual typed dispatch"
-                )
-        mutates = bool(operation["authoritative_mutation"])
-        confers = bool(operation["authority_conferral"])
-        if kind in READ_ONLY_KINDS and (mutates or confers):
-            raise SemanticAuthorityError(f"{kind} operation {operation['id']} cannot mutate or confer authority")
-        if kind == "projection" and not operation["produces_projection"]:
-            raise SemanticAuthorityError(f"projection operation {operation['id']} must construct a read model")
-        if kind not in MUTATING_KINDS and (operation["allowed_mutation_ports"] or operation["allowed_authority_ports"]):
-            raise SemanticAuthorityError(f"non-mutating operation {operation['id']} cannot declare mutation or authority ports")
-        if mutates and not operation["allowed_mutation_ports"]:
-            raise SemanticAuthorityError(f"mutating operation {operation['id']} requires a declared mutation port")
-        if confers and not operation["allowed_authority_ports"]:
-            raise SemanticAuthorityError(f"authority operation {operation['id']} requires a declared authority port")
-        if operation["model_callable"] and confers:
-            raise SemanticAuthorityError(f"model-callable operation {operation['id']} cannot confer authority")
-        function = _function_for_entrypoint(repo_root, actual_symbol, functions)
-        if function is None:
-            raise SemanticAuthorityError(
-                f"operation {operation['id']} entrypoint is absent from the shared source inventory"
-            )
-        try:
-            write_count, authority_count = validate_operation_effects(
-                operation, str(function["symbol"]), inventory,
-                unresolved_dynamic_policy=unresolved_dynamic_policy, _origin_cache=origin_cache, experimental_protocols=False, _observation_keys=observation_keys,
-                source_modules=tuple(str(row["source"]) for row in populations if row["id"] == population_id),
-            )
-        except SemanticOperationEffectError as exc:
-            operation_failures.append(str(exc))
-            continue
-        observations.append({
-            "operation": operation["id"], "kind": kind, "entrypoint": actual_symbol,
-            "write_effect_count": write_count, "authority_effect_count": authority_count,
-            "execution_qualified": False, "effect_contract": "published-explicit-effects-v1",
-        })
-    missing = sorted(
-        f"{population_id}:{key}"
-        for population_id, entries in discovered.items()
-        for key in entries
-        if (population_id, key) not in classified
-    )
-    if missing:
-        raise SemanticAuthorityError("unclassified public application operations: " + ", ".join(missing))
-    if operation_failures:
-        omitted = max(0, len(operation_failures) - 32)
-        suffix = f"; {omitted} additional failing operations omitted" if omitted else ""
-        error = SemanticAuthorityError("; ".join(operation_failures[:32]) + suffix)
-        error.operation_failures = tuple(operation_failures)
-        raise error
-    return observations
 
 
 def collect_representation_provenance(
