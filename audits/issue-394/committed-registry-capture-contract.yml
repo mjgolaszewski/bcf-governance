@@ -1,0 +1,36 @@
+{
+  "document": {
+    "kind": "bounded_source_contract",
+    "authority": false
+  },
+  "scope": "One committed registry capture passed as the same bytes/digest through existing loader; existing return shapes and default API unchanged",
+  "bounded_context": "semantic_authority",
+  "architectural_layer": "tooling",
+  "operation_side": "query",
+  "owner": "home:bcf-394-release-train-terminal:bcf-394-sentinel",
+  "prerequisite_subject": "0512e2b6bef04cc26de3a0fdb67788e79f87fe83",
+  "target_modules": [
+    "bcf_governance/tooling/semantic_authority_contracts.py"
+  ],
+  "dependencies": [
+    "semantic_source_paths.committed_regular_blob_capture",
+    "existing captured application-registry loader and fixed consumer schema"
+  ],
+  "expected_tests": [
+    "single capture despite dirty/missing/linked working policy",
+    "wrong subject and nonregular/missing committed blob refusal before load",
+    "inconsistent captured bytes/digest/subject/path/credit fields refusal",
+    "default dictionary/tuple API unchanged"
+  ],
+  "forbidden_surfaces": [
+    "PR453 immutable branch/commit and evidence",
+    "active policy1.0/model declarations",
+    "runtime/native/namespace/frame approval",
+    "strict factory adaptation from source-only effect counts",
+    "manual generated mirrors/workflow/authority pins",
+    "phase advancement"
+  ],
+  "module_limit": 800,
+  "source_size_before": 733,
+  "qualification_limit": "Observation only; caller authenticates repository/policy/source/producer custody; no runtime certification"
+}
