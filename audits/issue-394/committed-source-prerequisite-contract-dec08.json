@@ -1,0 +1,157 @@
+{
+  "schema_version": "1.0",
+  "kind": "private_committed_source_prerequisite_contract_draft",
+  "owner": "home:bcf-394-release-train-terminal:bcf-394-sentinel",
+  "prepared_by": "/root/source_continuity_dec06",
+  "purpose": "Prepare the first bounded committed-source and exact inventory-subject migration, before protected runtime-context/native namespace producer work.",
+  "retirement": "Retire this private draft after its disposition is recorded in the canonical workplan or replaced by reviewed implementation contracts; preserve unique source and reachable Git history.",
+  "status": "authored_contract_not_executed_not_qualified",
+  "authority": false,
+  "execution_qualified": false,
+  "runtime_context_qualified": false,
+  "custody": "Root is sole executor and holds canonical reconciliation custody on the original fence. This draft grants no allocation, signing, publication or runtime trust.",
+  "subjects": {
+    "maintained": "c8e7e258d63de39fd9e4de60207c2b3a440926aa",
+    "preserved_strict": "7634ec43388489f3ace0bca03a4eb480017c0c36",
+    "preserved_source_owner_blob": "f2bacc5fdfdb0023cbc1be264cd7d286e8ee7cee",
+    "meaning": "Immutable local source comparison, not live provider or runtime qualification. Active HEAD may advance during root reconciliation."
+  },
+  "chain": {
+    "invariant": "An exact-mode inventory represents every Python regular blob of one locally available exact commit/tree and no additional, omitted, duplicate, unresolved or mismatching proposed source file. Git observations execute no candidate source or configured source conversion helpers and confer no authority.",
+    "domain_owner": "bcf_governance/tooling/semantic_source_paths.py owns local Git object observations; semantic_ownership_inventory.py owns admission of proposed source into Python parsing.",
+    "primitive": "Sanitized admitted binary Git reads; exact subject/type/tree checks; complete tree enumeration; regular blob capture with recomputed Git OID and SHA256; exact proposed path-set and bytes/mode checks.",
+    "operation": "Capture an exact committed tree or regular blob, then optionally bind discover_python_source to that exact Python population while preserving its existing default contract.",
+    "producer": "Existing local Git object database and proposed regular source bytes. Repository and subject selection remain caller-authenticated; this slice creates no approved native/model producer.",
+    "consumer": "Maintained discover_python_source with optional source_subject. Runtime-context factory, protected producer custody and native-namespace subject1.1 consumers remain unavailable prerequisites.",
+    "evidence": "Retained contract controls below, new affected maintained source-reader/inventory results, and exact installed evidence when executed by root. Historical pass reports do not qualify the migrated bytes.",
+    "terminal_consequence": "Malformed, unavailable, redirected, incomplete, unresolved or mismatching subjects remain typed blockers. Successful local observations retain authority=false and execution_qualified=false; successful exact inventory adds source_population and authority=false without runtime/model/native approval."
+  },
+  "complete_canonical_production_change_population": [
+    {
+      "path": "bcf_governance/tooling/semantic_source_paths.py",
+      "delta": "Reuse preserved exact-object owner and route existing candidate_source_files through its admitted sanitized Git reader; retain existing candidate API signature and working-tree path behavior.",
+      "required_apis": [
+        "_source_git_environment",
+        "_source_git",
+        "_exact_subject",
+        "_committed_git",
+        "_validate_committed_subject",
+        "committed_source_tree_population",
+        "committed_python_source_population",
+        "_capture_committed_regular_blob",
+        "committed_regular_blob_capture",
+        "committed_application_registry_identity"
+      ],
+      "deferred_optional_api": "committed_python_source_delta is self-contained source-continuity utility, but not necessary for this first prerequisite. Its retained test must not be silently included if the API is deferred."
+    },
+    {
+      "path": "bcf_governance/tooling/semantic_ownership_inventory.py",
+      "delta": "Add only optional keyword source_subject=None and narrow exact-population admission. Preserve maintained parser, fact construction and default output. Add allow_empty to tracked_python_files only to admit an exact empty population.",
+      "preserved_regions": [
+        "strict lines115-136: subject, unresolved-entry and complete path-set admission",
+        "strict lines154-168: exact per-file bytes/mode admission and typed source-disappearance refusal",
+        "strict lines315-316: exact inventory source_population and authority=false"
+      ],
+      "excluded": [
+        "call_contracts_version",
+        "initialization_contracts_version",
+        "import_roots migration",
+        "strict lexical scope/parser restoration",
+        "published_source_effects restoration"
+      ]
+    }
+  ],
+  "excluded_production_changes": [
+    "semantic_operation_python._inventory_source_subject is not needed by the first operation and remains deferred",
+    "bootstrap and supervisor restoration",
+    "runtime-context factory and model bindings",
+    "protected receipt policy/authority migration",
+    "native namespace producer or certification",
+    "deadline/provider/scheduler migration",
+    "manual generated template or workflow-pin edits"
+  ],
+  "projection_policy": "Generated mirrors/resources and manifests are owned by canonical reconciliation, not this private draft. Their affected population must be derived by that owner for the actual implementation.",
+  "admission_contract": {
+    "subject": "Exact lowercase 40-hex commit_sha/tree_sha; reject noncommit objects and mismatching commit/tree before enumeration. Missing local objects refuse without lazy fetching.",
+    "population": "Enumerate the complete exact tree. Preserve regular executable/nonexecutable blobs; retain links and submodules as unresolved observations, then refuse them for exact inventory. Require proposed relative path set to equal all committed Python blobs, with no duplicate or subset. Sort exact-mode paths deterministically.",
+    "source": "Require proposed regular file bytes to hash to the committed blob OID and owner executable bit to match Git mode; unavailable bytes/mode produce SemanticInventoryError. Never evaluate candidate source.",
+    "blob": "Require canonical UTF-8 repository-relative path without empty/dot/dotdot/backslash/NUL components; require exactly one regular blob, preserve bytes and independently recompute its OID/SHA256.",
+    "causal_rejection": {
+      "retained_proven_guarantee": "Subject, unresolved-entry and complete proposed path-set rejection occurs before any AST parsing. Each file's bytes and mode are checked immediately before that file is parsed.",
+      "retained_limit": "Strict per-file loop does not establish that a later file mismatch rejects before earlier valid files are parsed. Its first-file mismatch control does not prove whole-population preadmission.",
+      "first_slice_contract": "Preserve the retained guarantees without preloading the complete population. Capture each file's raw bytes, admit its bytes/mode, and parse those exact captured bytes. No second read may substitute unchecked text.",
+      "limit_and_control_scope": "No atomic filesystem snapshot or whole-call runtime protection is established. A multi-file control may document the retained per-file causal behavior, but must not demand whole-population preadmission. Later protected collection context is a separate obligation."
+    },
+    "default_compatibility": "source_subject omitted or None preserves maintained inventory shape and behavior; exact empty population is observation-only, not execution authority."
+  },
+  "maintained_process_compatibility": {
+    "method": "Read-only AST dumps without source imports or test execution, compared maintained c8e7e258 with preserved7634ec43.",
+    "identical_nodes": [
+      {
+        "path": "bcf_governance/tooling/bootstrap/contracts.py",
+        "name": "ChildProcessEnvironment",
+        "ast_sha256": "018ad59f4660c71289312783811b208d215233abc5b8145f3758e3a92fa29881"
+      },
+      {
+        "path": "bcf_governance/tooling/bootstrap/environment.py",
+        "name": "_ChildProcessEnvironment",
+        "ast_sha256": "75e3dd4e600f2120b634049cbf513d969365d543b57c5e708d9c049b6b82372e"
+      },
+      {
+        "path": "bcf_governance/tooling/bootstrap/environment.py",
+        "name": "child_process_environment",
+        "ast_sha256": "bb32af71719b0510b954d356ed575f51a3b44386573634262bc0bd4f14806173"
+      },
+      {
+        "path": "bcf_governance/tooling/evidence_process_supervisor.py",
+        "name": "BinaryCommandObservation",
+        "ast_sha256": "2d7cbe79d8870fc84c36921ca687eea555269a5a6ac6c41d5568c114930bd77c"
+      }
+    ],
+    "run_admitted_command_ast_sha256_in_source_order": [
+      "4354137acf265e958c24e4e7c55ea66249214b350d764859c3962f396dfde58a",
+      "4048ce74b3ad3358a77064285919121b400104feb4b5299a783232ba99d70170",
+      "56d391ca7f00ff6c89d1a34377574ab68558ad129bae351031014b7e37ef2386",
+      "ed4e0122442e53d613bae1c24af373b9d1e725f51896b3da54ab9ee5ed247b36",
+      "3683d5308bf57bbe251d32936bf40a1028a6a49255117760e37eb65092b4b98b",
+      "536e81f0c7a8c543d0562d55d22039f748df5e49a9124560d0a19706ef79d312"
+    ],
+    "decision": "Reuse maintained process/environment owner bytes and qualification for their exact subjects. Do not remove maintained Python3.11 lint annotations. New source-reader integration still needs affected qualification."
+  },
+  "retained_controls": [
+    {
+      "path": "tests/test_semantic_source_paths.py",
+      "reuse": "Subject/tree/type/replacement identity; complete population; modes/unusual paths/links/gitlinks; malformed records; exact blob capture and unsafe paths; optional exact inventory/default compatibility; missing/dirty/untracked/subset/wrong-mode refusal before parsing; deterministic order/disappearing source.",
+      "selection": "Select only controls for integrated APIs; delta control depends on optional committed_python_source_delta."
+    },
+    {
+      "path": "tests/test_source_git_local_objects.py",
+      "reuse": "Actual missing-local blob/tree counterfactual demonstrates native promisor helper execution; admitted source query must refuse without helper, including hostile ambient lazy-fetch/protocol settings."
+    },
+    {
+      "path": "tests/test_source_process_ports.py",
+      "reuse": "test_source_git_environment_filters_redirects_and_observes_late_process_values",
+      "exclude": "Trusted controller _git_command redirection tests belong to its separate owner."
+    },
+    {
+      "path": "tests/test_source_repository_environment.py",
+      "reuse": "Only committed-source environment redirection controls relevant to integrated source owner.",
+      "exclude": "Do not import preflight integration into this migration merely to run the whole historical test module."
+    }
+  ],
+  "evidence_reuse_limits": [
+    "Preserved immutable code and test contracts can be reused; no historical result is reattributed to a new source subject.",
+    "Unchanged admitted process/environment implementation can reuse valid evidence tied to its exact subject and scope.",
+    "Run affected source-reader and exact-inventory controls for material changed bytes; root chooses one consolidated canonical pipeline at the proper boundary.",
+    "Fresh installed qualification must bind the actual delivered artifact and imports. No optional native/model/provider/release credit follows from source observations."
+  ],
+  "execution_record": {
+    "tests_run": false,
+    "imports_run": false,
+    "active_source_mutated": false,
+    "network_used": false,
+    "bus_used": false,
+    "implementation_created": false
+  },
+  "active_baseline": "900bc65430b9331e9918c24150ce354d337fb23c"
+}
