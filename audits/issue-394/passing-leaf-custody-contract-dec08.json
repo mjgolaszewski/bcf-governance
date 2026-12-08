@@ -1,0 +1,71 @@
+{
+  "authority": false,
+  "status": "AUTHORED_CONTRACT_NOT_IMPLEMENTED_NOT_QUALIFIED",
+  "reviewer": "native_gap",
+  "invariant": "A completed passing producer retains its exact receipt, session and declared artifacts before starting the next producer; failed train remains failed. Retention grants no reuse eligibility.",
+  "domain_owner": "local prospective proof custody",
+  "primitive_owner": "bcf_governance/tooling/local_proof_bundles.py",
+  "operation": "capture_producers; after passed result and validduration, before next producer",
+  "producer": "existing capture_gate produces original receipts and artifacts",
+  "consumer": "later existing truth_receipts/load_receipts, evidence_claim_resolution/eligible_claim_receipts and claim applicability owners; no new selector or automatic skip in this slice",
+  "custody_proposition": "exact completed leaf snapshot; distinct from full proof and truncated failure diagnostics",
+  "input_admission": [
+    "passed result and validduration",
+    "exact producer/session/subject bindings",
+    "canonical relative artifact references",
+    "regular nonsymlink files with exact declared lengths/digests",
+    "no missing/extra/changing/escaping/special inputs"
+  ],
+  "publication": [
+    "content-addressed existing staging/atomic-publication pattern",
+    "verify source and staged bytes before atomic visibility",
+    "validate existing destination, never assume existing meansvalid",
+    "interruption exposes no partial bundle",
+    "failed persistence is explicit, never claim retained evidence after failure"
+  ],
+  "authority_labels": {
+    "local_non_authoritative": true,
+    "whole_proof_complete": false,
+    "automatic_proof_reuse_allowed": false,
+    "provider_authority_substituted": false
+  },
+  "storage_policy_owner": "bcf_governance/tooling/evidence_storage_contracts.py:load_storage_contract",
+  "existing_policy": "governance/evidence-storage.yml",
+  "existing_policy_limits": {
+    "maximum_members": 100000,
+    "maximum_expanded_bytes": 8589934592,
+    "max_asset_bytes": 2147483647,
+    "retention_algorithm": "exact_reference_reachability",
+    "lease_hours": 24,
+    "garbage_collection": "authenticated_unreachable_only"
+  },
+  "unresolved_policy_requirements": [
+    "Existing archive limits bound each snapshot, not total cache growth. Define complete local leaf custody lifecycle before enabling persistent writes.",
+    "Protect active candidate/session and unresolved findings.24hours is not unconditional deletion authority.",
+    "Do not copy policy constants into another owner. Bind actual validated storage contract.",
+    "Do not extend durable-provider retention contracts to local objects by assumption."
+  ],
+  "controls_required": [
+    "A persists before failing B starts",
+    "temporary session removal preserves exact A bytes",
+    "unsafe or stale bindings refuse before publication",
+    "missing/extra/symlink/special/escaping inputs refuse",
+    "changed source or copied bytes refuse",
+    "policy bound overflow refuses",
+    "interrupted publication has no visible partial object",
+    "corrupt existing destination refuses",
+    "full-proof restore does not admit leafcustody",
+    "leafpresence cannot convert aggregatefailure toPASS",
+    "persistencefailure is explicit",
+    "active references and unavailable reachability prevent retirement"
+  ],
+  "terminal_consequence": "Only after exact snapshot and complete lifecycle are qualified may retained leaves be submitted to existing eligibility checks. Metrics remain provenance-bound advisory observations; no direct claimcredit.",
+  "forbidden_surfaces": [
+    "workflowpins",
+    "provider inventory completeness rule",
+    "source-pin fallback",
+    "required claim population",
+    "trust/certification/phase/release authority"
+  ],
+  "whole_requirement_closure_credit": 0
+}

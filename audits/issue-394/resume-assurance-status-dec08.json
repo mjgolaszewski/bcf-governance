@@ -69,13 +69,14 @@
   "independent_followup": {
     "owner": "local_proof_bundles.capture_producers",
     "gap": "Retain exact completed passing leaf/session/artifacts before next producer; later failure currently retires them.",
-    "contract_review": "native_gap read-only; no implementation yet",
+    "contract_review": "native_gap complete; explicit lifecycle/aggregategrowth obligation remainsopen; no implementation",
     "constraints": [
       "Bound custody from existingpolicy",
       "No partial receipt labeled fullproof",
       "Existing eligibility and independentlyrequiredclaims before reuse",
       "Advisory timing observations separatefrom claimauthority"
-    ]
+    ],
+    "contract_path": "audits/issue-394/passing-leaf-custody-contract-dec08.json"
   },
   "raw_manifest_sha256": "c825090e333ae712d6909f51115b892e1d27e3f675ed97af5843149fd35ffb77",
   "phase": "P32 active;P33-P35 dormant",
