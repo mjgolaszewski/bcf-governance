@@ -73,7 +73,7 @@
   "projection_policy": "Generated mirrors/resources and manifests are owned by canonical reconciliation, not this private draft. Their affected population must be derived by that owner for the actual implementation.",
   "admission_contract": {
     "subject": "Exact lowercase 40-hex commit_sha/tree_sha; reject noncommit objects and mismatching commit/tree before enumeration. Missing local objects refuse without lazy fetching.",
-    "population": "Enumerate the complete exact tree. Preserve regular executable/nonexecutable blobs; retain links and submodules as unresolved observations, then refuse them for exact inventory. Require proposed relative path set to equal all committed Python blobs, with no duplicate or subset. Sort exact-mode paths deterministically.",
+    "population": "Enumerate the complete exact tree. Preserve regular executable/nonexecutable blobs; retain links and submodules as unresolved observations, then refuse them for exact inventory. Require proposed relative path set to equal all committed Python blobs, with no duplicate or subset. Sort exact-mode paths deterministically. Explicit file inputs must themselves be canonical regular paths without symlink ancestors; resolving an alias into the expected population is not admission.",
     "source": "Require proposed regular file bytes to hash to the committed blob OID and owner executable bit to match Git mode; unavailable bytes/mode produce SemanticInventoryError. Never evaluate candidate source.",
     "blob": "Require canonical UTF-8 repository-relative path without empty/dot/dotdot/backslash/NUL components; require exactly one regular blob, preserve bytes and independently recompute its OID/SHA256.",
     "causal_rejection": {
@@ -176,5 +176,10 @@
       "manual generated template or workflow-pin edits"
     ],
     "test_contract": "tests/test_committed_source_prerequisite_contract.py (17 functions, 40 cases)"
+  },
+  "review_followup": {
+    "finding": "Explicit-files aliases were resolved to committed identities before bytes/mode admission.",
+    "contract": "3 alias controls require rejection before AST parsing; default unbound API behavior unchanged.",
+    "authority": false
   }
 }

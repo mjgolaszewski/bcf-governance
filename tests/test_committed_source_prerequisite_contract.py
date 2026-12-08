@@ -252,3 +252,25 @@ def test_committed_regular_blob_capture_preserves_exact_bytes_and_policy_identit
 def test_committed_regular_blob_capture_rejects_unsafe_or_absent_paths(repo, path):
     with pytest.raises(ValueError):
         source.committed_regular_blob_capture(repo, path=path, **subject(repo))
+
+
+@pytest.mark.parametrize("alias_kind", ["leaf-symlink", "directory-symlink", "dotdot"])
+def test_exact_explicit_files_reject_path_alias_before_parsing(repo, monkeypatch, alias_kind):
+    from bcf_governance.tooling import semantic_ownership_inventory as inventory
+    identity = subject(repo)
+    if alias_kind == "leaf-symlink":
+        alias = repo / "alias.py"
+        alias.symlink_to(repo / "nested/root.py")
+    elif alias_kind == "directory-symlink":
+        directory = repo / "alias-directory"
+        directory.symlink_to(repo / "nested", target_is_directory=True)
+        alias = directory / "root.py"
+    else:
+        alias = repo / "nested/../nested/root.py"
+    assert alias.read_bytes() == (repo / "nested/root.py").read_bytes()
+    def forbidden(*args, **kwargs):
+        raise AssertionError("path alias reached parsing before exact population admission")
+    with monkeypatch.context() as patches:
+        patches.setattr(inventory.ast, "parse", forbidden)
+        with pytest.raises(inventory.SemanticInventoryError, match="canonical|regular|population"):
+            inventory.discover_python_source(repo, files=[alias], source_subject=identity)
