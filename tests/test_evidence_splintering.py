@@ -260,15 +260,18 @@ def selector_launcher(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         retire_execution_state(parent)
 
 
-@pytest.mark.parametrize("algorithm", ["stable_lpt_v1", "stable_lpt_v2"])
-def test_splinter_launcher_executes_oversized_and_exact_selectors(selector_launcher, algorithm) -> None:
+def test_splinter_launcher_executes_oversized_and_exact_selectors(selector_launcher) -> None:
     gate, repo, contract, nodes, selectors = selector_launcher
-    contract["splinter"]["algorithm"] = algorithm
     junit = repo / ".artifacts/test.xml"
     assert max(len(value.encode("utf-8")) for value in selectors) > 262144
     assert gate._run_test_splinters("test", contract, junit) == 0
     assert set(gate._junit_nodes(junit)) == set(nodes)
     assert not list((repo.parent / "owned-temporary").iterdir())
+
+
+def test_splinter_launcher_v2_executes_oversized_and_exact_selectors(selector_launcher) -> None:
+    selector_launcher[2]["splinter"]["algorithm"] = "stable_lpt_v2"
+    test_splinter_launcher_executes_oversized_and_exact_selectors(selector_launcher)
 
 
 @pytest.mark.parametrize(
