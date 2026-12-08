@@ -121,6 +121,27 @@
       "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
       "raw_bytes": 0,
       "bytes": 20
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/matrix-refusal.gz",
+      "raw_sha256": "4cacf6306abb6f875c4c987d67bbb20d69888ea9603b2c9e817a122875b68964",
+      "sha256": "04ada6dc64be2c7174a0725a2fab7e625b3f2591df4eb99dc1b20ff68d7401a2",
+      "bytes": 337,
+      "raw_bytes": 656
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/matrix-actual-guard.gz",
+      "raw_sha256": "c9dd83fcc0cfd7f86cabdcf824412fbb324faa89865a35ede0aeade2f08aa165",
+      "sha256": "7fbacc1b4a9558a10a1aec9075bb8cd95d081de8c24f7c2e655b64375e1a28c2",
+      "bytes": 247,
+      "raw_bytes": 396
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/matrix-tests.gz",
+      "raw_sha256": "97ba4da208019e988fe173bf70f7cac738b4ed7e121b6bedcf2466a694ef0c85",
+      "sha256": "2f8b81c8b35496f4c16267c7ccb3c5d88e246c9de0043f371562bf5740a23428",
+      "bytes": 337,
+      "raw_bytes": 655
     }
   ],
   "limits": [
@@ -129,5 +150,13 @@
     "No setup/control/probe/cleanup/terminal/enclosing-provider expiry composition supplied",
     "No complete foundation.deadlines, native/model/runtime, approved performance or release custody credit",
     "Canonical projection, full CI, fresh installed qualification and provider admission pending"
-  ]
+  ],
+  "same_candidate_matrix": {
+    "initial_preflight_seconds": 45.23957065097056,
+    "initial_refusal": "Changed CI contracts lacked same-candidate matrix delta; stopped before expensive canonicalapply or proof allocation",
+    "correction": "Actual serial/partition/shard/singleton/lifecycle permutations and machine TR-016 through existing state owners",
+    "actual_base_guard": "PASS against official main25ff4f8a",
+    "existing_guard_tests": "PASS",
+    "production_source_changed": false
+  }
 }

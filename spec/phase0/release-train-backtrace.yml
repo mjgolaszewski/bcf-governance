@@ -94,6 +94,7 @@ transitions:
 - {id: TR-013, from: ST-ASSET-VERIFY, to: ST-ADOPTER-COMPAT, invariants: [INV-RT-004, INV-RT-005, INV-RT-013, INV-RT-015], producer: adopter_compatibility_harness, consumer: compatibility_report_and_remediation, cost: adopter_execution, rejection: typed_unavailable_or_failed_observation_without_publication_effect}
 - {id: TR-014, from: ST-ASSET-VERIFY, to: ST-PUBLISHED, invariants: [INV-RT-001, INV-RT-004, INV-RT-005, INV-RT-008], producer: provider_release_publication, consumer: custody, cost: provider_publication, rejection: exact_runtime_asset_receipt_or_upload_identity_mismatch}
 - {id: TR-015, from: ST-PUBLISHED, to: ST-CUSTODY, invariants: [INV-RT-001, INV-RT-008, INV-RT-010], producer: release_custody_audit, consumer: future_release_and_human_review, cost: verification_only, rejection: immutable_custody_incomplete}
+- {id: TR-016, from: ST-PREFLIGHT, to: ST-PLAN, invariants: [INV-RT-003, INV-RT-006, INV-RT-010], producer: ci_graph_timeouts.validate_gate_job_timeouts, consumer: graph_workload_admission, cost: cheap_before_evidence_or_provider_allocation, rejection: insufficient_serial_body_sum_or_invalid_budget}
 bounded_workitem_frontier_contract:
   normative: true
   primitive: PRIM-WORKITEM-FRONTIER
@@ -310,3 +311,17 @@ validation_status:
   mechanically_proven_existing: [PRIM-CI-EDGE]
   reconstructed_requires_agent_validation: [invariants, states, transitions, release_train_edges, exclusions]
   adoption_blocker: no transition may become normative until implementation owner positive test cause-specific negative test terminal consumer and recovery are independently traced
+
+necessary_serial_body_contract:
+  normative: true
+  canonical_owner: bcf_governance/tooling/ci_graph_timeouts.py
+  reference_consumers: [ci_graph_defaults, ci_graph_reference_scheduled]
+  producer: canonical_gate_timeout_registry_and_exact_graph_population
+  consumer: graph_validation_before_workload_admission
+  evidence: audits/issue-394/serial-body-admission-verification-dec08.json
+  authority_effect: none
+  fixed_group: sum_each_body_plus_existing_headroom
+  unassigned_shard: largest_individual_body_floor_only
+  fresh_reference_partition: unchanged_outer_budget_complete_ordered_gate_population_and_all_producer_artifact_joins
+  rejection: [invalid_scalar, insufficient_serial_sum, singleton_cannot_fit]
+  exclusions: [setup, controls, probes, cleanup, terminal_work, authenticated_enclosing_expiry, whole_foundation_closure]

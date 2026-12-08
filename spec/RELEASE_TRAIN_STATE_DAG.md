@@ -2809,3 +2809,27 @@ The authority and custody transitions remain the existing prospective proof,
 provider verification, protected merge, exact-main finalization and controller
 rotation. Source/component controls, fixed schema bytes and successful renderer
 checks confer no native/model/namespace/frame approval or whole Issue394 closure.
+
+
+### P32 necessary serial body admission permutations
+
+The graph timeout owner admits only a necessary positive-body budget. It sums
+fixed serial group bodies plus the existing headroom; an unassigned shard still
+has only its individual-body floor. Full setup, controls, probes, cleanup,
+terminal work and authenticated enclosing expiry remain separate obligations.
+
+| Input state | Required transition or refusal | Downstream boundary |
+| --- | --- | --- |
+| Fixed serial bodies each fit alone but their sum plus headroom exceeds the job | Reject during graph validation before evidence/provider allocation | Six exact refusal controls fail when the old largest-only calculation is restored; no timeout enlargement |
+| Exact sum plus existing headroom fits at the first representable minute | Admit this necessary body bound | Existing lifecycle, evidence, provider and full deadline obligations remain required |
+| Fresh Lite or Standard reference graph contains an oversized serial group | Deterministically partition the same ordered gate population under unchanged 45-minute jobs | Retain first producer/artifact identities; declare every part to preflight and terminal truth; scheduled parts retain success order and the original session |
+| Any declared singleton cannot fit, or body/outer/headroom scalar is invalid | Refuse before reference workload admission | No manufactured smaller gate limit or automatic larger outer deadline |
+| Gate-shard candidate list lacks authenticated actual assignments | Preserve largest-body static floor without summing every candidate into every shard | Actual assigned serial populations and complete provider envelope remain unqualified |
+| Existing authored graph has insufficient serial budget | Refuse its exact current configuration; require an explicit governed migration | No silent rewrite of authored topology, generated pins, authority pair or published compatibility |
+| Bounded source, architecture, type and causal controls pass | Retain exact-source component evidence | Canonical projections, full CI, fresh installed/profile qualification, provider admission and release custody remain independent |
+
+The executable contracts are `tests/test_serial_body_admission.py`, the existing
+reference/renderer/producer controls in `tests/test_ci_graph.py`, and the current
+state-matrix guard. Results and limits are recorded in
+`audits/issue-394/serial-body-admission-verification-dec08.json`. No P32 closure,
+complete deadline certification, native-model credit or release authority follows.
