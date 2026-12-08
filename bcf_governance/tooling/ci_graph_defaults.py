@@ -10,6 +10,7 @@ from .ci_graph_builders import component as _component
 from .ci_graph_builders import job as _job
 from .ci_graph_execution import direct_post_merge_mode
 from .ci_graph_pr_evaluator import apply_standard_pr_evaluator
+from .ci_graph_reference_scheduled import build_scheduled_reference_workflow
 from .evidence_shards import workflow_shard_matrix
 from .repository_comparison_context import (
     comparison_base_input_contract,
@@ -521,88 +522,11 @@ def build_reference_ci_graph(
             cron: str,
             scheduled_gates: list[str],
         ) -> dict[str, Any]:
-            session_artifact = f"{workflow_id}-session"
-            receipt_artifact = f"{workflow_id}-receipts"
-            truth_artifact = f"{workflow_id}-truth"
-            artifacts.update(
-                {
-                    session_artifact: {
-                        "path": ".artifacts/bcf/sessions",
-                        "kind": "session",
-                        "scope": "run-attempt",
-                        "retention_days": 30,
-                    },
-                    receipt_artifact: {
-                        "path": ".artifacts/bcf/sessions",
-                        "kind": "lane-input",
-                        "scope": "run-attempt",
-                        "retention_days": 30,
-                    },
-                    truth_artifact: {
-                        "path": ".artifacts/bcf/truth-report.json",
-                        "kind": "terminal",
-                        "scope": "run-attempt",
-                        "retention_days": 30,
-                    },
-                }
+            return build_scheduled_reference_workflow(
+                workflow_id, path, display_name, cron, scheduled_gates,
+                artifacts=artifacts, commands=commands,
+                make_preflight_argv=_preflight_argv, job_factory=_job,
             )
-            preflight_id = f"{workflow_id}-preflight"
-            controls_id = f"{workflow_id}-controls"
-            preflight_command = f"{workflow_id}-preflight"
-            commands[preflight_command] = {
-                **commands["preflight"],
-                "argv": _preflight_argv([controls_id]),
-            }
-            return {
-                "id": workflow_id,
-                "path": path,
-                "display_name": display_name,
-                "role": "scheduled",
-                "events": [
-                    {"type": "schedule", "cron": [cron]},
-                    {"type": "workflow_dispatch"},
-                ],
-                "permissions": {"contents": "read"},
-                "jobs": [
-                    _job(
-                        preflight_id,
-                        f"{workflow_id}-cheap-preflight",
-                        executor={"kind": "command", "command": preflight_command},
-                        produces=[session_artifact],
-                    ),
-                    _job(
-                        controls_id,
-                        f"{workflow_id}-controls",
-                        needs=[preflight_id],
-                        executor={"kind": "gate_group", "gates": scheduled_gates},
-                        produces=[receipt_artifact],
-                        consumes=[session_artifact],
-                        components=[
-                            "checkout",
-                            "python",
-                            "governance-dependencies",
-                            "download-evidence",
-                            "restore-private-modes",
-                        ],
-                    ),
-                    _job(
-                        f"{workflow_id}-truth",
-                        f"{workflow_id}-truth",
-                        needs=[controls_id],
-                        condition="always",
-                        executor={"kind": "truth", "command": "truth"},
-                        produces=[truth_artifact],
-                        consumes=[receipt_artifact],
-                        components=[
-                            "checkout",
-                            "python",
-                            "governance-dependencies",
-                            "download-evidence",
-                            "restore-private-modes",
-                        ],
-                    ),
-                ],
-            }
         workflows.extend(
             [
                 {

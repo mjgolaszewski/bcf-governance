@@ -1,0 +1,23 @@
+{
+  "document": {
+    "kind": "bounded_deconstruction_verification",
+    "authority": false
+  },
+  "scope": "Extract scheduled reference workflow construction without behavior change before serial deadline feature",
+  "baseline_subject": "95ab524e9f7955439a171b9e046d150a33a237a8",
+  "baseline_and_extracted_xml": "Raw evidence retained in owner staging; actual counts in XML",
+  "graph_hashes": {
+    "lite-1.0": "e49ff197b272f25f9e237d3372bde602f8d7e879420fd06ab1b7f135a43143b9",
+    "lite-2.0": "44e1ed2ea1f8d05eafc050522b5eeecb3aeffb942ac987e0794dc1defb95b57b",
+    "lite-3.0": "1c7d569b8afa0d70f38a50befae04c403f69533b518fcce2a4a1fa76da0b57c1",
+    "standard-1.0": "65d8e363865d4514f6ed89d33c4ef69da1c399e4968963d5cfab2438afa630e7",
+    "standard-2.0": "eb662d866fdff7d3ba5abba5022565558f668e590923144cfa367d1c515bfaac",
+    "standard-3.0": "f51e04fc58474698d5f4f8024d6aabe1801f36b44ca2ac7ccaf122d10d98aca8"
+  },
+  "all_six_graph_bytes_equal": true,
+  "normalized_body_ast_equal": true,
+  "normalization": "Only original late-bound job/preflight dependency names become explicit injected parameters; facade forwards current originals",
+  "source_lines": 676,
+  "new_owner_lines": 102,
+  "limits": "No serial admission implementation or whole-envelope claim"
+}
