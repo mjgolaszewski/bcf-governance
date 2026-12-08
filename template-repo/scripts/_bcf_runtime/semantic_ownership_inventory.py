@@ -41,7 +41,11 @@ from .semantic_python_method_identity import (
     root_name as _root_name,
 )
 from .semantic_python_model_binding import literal_type_aliases, qualify_model_bindings
-from .semantic_source_paths import candidate_source_files, committed_python_source_population
+from .semantic_source_paths import (
+    _source_blob_oid,
+    candidate_source_files,
+    committed_python_source_population,
+)
 
 
 class SemanticInventoryError(ValueError):
@@ -260,7 +264,10 @@ def discover_python_source(
             raise SemanticInventoryError("exact source file is unavailable before parsing") from exc
         if population is not None:
             mode, expected_oid = expected_blobs[relative]
-            observed_oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            try:
+                observed_oid = _source_blob_oid(repo_root, raw)
+            except ValueError as exc:
+                raise SemanticInventoryError("exact source blob identity is unavailable before parsing") from exc
             try:
                 executable = bool(path.stat().st_mode & stat.S_IXUSR)
             except OSError as exc:

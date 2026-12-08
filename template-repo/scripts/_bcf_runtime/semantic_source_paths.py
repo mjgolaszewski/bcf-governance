@@ -29,9 +29,12 @@ def _source_git_environment(*, process_environment: ChildProcessEnvironment | No
     return environment
 
 
-def _source_git(repo_root: Path, *arguments: str) -> BinaryCommandObservation:
+def _source_git(repo_root: Path, *arguments: str, input_bytes: bytes | None = None) -> BinaryCommandObservation:
     """Read source facts; refuse Git operations that execute working-tree conversions."""
-    if (not arguments or arguments[0] == "status"
+    if ((input_bytes is not None and (type(input_bytes) is not bytes or arguments != ("hash-object", "--stdin")))
+            or (arguments and arguments[0] == "hash-object"
+                and (arguments != ("hash-object", "--stdin") or type(input_bytes) is not bytes))
+            or not arguments or arguments[0] == "status"
             or (arguments[0] == "ls-files" and any(flag in arguments for flag in ("--modified", "--deleted", "-m", "-d")))
             or (arguments[0] == "diff" and not all(flag in arguments for flag in
                 ("--cached", "--no-ext-diff", "--no-textconv")))):
@@ -44,10 +47,25 @@ def _source_git(repo_root: Path, *arguments: str) -> BinaryCommandObservation:
             "-c", "core.fsmonitor=false", *arguments,
         ],
         unbound_runner=subprocess.run, cwd=repo_root, capture_output=True, check=False, env=_source_git_environment(),
+        **({"input": input_bytes} if input_bytes is not None else {}),
     )
     if not isinstance(result.stdout, bytes):
         raise ValueError("source Git query requires binary stdout")
     return cast(BinaryCommandObservation, result)
+
+
+def _source_blob_oid(repo_root: Path, raw: bytes) -> str:
+    """Observe Git-format correspondence; SHA256 retains independent content identity."""
+    if type(raw) is not bytes:
+        raise ValueError("Git blob identity requires exact captured bytes")
+    try:
+        result = _source_git(repo_root, "hash-object", "--stdin", input_bytes=raw)
+    except OSError as exc:
+        raise ValueError("Git blob identity is unavailable") from exc
+    if (result.returncode != 0 or type(result.stdout) is not bytes
+            or re.fullmatch(rb"[a-f0-9]{40}\n", result.stdout) is None):
+        raise ValueError("cannot observe canonical Git blob identity")
+    return result.stdout[:-1].decode("ascii")
 
 
 def candidate_source_files(
@@ -187,7 +205,7 @@ def _capture_committed_regular_blob(
     except (ValueError, UnicodeError) as exc:
         raise ValueError(f"{label} must be one regular blob") from exc
     raw = _committed_git(repo_root, "cat-file", "blob", oid)
-    if hashlib.sha1(f"blob {len(raw)}\0".encode() + raw).hexdigest() != oid:
+    if _source_blob_oid(repo_root, raw) != oid:
         raise ValueError(f"{label} blob identity differs")
     return dict(authority=False, execution_qualified=False, subject=subject,
                 path=path, blob_oid=oid, sha256=hashlib.sha256(raw).hexdigest()), raw

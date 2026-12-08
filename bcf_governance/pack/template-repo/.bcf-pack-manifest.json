@@ -1957,7 +1957,7 @@
     },
     "scripts/_bcf_runtime/semantic_ownership_inventory.py": {
       "operation": "copy",
-      "sha256": "c0a25a7ce327bc44ce0665d5eb684f75af6698dcfaecc027a64529c21712ac0f"
+      "sha256": "14ecce460d00a650bd97e78d63c8af9c48f68bc03419ddab8b1e1db5bbf87503"
     },
     "scripts/_bcf_runtime/semantic_ownership_layout.py": {
       "operation": "copy",
@@ -2029,7 +2029,7 @@
     },
     "scripts/_bcf_runtime/semantic_source_paths.py": {
       "operation": "copy",
-      "sha256": "8f1d4b3bdcb8c1479a64438e0568d70580f9439499c08de67be9d6bb829123cc"
+      "sha256": "441e28edea9517014a53805c63de5a8309798973758adab317b44cf0ba243f1d"
     },
     "scripts/_bcf_runtime/semantic_typescript_effects.mjs": {
       "operation": "copy",
