@@ -91,7 +91,7 @@ def candidate_source_files(
 
 def _exact_subject(subject: dict[str, str]) -> None:
     if set(subject) != {"commit_sha", "tree_sha"} or any(
-        not isinstance(value, str) or re.fullmatch(r"[a-f0-9]{40}", value) is None
+        type(value) is not str or re.fullmatch(r"[a-f0-9]{40}", value) is None
         for value in subject.values()
     ):
         raise ValueError("source population requires exact commit and tree identities")
@@ -165,7 +165,7 @@ def committed_python_source_population(repo_root: Path, *, commit_sha: str, tree
 def _capture_committed_regular_blob(
     repo_root: Path, *, commit_sha: str, tree_sha: str, path: str, label: str,
 ) -> tuple[dict[str, Any], bytes]:
-    if (not isinstance(path, str) or not path or "\\" in path or "\0" in path
+    if (type(path) is not str or not path or "\\" in path or "\0" in path
             or PurePosixPath(path).is_absolute()
             or any(part in {"", ".", ".."} for part in path.split("/"))):
         raise ValueError("committed source path must be canonical and repository relative")

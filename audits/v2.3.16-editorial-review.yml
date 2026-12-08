@@ -141,7 +141,7 @@ documents:
   canonical_topic_owner: spec/RELEASE_TRAIN_STATE_DAG.md
   topic_role: canonical
   before_sha256: a09ff359cfde5db5078b581128ec58c0f539c77c90c4713af180fd330fc8851c
-  after_sha256: 8242d286316b7f9c6ed3c3577d315db8ee91cc6145b6f6fe21f3b259ab49c00a
+  after_sha256: 698402e01e61e05df988e72bc56135e4b1e91bfe843d679d1b779a58dcb26c4a
   findings:
   - reviewed; no currency, consolidation, or pruning change required
   disposition: revised

@@ -124,7 +124,7 @@ class RepresentationProvenance:
 
 def _load_yaml(path: Path, *, expected_sha256: str | None = None, source_bytes: bytes | None = None) -> dict[str, Any]:
     if expected_sha256 is not None and (
-        not isinstance(expected_sha256, str) or len(expected_sha256) != 64
+        type(expected_sha256) is not str or len(expected_sha256) != 64
         or any(value not in "0123456789abcdef" for value in expected_sha256)
     ):
         raise SemanticAuthorityError("protected registry digest is malformed")

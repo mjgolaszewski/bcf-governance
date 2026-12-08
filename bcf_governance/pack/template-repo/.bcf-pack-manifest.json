@@ -1909,7 +1909,7 @@
     },
     "scripts/_bcf_runtime/semantic_authority_contracts.py": {
       "operation": "copy",
-      "sha256": "cbe55eef9d42c98d63591ef778ae4b5c79e0bf348b7a40a004acb174f264b37a"
+      "sha256": "e2f17fe820c26940f484ed5e2abbae53f63fa2e05c54a0faefb8bfa401eba1d2"
     },
     "scripts/_bcf_runtime/semantic_authority_migrations.py": {
       "operation": "copy",
@@ -2029,7 +2029,7 @@
     },
     "scripts/_bcf_runtime/semantic_source_paths.py": {
       "operation": "copy",
-      "sha256": "4648f1ace8d67b22a47d19ae879627092551e9adf1e6e771f40b69372cc73319"
+      "sha256": "8f1d4b3bdcb8c1479a64438e0568d70580f9439499c08de67be9d6bb829123cc"
     },
     "scripts/_bcf_runtime/semantic_typescript_effects.mjs": {
       "operation": "copy",
