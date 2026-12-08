@@ -110,7 +110,8 @@ def _run_test_splinters(
         return -1
     if set(raw) != {"algorithm", "max_splinters", "minimum_cpus", "report"}:
         _fail(gate, "test splinter contract fields are invalid")
-    if raw.get("algorithm") != "stable_lpt_v1":
+    algorithm = raw.get("algorithm")
+    if not isinstance(algorithm, str) or algorithm not in {"stable_lpt_v1", "stable_lpt_v2"}:
         _fail(gate, "test splinter algorithm is unsupported")
     max_splinters = raw.get("max_splinters")
     minimum_cpus = raw.get("minimum_cpus")
@@ -156,6 +157,7 @@ def _run_test_splinters(
         max_splinters=min(max_splinters, cpu_count),
         identity=identity,
         resources_compatible=resources_compatible,
+        algorithm=algorithm,
     )
     for splinter in plan["splinters"]:
         selectors = splinter["selectors"]
