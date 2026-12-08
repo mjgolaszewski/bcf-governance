@@ -62,6 +62,7 @@ execution_evidence:
   - Dec08 canonical99c0 timeout3600 FAILED;2969raw tests in3workers passed, fourth unfinished. Numeric timing refusal RED4fail then10PASS; canonical mirrors and diagnostic-source admission OPEN. audits/issue-394/diagnostic-metrics-verification-dec08.json
   - Dec08 typed diagnostic timing sourcea2f999cf scoped47PASS/lint/mypy. OriginalGit/report bindings and unknownruntime are placement-only; no productioninput or canonical qualification yet. audits/issue-394/diagnostic-source-verification-dec08.json
   - Dec08 partialcostv2 contracte41a339f andimplementation86bce90e scoped53PASS/lint/mypy;17c26f15 selfpolicy original2969case inputs runtimeunknown. No measuredimprovement or wholequalification. audits/issue-394/partial-cost-v2-verification-dec08.json
+  - Dec08 CI2433583 cancelled for packagingfinding after4passingproducers; existingbuilt-sdist inventory RED missing3XML,29e3c26c manifestfix GREEN1PASS. No wholeCI or releasecredit. audits/issue-394/diagnostic-sdist-repair-verification-dec08.json
 closeout_requirements:
   claims:
     workitems_closed:
