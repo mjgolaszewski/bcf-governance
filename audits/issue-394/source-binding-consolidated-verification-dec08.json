@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "subject": "b2ac763aacb9615fbf73c2c52d844b5b3a33dcb7",
+  "scope": "Consolidated affected committed source/registry binding and exact canonical private schema projection",
+  "affected": {
+    "tests": 145,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "deselected": {
+    "count": 2,
+    "meaning": "Actual generated portable consumers deferred until canonical projection; included in full test manifest, not skipped required checks"
+  },
+  "lint": "7changed source/generator filesPASS",
+  "strict_typecheck": "6canonicalsourcefilesPASS",
+  "modules": {
+    "bcf_governance/tooling/semantic_source_paths.py": "4648f1ace8d67b22a47d19ae879627092551e9adf1e6e771f40b69372cc73319",
+    "bcf_governance/tooling/semantic_ownership_inventory.py": "c0a25a7ce327bc44ce0665d5eb684f75af6698dcfaecc027a64529c21712ac0f",
+    "bcf_governance/tooling/semantic_authority_contracts.py": "cbe55eef9d42c98d63591ef778ae4b5c79e0bf348b7a40a004acb174f264b37a",
+    "bcf_governance/tooling/semantic_authority_operations.py": "f86c8d847e71141296855765e2f92d7f8fd83bc1661cda14cde37c7e6562c780",
+    "bcf_governance/tooling/semantic_operation_python.py": "3a4c3632e2cc8ca77f6790d087de195ac3810d0cc9cefdcc4c92eda426afd0f3",
+    "bcf_governance/tooling/ci_github_authority.py": "513b1f59c78d121e63cd9d198b63902d5b24cc7cf0d9a596f148f31e4d102d95",
+    ".github/scripts/build_pack_manifest.py": "018d007bd7c571a859b7d5bf56b2b3ae63dbd5d24e31f93765d99e57bd5143bb"
+  },
+  "raw_evidence": {
+    "audits/issue-394/raw/source-binding-consolidated-dec08/projection-projection-red.xml.gz": {
+      "raw_sha256": "e0aa596183f7892ab23b10b733f530467a335372cdbd2e0b83e02ab815327d65",
+      "raw_bytes": 16591,
+      "gzip_sha256": "042f6c714f4e18a5f2e36b87280d729974324ec401ada411ba192aa986491605"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/projection-projection-red.stdout.gz": {
+      "raw_sha256": "7b809289cccebe2760d0785a47f55b54ad173053b7a16d1c40a2f1ecca2708f1",
+      "raw_bytes": 13504,
+      "gzip_sha256": "f075d82082714d9d2d9f32297027651780da11f8b6f9e1cc123782689ee48728"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/projection-projection-green.xml.gz": {
+      "raw_sha256": "f4f8decdb7bcba05536f335b3aea10506d3685a8182618b3bb787949d8a0ad32",
+      "raw_bytes": 1279,
+      "gzip_sha256": "f918a676940b2f253a5695cf1e6422ab90a73f5ac2c0072da47931479f67b20f"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/projection-results.json.gz": {
+      "raw_sha256": "6675d52e08bdba14536f26b5e83b7a01021b9988201d7c07ff4f01e912d2f0a7",
+      "raw_bytes": 479,
+      "gzip_sha256": "56ac6cd764ca7a2bc48f2626d725449967830b5386a74e025d493e9981f087df"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/projection-qualified-source.json.gz": {
+      "raw_sha256": "3c868813955350a2bcd4c27091ed1779da2f7f7e3bbf9fce6f557a6a06d675de",
+      "raw_bytes": 390,
+      "gzip_sha256": "86f8ce1b6bb4a7164770ee9aaf72c0aee884908e653c44ef17527af4a1925fa8"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/consolidated-affected.xml.gz": {
+      "raw_sha256": "e6c14956788d08584639eb8515ca2eefd400a48fed6b32ed7ad72bf975e1988f",
+      "raw_bytes": 22892,
+      "gzip_sha256": "adc8b9fae778b183036f8b0345c0837b95a509cbd88a7d105b58c6aa331ea445"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/consolidated-affected.stdout.gz": {
+      "raw_sha256": "f5c3494545ab64610e40bfe6bf3fe63b896a77d5cff8535fb96f9d028214e9f3",
+      "raw_bytes": 274,
+      "gzip_sha256": "e95c1482df0cefb993f041a925858e6212872aa513531186ae1a5714aa98b60e"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/consolidated-results.json.gz": {
+      "raw_sha256": "9d919f15636c7aec8377476fd6a864bf53bc0e48a2d0309169198276cebd08d4",
+      "raw_bytes": 266,
+      "gzip_sha256": "c2e50bf5e4ec66bc49d4388b1dd53fb4f3177b5a6f57f1b1e729817a7ced5eee"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/consolidated-lint.stdout.gz": {
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "raw_bytes": 19,
+      "gzip_sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    "audits/issue-394/raw/source-binding-consolidated-dec08/consolidated-typecheck.stdout.gz": {
+      "raw_sha256": "ab35ee42183d4d6d3ba483825ab037d18a5a15622d03be01d82220b1564851ff",
+      "raw_bytes": 43,
+      "gzip_sha256": "b63e7a6232ab20178cda6ffd08adacc728d5c6c9429bada47e52d0a44bcc03fd"
+    }
+  },
+  "limits": [
+    "Full canonical/generated/installed/provider qualification pending for this subject",
+    "No manual generated file edits; only canonical projection owner source changed",
+    "Independent caller/policy authentication, protected source capture, native namespaces and model approval remain separate",
+    "Full Issue3940of82closed;P32active/P33-P35dormant"
+  ]
+}
