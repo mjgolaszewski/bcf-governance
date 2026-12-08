@@ -546,7 +546,7 @@
     },
     "scripts/_bcf_runtime/bootstrap/ownership.py": {
       "operation": "copy",
-      "sha256": "1bec22cec6792494c324d6948bbcaec1f2f68e822a657efd0c907466c296fcc7"
+      "sha256": "6c1ba13248d7d015102a635cb4b68b8a3b8d8d01ccb6dfa7913792b182fd224d"
     },
     "scripts/_bcf_runtime/break_glass_recovery.py": {
       "installation_scope": "self_authority",
