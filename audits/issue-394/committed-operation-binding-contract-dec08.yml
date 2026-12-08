@@ -107,3 +107,5 @@ projection_amendment:
   evidence_limit: actual rendered/import fixture consumption is not protected runtime factory or native/model qualification
 
 consumer_schema_semantics: syntactically valid JSON that is not a valid supported schema must produce typed consumer-schema refusal before interpreting policy
+
+captured_identity_native_types: digest, commit_sha, tree_sha and blob path require exact native str before any object hook or Git/schema operation; source bytes remain exact bytes; no runtime qualification inferred

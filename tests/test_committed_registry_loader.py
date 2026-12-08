@@ -181,3 +181,42 @@ def test_semantically_invalid_consumer_schema_is_typed_refusal(registry_case, sc
     (consumer / "schemas/application-operations.schema.json").write_text(schema)
     with pytest.raises(owner.SemanticAuthorityError, match="schemas"):
         captured(root, raw, digest(raw))
+
+
+def test_digest_subclass_cannot_override_exact_correspondence(registry_case):
+    root, _, _, _, raw = registry_case
+
+    class ForgedDigest(str):
+        def __eq__(self, other):
+            return True
+
+        def __ne__(self, other):
+            return False
+
+    wrong = '0' * 64 if digest(raw) != '0' * 64 else '1' * 64
+    with pytest.raises(owner.SemanticAuthorityError, match='digest'):
+        captured(root, raw, ForgedDigest(wrong))
+
+
+def test_digest_subclass_refuses_before_object_hooks_or_schema(registry_case, monkeypatch):
+    root, _, _, _, raw = registry_case
+
+    class HookDigest(str):
+        def __len__(self):
+            pytest.fail('digest object hook executed before admission')
+
+        def __iter__(self):
+            pytest.fail('digest object hook executed before admission')
+
+        def __eq__(self, other):
+            pytest.fail('digest object hook executed before admission')
+
+        def __ne__(self, other):
+            pytest.fail('digest object hook executed before admission')
+
+    def forbidden(*args, **kwargs):
+        pytest.fail('schema admission preceded native digest refusal')
+
+    monkeypatch.setattr(owner, '_schema', forbidden)
+    with pytest.raises(owner.SemanticAuthorityError, match='digest'):
+        captured(root, raw, HookDigest(digest(raw)))

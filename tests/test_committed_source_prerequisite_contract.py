@@ -274,3 +274,45 @@ def test_exact_explicit_files_reject_path_alias_before_parsing(repo, monkeypatch
         patches.setattr(inventory.ast, "parse", forbidden)
         with pytest.raises(inventory.SemanticInventoryError, match="canonical|regular|population"):
             inventory.discover_python_source(repo, files=[alias], source_subject=identity)
+
+
+@pytest.mark.parametrize('field', ['commit_sha', 'tree_sha'])
+def test_exact_subject_rejects_string_subclasses_before_git_or_hooks(tmp_path, monkeypatch, field):
+    class HookIdentity(str):
+        def __format__(self, specification):
+            pytest.fail('subject format hook executed before admission')
+
+        def __add__(self, other):
+            pytest.fail('subject addition hook executed before admission')
+
+        def __eq__(self, other):
+            pytest.fail('subject comparison hook executed before admission')
+
+        def __ne__(self, other):
+            pytest.fail('subject comparison hook executed before admission')
+
+    identity = dict(commit_sha='a' * 40, tree_sha='b' * 40)
+    identity[field] = HookIdentity(identity[field])
+
+    def forbidden(*args, **kwargs):
+        pytest.fail('Git access preceded exact native-string subject admission')
+
+    monkeypatch.setattr(source, '_source_git', forbidden)
+    with pytest.raises(ValueError, match='exact commit and tree identities'):
+        source.committed_source_tree_population(tmp_path, **identity)
+
+
+def test_blob_path_rejects_string_subclass_before_git_or_hooks(tmp_path, monkeypatch):
+    class HookPath(str):
+        def __len__(self):
+            pytest.fail("path object hook executed before admission")
+        def split(self, *args, **kwargs):
+            pytest.fail("path object hook executed before admission")
+        def encode(self, *args, **kwargs):
+            pytest.fail("path object hook executed before admission")
+    def forbidden(*args, **kwargs):
+        pytest.fail("Git access preceded native path admission")
+    monkeypatch.setattr(source, "_source_git", forbidden)
+    with pytest.raises(ValueError, match="source path"):
+        source.committed_regular_blob_capture(tmp_path, commit_sha="a" * 40,
+            tree_sha="b" * 40, path=HookPath("source.py"))
