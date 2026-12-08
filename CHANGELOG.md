@@ -14,6 +14,7 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
+- Use admitted read-only Git blob-identity queries for repository correspondence while retaining SHA-256 content fingerprints and exact-byte source admission.
 - Register source Git environment use with the existing typed process-capability owner.
 - Keep the scheduled public-operation completeness mutation bound to its extracted implementation owner.
 - Prevent semantic source discovery from executing repository fsmonitor helpers.
