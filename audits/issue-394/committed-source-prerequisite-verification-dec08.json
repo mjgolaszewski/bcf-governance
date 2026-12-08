@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "subject": "3d235f7c535d13918199887358b006432a22afc9",
+  "scope": "Local committed source observations and optional exact Python inventory admission; no runtime/native/model approval",
+  "module_sha256": {
+    "bcf_governance/tooling/semantic_source_paths.py": "4648f1ace8d67b22a47d19ae879627092551e9adf1e6e771f40b69372cc73319",
+    "bcf_governance/tooling/semantic_ownership_inventory.py": "c0a25a7ce327bc44ce0665d5eb684f75af6698dcfaecc027a64529c21712ac0f"
+  },
+  "contract_red": {
+    "subject": "fee5820c5ad6d2fb89160d3086dac0a45b739fa0",
+    "tests": 40,
+    "failures": 40,
+    "errors": 0,
+    "skipped": 0,
+    "causal_witness": "candidate_source_files executed fixture Git fsmonitor; other failures include missing APIs/signature, not blanket unsafe acceptance"
+  },
+  "initial_green": {
+    "tests": 44,
+    "failures": 0
+  },
+  "alias_review": {
+    "finding": "Explicit path aliases resolved to expected committed identities before parsing",
+    "red": {
+      "tests": 3,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0
+    },
+    "consequence": "Exact mode rejects lexical/resolved path differences, traversal and nonregular paths before parsing; default unbound behavior preserved",
+    "independent_review": "Finding addressed; no remaining material issue identified; concurrent hostile filesystem replacement not qualified"
+  },
+  "retained_failures": [
+    "Initial optional result type inference refusal; corrected explicit read-model annotation",
+    "First alias harness globally patched AST until pytest reporter and exited3/no tests; corrected patch scope before collecting3 genuine RED cases",
+    "Alias correction reused relative for Path and str; strict typecheck refused10errors; renamed relative_path",
+    "Broader compatibility: stale generated semantic_ownership_inventory mirror,2PASS/1FAIL then graceful interruption after first failure. Return2 retained; no broad compatibility pass. Canonical reconciliation owns mirrors."
+  ],
+  "final_affected": {
+    "source": {
+      "tests": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "architecture": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": "PASS",
+    "strict_typecheck": "2 source files PASS"
+  },
+  "raw_evidence": {
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/contract-red-red-result.json.gz": {
+      "raw_sha256": "cbf9e5bbf5d00522409f698a4de4e8171d4f86c602d924a31ad60a66f386d548",
+      "raw_bytes": 224,
+      "gzip_sha256": "58a3bf83d26e8a6172b17494d32d05317644d18c5bac19f579ad9c410a9a1099"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/contract-red-red.xml.gz": {
+      "raw_sha256": "e52de4c1018efcb302ef8c032b7738b6d244a554e4ff9d3cb818a5d540b7d0bb",
+      "raw_bytes": 57597,
+      "gzip_sha256": "0c02c291c1668e9fd32ff2272c1bb405ddf51485719ca1faf2eb408b51e69dbb"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/contract-red-red.stdout.gz": {
+      "raw_sha256": "f8bb4eb353221338053d325b687ac52234b71298bd6ecb5bc97f4a9e03863e65",
+      "raw_bytes": 53391,
+      "gzip_sha256": "83b85ca73f035d6ea1fbfc049e8f986d5f24c0d58ef93c305b46e8c80cf387c2"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/contract-red-red.stderr.gz": {
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_bytes": 0,
+      "gzip_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/initial-green-green-result.json.gz": {
+      "raw_sha256": "394e701003b059ba55ca6e315f34dc6c719d08aa99e46b152cab10a3ea8463fc",
+      "raw_bytes": 76,
+      "gzip_sha256": "ab64cc3550d6594b58d325aa2bfcaf4e0d271fb11fd119d4323b818186afc89b"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/initial-green-green.xml.gz": {
+      "raw_sha256": "97b47ab4d110f2db4e7c3f4cd82747a3cb5dee7faf57dd9b323ebaaa5f94931e",
+      "raw_bytes": 7439,
+      "gzip_sha256": "c5fde2ad4198d3d38ae01a7cb29230b0ad6a710fb2858575b00e2cdb7465ef08"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/compatibility-results.json.gz": {
+      "raw_sha256": "da27f2d9319dd0ef14ad2e0b7bf6e860979589dc7361d0e06a41dbbd6b2b1076",
+      "raw_bytes": 276,
+      "gzip_sha256": "f3ceb6f0183c9adc033fa16690e668cdb5e3fcdd3e96e4a3b959b4dad0b092ee"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/compatibility-compatibility.xml.gz": {
+      "raw_sha256": "b55d9a28fa26b2fe80f9ecaee9c18a44aeda3acb6246742b6ff7085bcb98cc18",
+      "raw_bytes": 6413,
+      "gzip_sha256": "959ab8408c786d89f488a07412846c34a4d7703efc0b7812ea36cc45da9072a3"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/compatibility-compatibility.stdout.gz": {
+      "raw_sha256": "4604825b9b01205bd9d49e7370f8afccdf89ad174680862977fb31fd8c56766d",
+      "raw_bytes": 6025,
+      "gzip_sha256": "8fa17cd1499419d072122fb565061fd2020a5b91c8df5a66dfea6fa2917b36c0"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/compatibility-early-failure-stop.json.gz": {
+      "raw_sha256": "19c70e446fecaeaff9f881afdb764c27284e4a8e1bd36cfca241adf31fdd9004",
+      "raw_bytes": 262,
+      "gzip_sha256": "c1df023e86ea82e97e8e24c29e893eb8f8815fa824b3bc954b897dcf71c2a59e"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/alias-harness-results.json.gz": {
+      "raw_sha256": "0f03ffc489d34c93805c5891358e1bf9c4358a53aabf5dd6a1d0a8e128cdc65a",
+      "raw_bytes": 93,
+      "gzip_sha256": "76d5e2695f7e6193a73311b25f4888ee8cca2d0038103185aee220199b48f381"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/alias-harness-alias-red.stdout.gz": {
+      "raw_sha256": "2759fdfee9815c3f1cf2d5c5f01ebac99fd8d2258743537edda0b2243a2cc3b3",
+      "raw_bytes": 11680,
+      "gzip_sha256": "7e3570e2e18e0470bb24c28687d75b46ec67a638ece8a76a1e754c746aab034a"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/alias-red-results.json.gz": {
+      "raw_sha256": "a095ddbb365d743eba039b49e81b8ef5ce248ec9f36516a06ec865bb9955d0f5",
+      "raw_bytes": 267,
+      "gzip_sha256": "093a488446e5212783f5ef40e9d32eeea663cc43b7db150aae0f96b3e58ddaef"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/alias-red-alias-red.xml.gz": {
+      "raw_sha256": "55f9ee472322481ca0ded97bbaf3778e08dc6c5399fc69d7ea4b56f687a36be2",
+      "raw_bytes": 8028,
+      "gzip_sha256": "200370c38be5c39574957ddad0331e13baf465b207ce496f918a34534ac9b564"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/alias-red-alias-red.stdout.gz": {
+      "raw_sha256": "90597d8f7bbe878c73c051fae16cc7b28d95eadc6a42d59da504dcdb58f6dcaf",
+      "raw_bytes": 7810,
+      "gzip_sha256": "94ad671dffcbe3d3dbc4a47d0811602edbe73069d3ec127ad38a09b68978208d"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/alias-red-typecheck.stdout.gz": {
+      "raw_sha256": "a9423348de66095420db38b2b963f427e2cd78d23cff51f11735ac3f0f1a5703",
+      "raw_bytes": 1673,
+      "gzip_sha256": "9a45f66f94c1f2eaa4d032a6a856868a5e0b6af7b190026e16fa99834f96941f"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/final-results.json.gz": {
+      "raw_sha256": "858d5786c1104ca73db01c463e1fc42f307e44c49b802a85f611f307a706c175",
+      "raw_bytes": 364,
+      "gzip_sha256": "c72877bdc3caa8ba11b59704f350439d8172ecb883b44061619b36d8604f7981"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/final-focused-green.xml.gz": {
+      "raw_sha256": "b22da6512ea01d140d6133205f15b745ff26e8026611e5f6fe4c080875559e3c",
+      "raw_bytes": 12682,
+      "gzip_sha256": "2afdab43d87570db3f4e659d47b96b9ba0587acdeaa3921a7fe50befc32f17a7"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/final-architecture.xml.gz": {
+      "raw_sha256": "07158fdb3f093ab4ece195677aa8d9eb5212cc896170e7d2ea17cfa6b179dc6a",
+      "raw_bytes": 1036,
+      "gzip_sha256": "142db6241ce4bfdaf3ecde79fd649fa43546850eee3246897f48f9f5b49ccbf8"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/final-lint.stdout.gz": {
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "raw_bytes": 19,
+      "gzip_sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    "audits/issue-394/raw/committed-source-prerequisite-dec08/final-typecheck.stdout.gz": {
+      "raw_sha256": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8",
+      "raw_bytes": 43,
+      "gzip_sha256": "5353cbac1ea88ffacb5152e4a4937d8dc6772cddeba348fb785c4a681308a0ab"
+    }
+  },
+  "qualification_limits": [
+    "Per-file captured bytes/mode checked immediately before parsing those same bytes; no whole-population preload or atomic filesystem snapshot",
+    "Git object/path observations retain authority=false and execution_qualified=false",
+    "Optional delta, operation-registry/source consumer binding and protected producer context remain deferred",
+    "Generated projections/full canonical CI/fresh installed/provider qualification remain pending for this new source subject",
+    "Frozen900 candidate evidence is a separate exact cohort; all82 whole Issue394 requirements remain open"
+  ]
+}
