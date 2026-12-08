@@ -53,11 +53,11 @@ def test_default_settings_observe_current_environment_without_import_cache(monke
 def test_narrow_settings_have_no_unknown_or_credential_accessor() -> None:
     workflow = bootstrap.workflow_settings({"GITHUB_TOKEN": "not-a-workflow-capability"})
     with pytest.raises(AttributeError):
-        getattr(workflow, "token")
+        _ = workflow.token
     with pytest.raises(AttributeError):
-        getattr(workflow, "get")
+        _ = workflow.get
     with pytest.raises(AttributeError):
-        getattr(workflow, "unknown_setting")
+        _ = workflow.unknown_setting
 
 
 def test_process_snapshot_and_live_view_preserve_distinct_semantics() -> None:
@@ -154,7 +154,9 @@ def test_legacy_cli_required_variable_keeps_existing_empty_default() -> None:
     "import os\nvalue = vars(os)['environ']['SETTING']\n",
 ])
 def test_environment_guard_rejects_original_and_hidden_raw_aliases(source: str) -> None:
-    from bcf_governance.tooling.governance_validation.environment_boundaries import inspect_environment_source
+    from bcf_governance.tooling.governance_validation.environment_boundaries import (
+        inspect_environment_source,
+    )
     assert inspect_environment_source(source, "contexts.application.unapproved")
 
 
@@ -165,12 +167,16 @@ def test_environment_guard_rejects_original_and_hidden_raw_aliases(source: str) 
     "import importlib\nm = importlib.import_module('bcf_governance.tooling.bootstrap.environment')\nfactory = getattr(m, 'cli_required_variables')\nfactory().value('GITHUB_TOKEN')\n",
 ])
 def test_environment_guard_rejects_inward_import_and_cli_facade_bypass(source: str) -> None:
-    from bcf_governance.tooling.governance_validation.environment_boundaries import inspect_environment_imports
+    from bcf_governance.tooling.governance_validation.environment_boundaries import (
+        inspect_environment_imports,
+    )
     assert inspect_environment_imports(source, "contexts.application.unapproved")
 
 
 def test_environment_guard_rejects_unknown_capability_through_protocol_alias() -> None:
-    from bcf_governance.tooling.governance_validation.environment_boundaries import inspect_environment_source
+    from bcf_governance.tooling.governance_validation.environment_boundaries import (
+        inspect_environment_source,
+    )
     source = '''from .bootstrap.contracts import WorkflowSettings as Port
 
 def _producer_identity(repo_root, *, workflow_settings: Port | None = None):
@@ -181,7 +187,9 @@ def _producer_identity(repo_root, *, workflow_settings: Port | None = None):
 
 
 def test_environment_guard_causally_checks_adapter_key_and_pure_binding_contracts() -> None:
-    from bcf_governance.tooling.governance_validation.environment_boundaries import inspect_environment_source
+    from bcf_governance.tooling.governance_validation.environment_boundaries import (
+        inspect_environment_source,
+    )
     root = Path(__file__).resolve().parents[1]
     source = (root / "bcf_governance/tooling/bootstrap/environment.py").read_text()
     assert not inspect_environment_source(source, "bootstrap.environment")
@@ -193,16 +201,39 @@ def test_environment_guard_causally_checks_adapter_key_and_pure_binding_contract
     assert any("pure point-of-use" in issue for issue in inspect_environment_source(extra_read, "bootstrap.environment"))
 
 
-def test_entire_canonical_population_has_typed_environment_owners() -> None:
-    from bcf_governance.tooling.governance_validation.environment_boundaries import validate_environment_boundaries
+def test_entire_canonical_population_has_typed_environment_owners(monkeypatch) -> None:
+    from bcf_governance.tooling.bootstrap.ownership import CONSUMER_CAPABILITIES
+    from bcf_governance.tooling.governance_validation.environment_boundaries import (
+        EnvironmentBoundaryError,
+        inspect_environment_source,
+        validate_environment_boundaries,
+    )
     root = Path(__file__).resolve().parents[1] / "bcf_governance/tooling"
     validate_environment_boundaries(root)
+    owner = "semantic_source_paths._source_git_environment"
+    assert CONSUMER_CAPABILITIES[owner] == ("process",)
+    with monkeypatch.context() as scoped:
+        scoped.delitem(CONSUMER_CAPABILITIES, owner)
+        with pytest.raises(EnvironmentBoundaryError, match="semantic_source_paths.py"):
+            validate_environment_boundaries(root)
+    source = (root / "semantic_source_paths.py").read_text()
+    unknown = source.replace("process_environment.live()", "process_environment.token()")
+    assert unknown != source
+    assert any("unknown or private setting capability" in issue
+               for issue in inspect_environment_source(unknown, "semantic_source_paths"))
+    unowned = source.replace("def _source_git_environment(", "def _unregistered_source_git_environment(")
+    assert unowned != source
+    assert any("no declared owner" in issue
+               for issue in inspect_environment_source(unowned, "semantic_source_paths"))
 
 
 def test_native_lint_rejects_environment_boundary_failure_before_tool_success(monkeypatch) -> None:
     import runpy
     import subprocess
-    from bcf_governance.tooling.governance_validation.environment_boundaries import EnvironmentBoundaryError
+
+    from bcf_governance.tooling.governance_validation.environment_boundaries import (
+        EnvironmentBoundaryError,
+    )
 
     root = Path(__file__).resolve().parents[1]
     namespace = runpy.run_path(str(root / ".github/scripts/run_self_governance_gate.py"))
