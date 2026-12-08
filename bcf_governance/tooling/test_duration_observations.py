@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import subprocess
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable
@@ -76,8 +77,12 @@ def _junit_durations(path: Path) -> dict[str, int]:
         name = case.attrib.get("name", "")
         node = f"{classname}::{name}" if classname else name
         try:
-            duration = max(1, round(float(case.attrib.get("time", "0")) * 1000))
-        except ValueError as exc:
+            seconds = float(case.attrib.get("time", "0"))
+            milliseconds = seconds * 1000
+            if seconds < 0 or not math.isfinite(milliseconds):
+                raise ValueError("duration must be finite and nonnegative")
+            duration = max(1, round(milliseconds))
+        except (ValueError, OverflowError) as exc:
             raise TestDurationObservationError("test duration JUnit contains invalid time") from exc
         if not node or node in durations:
             raise TestDurationObservationError("test duration JUnit node inventory is ambiguous")

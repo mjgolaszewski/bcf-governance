@@ -2,18 +2,19 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import pytest
 
 from bcf_governance.tooling.test_duration_observations import (
     TestDurationObservationError as DurationObservationError,
+)
+from bcf_governance.tooling.test_duration_observations import (
     compile_test_duration_observations,
     load_test_duration_observations,
     reconcile_test_duration_observations,
 )
-
 
 NODES = ("tests.test_demo::test_a", "tests.test_demo::test_b")
 
