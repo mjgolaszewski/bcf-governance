@@ -1,0 +1,40 @@
+{
+  "authority": false,
+  "canonical_subject": "99c0e989a82b0c41ed13e66ed4554a39edfd0bfe",
+  "canonical_result": "FAILED native test producer timeout3600 exit126",
+  "failure_bundle": "199f3a0ea290b7ce8e6ae844478c3d3181f4457f37618a76851d3c9c3aca3788",
+  "terminal": "2026-12-08T02:58:15.117714+00:00",
+  "physical_original_fence_free": true,
+  "completed_raw_workers": 3,
+  "completed_raw_tests": 2969,
+  "unfinished_worker": "splinter-0",
+  "prior_passing_producers": [
+    "security-dependency-audit",
+    "security-sbom",
+    "typecheck",
+    "security-secret-scan"
+  ],
+  "timing_projection_status": "absent",
+  "scheduling_observation": "Count-balanced existing fallback; worker times1667.538,2231.270,2591.030seconds; fourth exceeded native producer deadline. Absence explains lack of duration balancing; exact expensive test cause remains unproven.",
+  "numeric_contract_commit": "43591034",
+  "numeric_RED": {
+    "failed": 4,
+    "passed": 6
+  },
+  "numeric_GREEN": {
+    "passed": 10,
+    "failed": 0
+  },
+  "numeric_change": "Reject negative seconds and nonfinite scaled milliseconds using existing typed error. Preserve zero/submillisecond clamping and ordinary rounding.",
+  "review": "native_gap no material issue",
+  "lint": "PASS after import-order correction",
+  "mirror_status": "Canonical regeneration pending; maintained runtime mirror not qualified",
+  "limits": [
+    "Numeric admission is a prerequisite, not diagnostic timing source admission",
+    "No automatic timing/proof reuse or test skip enabled",
+    "No timeout, required-test population, behavioral controls or authority changes",
+    "Fresh installed qualification remains pending because canonical source CI failed"
+  ],
+  "whole_requirements_closed": 0,
+  "raw_manifest_sha256": "2b12aa273dde354bedd818588a526991eaeb81620805312133a3b9b7029ce5c6"
+}
