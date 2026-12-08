@@ -14,6 +14,7 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
+- Keep the scheduled public-operation completeness mutation bound to its extracted implementation owner.
 - Prevent semantic source discovery from executing repository fsmonitor helpers.
 - Reject identity object subclasses before digest comparison, source formatting or path hooks, and reject aliases before exact-source parsing.
 
