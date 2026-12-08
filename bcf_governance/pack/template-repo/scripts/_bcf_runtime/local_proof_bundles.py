@@ -16,6 +16,8 @@ from typing import Any
 from jsonschema import Draft202012Validator
 
 from .ci_graph_execution import resolve_local_job_environment
+from .dependency_assurance import DependencyAssuranceError, selected_dependency_snapshot
+from .evidence_freshness import current_policy_freshness_issues
 from .evidence_scheduling import receipt_duration_ms
 from .governance_evidence import capture_gate
 
@@ -223,6 +225,10 @@ def _regular_files(root: Path) -> tuple[Path, ...]:
     return tuple(sorted(files))
 
 
+class ProofEnvironmentUnavailable(LocalProofBundleError):
+    """Fresh execution remains possible, but automatic reuse is unqualified."""
+
+
 def proof_identity(
     *,
     repository: str,
@@ -248,6 +254,12 @@ def proof_identity(
     )
     if version.returncode:
         raise LocalProofBundleError("proof toolchain version is unreadable")
+    try:
+        environment = selected_dependency_snapshot(
+            python_executable, toolchain.get("admitted_dependency_plan")
+        )
+    except DependencyAssuranceError as exc:
+        raise ProofEnvironmentUnavailable(str(exc)) from exc
     return {
         "repository": repository,
         "base": {"commit_sha": base_commit, "tree_sha": base_tree},
@@ -262,6 +274,7 @@ def proof_identity(
             "admission": dict(toolchain),
             "implementation": version.stdout.strip() or version.stderr.strip(),
             "executable_sha256": _sha256_file(executable),
+            "installed_environment": environment,
         },
         "producer_authority": "local_non_authoritative",
         "freshness": "exact_candidate_subject",
@@ -459,6 +472,18 @@ def _verify(repo_root: Path, bundle: Path, identity: Mapping[str, Any]) -> dict[
     return manifest
 
 
+def _freshness_admissible(repo_root: Path, bundle: Path) -> bool:
+    """Check current time policy separately from immutable bundle integrity."""
+    for path in (bundle / PAYLOAD_ROOT).rglob("*.evidence.json"):
+        try:
+            receipt = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            return False
+        if not isinstance(receipt, dict) or current_policy_freshness_issues(repo_root, receipt):
+            return False
+    return True
+
+
 def restore_proof_bundle(
     repo_root: Path, *, identity: Mapping[str, Any], destination: Path
 ) -> dict[str, Any] | None:
@@ -474,6 +499,8 @@ def restore_proof_bundle(
             raise
         shutil.rmtree(cache)
         return None
+    if not _freshness_admissible(repo_root, cache):
+        return None
     if destination.exists() or destination.is_symlink():
         raise LocalProofBundleError("proof materialization target already exists")
     shutil.copytree(cache / PAYLOAD_ROOT, destination, symlinks=False)
@@ -484,13 +511,27 @@ def restore_proof_bundle(
 
 def store_proof_bundle(
     repo_root: Path, *, identity: Mapping[str, Any], source: Path
-) -> dict[str, Any]:
+) -> dict[str, Any] | None:
     """Persist exact local receipts once under their content-addressed identity."""
-
+    toolchain = identity.get("toolchain", {})
+    if isinstance(toolchain, Mapping) and "installed_environment" in toolchain:
+        environment = toolchain["installed_environment"]
+        try:
+            current = selected_dependency_snapshot(
+                Path(environment["selected_python"]),
+                toolchain["admission"]["admitted_dependency_plan"],
+            )
+        except (DependencyAssuranceError, KeyError, TypeError) as exc:
+            raise LocalProofBundleError("proof environment cannot be rechecked") from exc
+        if current != environment:
+            raise LocalProofBundleError("proof environment changed during execution")
     cache_root = _cache_root(repo_root)
     destination = cache_root / identity_digest(identity)
     if destination.exists():
-        return _verify(repo_root, destination, identity)
+        existing = _verify(repo_root, destination, identity)
+        # An expired immutable input is not corrupt or disposable. Fresh work
+        # can complete without caching; never report this old snapshot as new.
+        return existing if _freshness_admissible(repo_root, destination) else None
     with tempfile.TemporaryDirectory(prefix=".proof-", dir=cache_root) as temporary:
         staged = Path(temporary) / "bundle"
         payload = staged / PAYLOAD_ROOT
@@ -514,5 +555,6 @@ def store_proof_bundle(
         try:
             staged.replace(destination)
         except FileExistsError:
-            return _verify(repo_root, destination, identity)
-    return _verify(repo_root, destination, identity)
+            pass
+    persisted = _verify(repo_root, destination, identity)
+    return persisted if _freshness_admissible(repo_root, destination) else None

@@ -380,7 +380,7 @@
     },
     "schemas/proof-bundle.schema.json": {
       "operation": "copy",
-      "sha256": "4439084a5186ecaeaccff913662db3e7e16ac102f58ea60f65bb9f27b17ded00"
+      "sha256": "f1e9b5222e2d64a4b0215049f901981d8cff55971dd77af264323697888b61bb"
     },
     "schemas/prospective-train-telemetry.schema.json": {
       "operation": "copy",
@@ -972,7 +972,7 @@
     },
     "scripts/_bcf_runtime/dependency_assurance.py": {
       "operation": "copy",
-      "sha256": "65d8341c3d8d8a43320edf5a7a5a506608dd3e72262732525b871e11e5e94176"
+      "sha256": "cfe1ea939df346e7907287041a6870c5fb4c1a508eb3ce04c8e0d3373272fb32"
     },
     "scripts/_bcf_runtime/doctor_governance_pack.py": {
       "operation": "copy",
@@ -1002,6 +1002,10 @@
       "operation": "copy",
       "sha256": "f3b1fb7981e8d58066cd28c348be4658d88688f22c304eb3c8c8864acd48d9c2"
     },
+    "scripts/_bcf_runtime/evidence_freshness.py": {
+      "operation": "copy",
+      "sha256": "8f64ec61674799441c7fde8151f9cdb5cf1883b4850ab9dd6c9d71265527db09"
+    },
     "scripts/_bcf_runtime/evidence_gate_contracts.py": {
       "operation": "copy",
       "sha256": "7dd90606e8e6af1697e9074d1b08c69cf525cfe8aa831c2310e8df23cec21908"
@@ -1020,7 +1024,7 @@
     },
     "scripts/_bcf_runtime/evidence_planning.py": {
       "operation": "copy",
-      "sha256": "c141623cd8b450739b81883c754a15e12cd8116e1cc1cdfc370fec041c559054"
+      "sha256": "a04b966581dd000e7affaea2fda651b8707c1d7ecf8e8a25efea033919d8e6a5"
     },
     "scripts/_bcf_runtime/evidence_process_environment.py": {
       "operation": "copy",
@@ -1148,7 +1152,7 @@
     },
     "scripts/_bcf_runtime/governance_evidence.py": {
       "operation": "copy",
-      "sha256": "3063f5600d2904cdd4aed5005a7d39996acf51fa00bd721f99a38dec49be1f88"
+      "sha256": "7913f1b14274c934f4eb7bbc16562cd96392fd02b731e87c2f1ef65839070267"
     },
     "scripts/_bcf_runtime/governance_install/__init__.py": {
       "operation": "copy",
@@ -1312,7 +1316,7 @@
     },
     "scripts/_bcf_runtime/governance_validation/preflight_negative_controls.py": {
       "operation": "copy",
-      "sha256": "a3f3a44c85aa62014bf62f3d7aea3035351a77e03a98a8c8f422e107bd6678ad"
+      "sha256": "7d66d8c61d6daad4a1ec7580d28e82259ade575759e134fba2ed5f15e27707c9"
     },
     "scripts/_bcf_runtime/governance_validation/preflight_repository_context.py": {
       "operation": "copy",
@@ -1404,11 +1408,11 @@
     },
     "scripts/_bcf_runtime/local_execution_admission.py": {
       "operation": "copy",
-      "sha256": "3d416d02bdd116f76bedcaf736db1a74d0f45f40bce8244c29e880c5f868f98c"
+      "sha256": "26f6960336a7e6acd14ff659b70ae3e0fe57abd7f87d1aa59e20ca41aa4c2d9c"
     },
     "scripts/_bcf_runtime/local_pr.py": {
       "operation": "copy",
-      "sha256": "14476c1bc1f4592d5326a68cb39ba8c153e9f16b2d0a6867e97207edf4d92fee"
+      "sha256": "65332ae4011587d37db1c92d95638697f99dde53d09a37fb080c81daba214341"
     },
     "scripts/_bcf_runtime/local_pr_context.py": {
       "operation": "copy",
@@ -1416,7 +1420,7 @@
     },
     "scripts/_bcf_runtime/local_proof_bundles.py": {
       "operation": "copy",
-      "sha256": "c256efb3804b15c87186d93bb908b2cf6e9ba07bee32da9cb50908608d2dfe9d"
+      "sha256": "7e40f337ae6471cb0fbfbcd17a203b09935ffea47b994136608de6a54e0eec44"
     },
     "scripts/_bcf_runtime/migrate_contracts.py": {
       "operation": "copy",
@@ -1809,7 +1813,7 @@
     },
     "scripts/_bcf_runtime/truth_receipts.py": {
       "operation": "copy",
-      "sha256": "c8531bc54f5249d2b827af9f5b47d4f9c31bb1e7558eab05d8064d7e62b5c2c2"
+      "sha256": "c99904453f0c851c8b543915c6d4a09fd7cb53145e11e4bb7ee235735ea885f1"
     },
     "scripts/_bcf_runtime/truth_reporting.py": {
       "operation": "copy",
@@ -1829,7 +1833,7 @@
     },
     "scripts/_bcf_runtime/yaml_mutations.py": {
       "operation": "copy",
-      "sha256": "fd0f517367d36264e791f25621bf1210fd600f4d2ccbc44e5b18a9a35ce1569a"
+      "sha256": "8b4098690240f38e3f2e26a127c1e29af4121904816637b8e46ce4347ad00027"
     },
     "scripts/build_trusted_controller.py": {
       "operation": "copy",

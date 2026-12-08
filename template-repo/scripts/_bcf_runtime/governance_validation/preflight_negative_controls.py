@@ -15,6 +15,7 @@ from ..negative_control_execution import (
 from ..test_manifests import TestManifestError, oracle_manifest_index
 from ..yaml_mutations import (
     YAMLMutationPathError,
+    prepare_text_mutation,
     replace_yaml_value_bytes,
     typed_mutation_value,
 )
@@ -102,11 +103,18 @@ def inspect_negative_control_targets(
                 raise NegativeControlPreflightError(f"negative control target is untracked: {control_id}")
             search = mutation.get("search")
             if isinstance(search, str):
-                occurrences = target.read_text(encoding="utf-8").count(search)
+                source = target.read_text(encoding="utf-8")
+                occurrences = source.count(search)
                 if occurrences == 0:
                     raise NegativeControlPreflightError(
                         f"negative control target is stale: {control_id}"
                     )
+                try:
+                    prepare_text_mutation(source, mutation)
+                except YAMLMutationPathError as exc:
+                    raise NegativeControlPreflightError(
+                        f"negative control text mutation is invalid: {control_id}"
+                    ) from exc
             else:
                 yaml_path = mutation.get("yaml_path")
                 if not isinstance(yaml_path, str):

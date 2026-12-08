@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import subprocess
 from collections.abc import Iterable, Mapping
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +30,7 @@ from .affected_proof_closure import (
     patterns_for_claims as _patterns_for_claims,
 )
 from .evidence_execution import EvidenceError
+from .evidence_freshness import current_policy_freshness_issues
 from .evidence_scheduling import (
     assign_duration_aware_shards,
     duration_estimates,
@@ -372,25 +372,8 @@ def receipt_applicability(
     claim = model["claims"].get(claim_id, {})
     if claim.get("whole_tree") is True and subject.get("tree_sha") != current_tree:
         reasons.append("subject_dependency_changed")
-    claim_limit = claim.get("freshness_limit_seconds")
-    receipt_limit = receipt.get("freshness_limit_seconds")
-    limit = claim_limit
-    if receipt_limit is not None:
-        try:
-            limit = min(int(receipt_limit), int(claim_limit)) if claim_limit is not None else int(receipt_limit)
-        except (TypeError, ValueError):
-            reasons.append("freshness_expired")
-            limit = None
-    if limit is not None:
-        try:
-            captured = datetime.fromisoformat(
-                str(receipt.get("timestamp", "")).replace("Z", "+00:00")
-            )
-            age = None if captured.tzinfo is None else (datetime.now(UTC) - captured).total_seconds()
-            if age is None or age < 0 or age > int(limit):
-                reasons.append("freshness_expired")
-        except (TypeError, ValueError):
-            reasons.append("freshness_expired")
+    if current_policy_freshness_issues(repo_root, receipt, claim_ids=[claim_id], claim_model=model):
+        reasons.append("freshness_expired")
     qualification_scope = claim.get("qualification_scope")
     if qualification_scope != "none":
         qualifications = receipt.get("qualifications")
@@ -460,17 +443,8 @@ def qualification_applicability(
         fingerprint, paths = dependency_fingerprint(repo_root, raw["patterns"])
         if raw.get("fingerprint") != fingerprint or raw.get("paths") != paths:
             return False
-    limit = claim.get("freshness_limit_seconds")
-    if limit is not None:
-        try:
-            captured = datetime.fromisoformat(
-                str(receipt.get("timestamp", "")).replace("Z", "+00:00")
-            )
-            age = None if captured.tzinfo is None else (datetime.now(UTC) - captured).total_seconds()
-            if age is None or age < 0 or age > int(limit):
-                return False
-        except (TypeError, ValueError):
-            return False
+    if current_policy_freshness_issues(repo_root, receipt, claim_ids=[claim_id], claim_model=model):
+        return False
     return True
 
 

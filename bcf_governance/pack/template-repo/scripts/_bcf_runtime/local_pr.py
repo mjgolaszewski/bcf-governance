@@ -85,6 +85,7 @@ from .local_pr_context import (
 from .local_pr_context import run_local_pr_validation as run_local_pr_validation
 from .local_proof_bundles import (
     LocalProofBundleError,
+    ProofEnvironmentUnavailable,
     cached_producer_observations,
     capture_producers,
     proof_identity,
@@ -489,10 +490,7 @@ def _run_prospective_train(
             )
         except (CIGraphError, ValueError) as exc:
             raise ProspectiveValidationError(str(exc)) from exc
-        bundle_identity = None
-        bundle_manifest = None
-        bundle_reused = False
-        session_root = None
+        bundle_identity, bundle_manifest, bundle_reused, session_root = None, None, False, None
         if repository is not None:
             try:
                 bundle_identity = proof_identity(
@@ -521,6 +519,8 @@ def _run_prospective_train(
                     session_root = None
                 else:
                     bundle_reused = True
+            except ProofEnvironmentUnavailable:
+                bundle_identity = None
             except LocalProofBundleError as exc:
                 raise ProspectiveValidationError(str(exc)) from exc
         session = None
