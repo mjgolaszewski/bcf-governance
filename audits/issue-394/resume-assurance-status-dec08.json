@@ -1,0 +1,84 @@
+{
+  "authority": false,
+  "tested_candidate": "0d10c1d2cbe9985e6fd17df03834406ace0c26a2",
+  "active_branch": "feat/394-controller-support",
+  "canonical_status": "FAILED before test execution at effective-controller artifact inventory admission",
+  "terminal": "2026-12-08T01:30:45.460810+00:00",
+  "source_unchanged": true,
+  "provider_observation": {
+    "repository": "mjgolaszewski/bcf-governance",
+    "declared_total": 445,
+    "returned_total": 443,
+    "page_counts": [
+      100,
+      100,
+      100,
+      100,
+      43
+    ],
+    "full_reads": 4,
+    "within_read_declared_count_stable": true,
+    "corresponding_page_bytes_identical_between_reads": true,
+    "native_result": "refused incomplete inventory",
+    "alternate_page_sizes": [
+      99,
+      50,
+      100
+    ],
+    "alternate_tail_counts": [
+      47,
+      43,
+      43
+    ],
+    "alternate_declared_total": 445,
+    "limit": "First/tail alternate-page probes are diagnostic only, not complete inventories or authority."
+  },
+  "recovery_review": {
+    "reviewer": "producer_prerequisite_dec06",
+    "result": "Exact-name protected recovery can avoid globalcensus for its own artifacts, but does not repair globalcount. Routine active transition census still refuses; do not dispatchrecovery as workaround.",
+    "no_bypass": [
+      "No missing records declared irrelevant",
+      "No sourcepin fallback",
+      "No manufactured inventory or receipt",
+      "No additional fulltrain merely to probeprovider"
+    ]
+  },
+  "remaining_work_map": {
+    "reviewer": "remaining_map",
+    "preserved_workplan": "feat/394-release-train-terminal:audits/issue-394/workplan.yml",
+    "requirements": {
+      "total": 82,
+      "evidence": 42,
+      "ci_authority": 28,
+      "installation": 12,
+      "required_positive_negative_bindings": 164,
+      "whole_closed": 0
+    },
+    "critical_path": [
+      "provider-complete effective-controller discovery",
+      "maintained candidate fullcanonical qualification",
+      "maintained/controller installed and provider admission",
+      "full2.5 authenticated complete-native/context producer and exact consumerbinding",
+      "admission -> residuals -> composition -> conformance -> deadlines",
+      "admission+residuals -> baseline; reviewed performance targets remainabsent",
+      "earlychecks -> continuation+impact -> scheduling -> release/adopter reuse -> installation projection",
+      "shadow differential -> trustedactivation -> periodicsemantics -> rollback -> tuning -> benchmarks -> distribution -> immutablecustody"
+    ],
+    "scope_limit": "Maintained support branch is a prerequisite; retained full2.5 behavior and historical authoredDONE do not transfer qualification."
+  },
+  "independent_followup": {
+    "owner": "local_proof_bundles.capture_producers",
+    "gap": "Retain exact completed passing leaf/session/artifacts before next producer; later failure currently retires them.",
+    "contract_review": "native_gap complete; explicit lifecycle/aggregategrowth obligation remainsopen; no implementation",
+    "constraints": [
+      "Bound custody from existingpolicy",
+      "No partial receipt labeled fullproof",
+      "Existing eligibility and independentlyrequiredclaims before reuse",
+      "Advisory timing observations separatefrom claimauthority"
+    ],
+    "contract_path": "audits/issue-394/passing-leaf-custody-contract-dec08.json"
+  },
+  "raw_manifest_sha256": "c825090e333ae712d6909f51115b892e1d27e3f675ed97af5843149fd35ffb77",
+  "phase": "P32 active;P33-P35 dormant",
+  "whole_requirements_closed": 0
+}

@@ -1,0 +1,244 @@
+{
+  "authority": false,
+  "status": "canonical_reconciled_then_prospective_preflight_failures_and_authored_only_retention",
+  "whole_requirements_closed": 0,
+  "preserved_full_2_5_source": "7634ec43388489f3ace0bca03a4eb480017c0c36",
+  "definition_commit": "a7bba103d50beb8bb01d0709646bc619bae791c3",
+  "authority_commit": "99717c537e17468d219984260c9904fc5db7346d",
+  "independent_generated_review": "native_gap: no material defect; no new runtime/provider qualification",
+  "retention": {
+    "subject": "34b688c8aec096be10fbdb1af51ef7b44a5be1a7",
+    "artifacts": 22,
+    "all_hashes_verified": true,
+    "derived_state_at_capture": null,
+    "verification_snapshot": null,
+    "owner_result": "existing canonical cleanup shadow governance and exposure validation passed",
+    "historical_d180_truth": "retained separately, unchanged and not relabeled current HEAD"
+  },
+  "attempts": [
+    {
+      "stage": "controller-support-canonical-20261207",
+      "finished_at": "2026-12-07T12:03:53.689386+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 431279,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-canonical-authenticated-20261207",
+      "finished_at": "2026-12-07T12:06:16.565762+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 431824,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-changelog-submit-20261207",
+      "finished_at": "2026-12-07T12:56:49.682485+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 452265,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-context-reconcile-20261207",
+      "finished_at": "2026-12-07T12:26:57.439600+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 433201,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-editorial-owner-submit-20261207",
+      "finished_at": "2026-12-07T12:54:57.048802+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 451760,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-exposure-inventory-20261207",
+      "finished_at": "2026-12-07T12:59:10.890374+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 453263,
+          "returncode": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-exposure-submit-20261207",
+      "finished_at": "2026-12-07T12:58:23.185394+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 452771,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-matrix-submit-20261207",
+      "finished_at": "2026-12-07T12:52:03.136601+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 451142,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-private-reconcile-20261207",
+      "finished_at": "2026-12-07T12:10:09.723137+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 432530,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-promotion-repair-20261207",
+      "finished_at": "2026-12-07T12:46:13.253176+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 441997,
+          "returncode": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-public-provenance-submit-20261207",
+      "finished_at": "2026-12-07T13:01:07.151826+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 453429,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-reconcile-20261207",
+      "finished_at": "2026-12-07T12:07:43.095637+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 432125,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-retention-apply-20261207",
+      "finished_at": "2026-12-07T13:03:21.180986+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 454421,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-retention-mapped-apply-20261207",
+      "finished_at": "2026-12-07T13:04:21.165458+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 454782,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-retention-mutable-target-apply-20261207",
+      "finished_at": "2026-12-07T13:05:50.179109+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 455312,
+          "returncode": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-retention-plan-20261207",
+      "finished_at": "2026-12-07T13:02:31.827994+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 454250,
+          "returncode": 0,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-submit-20261207",
+      "finished_at": "2026-12-07T12:49:40.563098+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 450454,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "stage": "controller-support-submit-pinned-node-20261207",
+      "finished_at": "2026-12-07T12:51:11.218549+00:00",
+      "physical_fence_free": true,
+      "job": [
+        {
+          "pid": 450680,
+          "returncode": 1,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "raw_manifest_sha256": "83de1bd5eff80023adb7fcd4df1753a10b6b9cc9b853faa356d3af9612e6006e",
+  "limits": [
+    "No canonical CI pass, protected provider admission or installation claimed",
+    "Pinned Node22.23.2 checksum verified; host22.23.5 was rejected, no policy relaxation",
+    "Same-candidate matrix/changelog/editorial/public-path and original workitem deliverable coverage repaired",
+    "Original public provenance preserved in owner custody; retained compressed source/installed evidence bytes unchanged",
+    "P31 authored-only Git retention resolves catalogue housekeeping; no computed closure or authority transferred"
+  ]
+}

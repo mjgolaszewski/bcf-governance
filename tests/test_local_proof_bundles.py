@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 from bcf_governance.tooling.local_proof_bundles import (
     FAILURE_MANIFEST_NAME,
@@ -16,7 +16,6 @@ from bcf_governance.tooling.local_proof_bundles import (
     store_failure_bundle,
     store_proof_bundle,
 )
-
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -41,6 +40,8 @@ def _repository(tmp_path: Path) -> Path:
 
 
 def _identity() -> dict:
+    from bcf_governance.tooling.interpreter_environment import derive_interpreter_environment
+    plan = derive_interpreter_environment(REPO_ROOT)
     return proof_identity(
         repository="owner/repo",
         base_commit="1" * 40,
@@ -52,7 +53,10 @@ def _identity() -> dict:
         verification_plan={"execution_dag": {"nodes": [{"producer": "test"}]}},
         controller={"state": "current", "authority": {}, "custody": {}},
         policy={"source": "exact"},
-        toolchain={"python_version": "3.12", "node_version": "22.23.2"},
+        toolchain={"python_version": "3.12", "node_version": "22.23.2",
+                   "admitted_dependency_plan": {"requirements": list(plan.requirements),
+                       "requires_python": plan.requires_python, "source_kind": plan.source_kind,
+                       "source_sha256": plan.source_sha256}},
         python_executable=Path(sys.executable),
     )
 

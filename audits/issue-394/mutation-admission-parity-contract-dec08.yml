@@ -1,0 +1,41 @@
+schema_version: '1.0'
+document:
+  kind: affected_surface_contract
+  status: planned
+  authority: false
+  path: audits/issue-394/mutation-admission-parity-contract-dec08.yml
+source_subject: 54ee14f1ea464cdd803847bec0ad3ff59dc627f5
+workitem: P32-P0-08
+bounded_context: existing_validation_and_evidence_owners
+architectural_layer: tooling
+operation_side: query_then_command
+purpose: Reject invalid or ineffective text transformations at existing cheap admission and apply the same prepared transformation during actual control execution.
+pre_edit:
+  targets:
+    - bcf_governance/tooling/governance_validation/preflight_negative_controls.py
+    - bcf_governance/tooling/governance_evidence.py
+    - bcf_governance/tooling/yaml_mutations.py
+    - tests/test_negative_control_mutation_preparation.py
+  forbidden:
+    - workflow and authority pins
+    - protected controller source or activation
+    - PR452 source branch
+    - strict model payloads and native approval
+    - test/control omission or deadline changes
+contract:
+  existing_admission: Preserve tracked safe target, active-phase-log resolution, stale source/oracle and typed YAML checks; do not invent a second planner.
+  primitive: One pure source-dependent text preparation in the existing yaml_mutations owner, called by the existing admission query and actual mutation command. Existing text/YAML classification already belongs to this owner; no new module or context mapping is needed.
+  refusal: Invalid encoded replacement, non-UTF-8 replacement or unchanged source must fail cheap preflight through NegativeControlPreflightError and PreflightError; actual application returns its existing false result without writing.
+  compatibility: Preserve valid UTF-8 text, encoded-text priority, first-occurrence replacement and existing typed YAML behavior. Public CLI and receipt envelopes remain unchanged.
+  execution: Early applicability provides no behavioral credit. Apply the actual mutation, preserve exact oracle execution and complete selected control inventory, and verify cleanup through existing owners.
+  custody: Preserve canonical54ee sourceCI and installed evidence as exact-subject facts, not evidence for this new subject. Normalize generated projections only through their existing owner when the follow-up is ready.
+verification:
+  red: Existing behavior must accept invalid preflight inputs or report an unchanged text write as applied; retain actual results rather than predicting failure counts.
+  green: Affected mutation, preflight, evidence and YAML behavior plus architecture and lint checks; one canonical follow-up pipeline when parent custody and material implementation are ready.
+status:
+  implementation_complete: true
+  qualified: false
+  component_checks_passed: true
+  qualification_limit: Canonical projections and full follow-up qualification remain pending; component evidence is exact-subject only.
+  whole_requirement_advancement: false
+  all_whole_requirements_open: 82

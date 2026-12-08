@@ -1,0 +1,138 @@
+{
+  "authority": false,
+  "contract_subject": "d6ed0be8cd4d6c2b56fae9a912b2b4d86bb1f2d9",
+  "implementation_subject": "04d7266903a3c92344b9ab6c9a8be761c42a96ef",
+  "final_component_subject": "c3efe30b90f241b77728485908e2ee375383bdf6",
+  "red": {
+    "subject": "d6ed0be8cd4d6c2b56fae9a912b2b4d86bb1f2d9",
+    "returncode": 1,
+    "seconds": 1.5203346349298954,
+    "counts": {
+      "tests": 10,
+      "failures": 6,
+      "errors": 0,
+      "skipped": 0
+    },
+    "authority": false
+  },
+  "red_limits": "Actual early-admission and ineffective-mutation refusal failures; not a native runtime unsafe-acceptance qualification",
+  "green": {
+    "tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "architecture_tests": 6,
+  "lint": "PASS after removing one extra blank line in test import block",
+  "scoped_mypy_source_files": 3,
+  "scoped_mypy": "PASS",
+  "review": "deadline_frontier_dec06 accepts bounded pure-helper/application parity; no material defect; actual contract target inventory aligned in04d72669",
+  "owner": "existing yaml_mutations preparation, existing preflight query and actual evidence mutation command",
+  "compatibility": [
+    "Valid UTF-8/plain/encoded replacement and encoded priority preserved",
+    "First occurrence only",
+    "Typed YAML behavior unchanged",
+    "Actual mutation/oracle/complete control inventory unchanged",
+    "No new module/context mapping or public CLI/receipt envelope"
+  ],
+  "raw": {
+    "audits/issue-394/mutation-admission-parity-dec08-raw/red--red-result.json.gz": {
+      "original_sha256": "045adee64a4dc3c888c70975c4c86fc82e3f5e273c2e8c1e9aa63f5e1f4d4a0f",
+      "original_bytes": 223,
+      "retained_sha256": "d72f85e37c187c256236c0c8db5658a04013d65d24fbb46489b3f1a7a8465c19"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/red--red.xml.gz": {
+      "original_sha256": "d1c6b8e288b189e844d4df98c62e1998bfa6476b52f58d76bf45c32ec2b74ef4",
+      "original_bytes": 8238,
+      "retained_sha256": "5dbbb734315c8f5cd4ad268c636c6e9266b6d191198fe68fd19ef8968d792eef"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/red--red.stdout.gz": {
+      "original_sha256": "de61a062eb2be88aa082fa9b5ad2d7a5e88795194ef96541aa787adc087f5815",
+      "original_bytes": 7773,
+      "retained_sha256": "0147dd14943c14b7b4a611f125bbfee952160314e1688acffca17c4e864d5b7b"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/red--red.stderr.gz": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "retained_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/red--source-registration.json.gz": {
+      "original_sha256": "48650390d38d9749c9f36da66a01f2c105d0e654a78806e154cd16cc393be584",
+      "original_bytes": 460,
+      "retained_sha256": "9a942d3ce003d436ff9ca16cef48c80d76d74dcb5085939f7ff39699d8cad6c1"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/red--terminal.json.gz": {
+      "original_sha256": "3b012760785d5f8674f739c720cdfc9c058873ebdd148edaeb6d0041251a1dab",
+      "original_bytes": 272,
+      "retained_sha256": "493c86eee5dfef61bf95a3c49fc4cd104379f068f4bccf3aeb11315274f238a1"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--results.json.gz": {
+      "original_sha256": "527e52cc81e8ea1c1543f3d1ebe0bdfd83f53b019e3734d9c781bff2091eeef5",
+      "original_bytes": 2611,
+      "retained_sha256": "b98156198bc9397368049452e307fd7ca19bf2a40412e8b971dafe27410098b2"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--green-counts.json.gz": {
+      "original_sha256": "a80f230290f4d2ca9235c09b5176cffee33bc30c964c56a326211d0cf442fc05",
+      "original_bytes": 66,
+      "retained_sha256": "2dee5f134395978f4292d709ff92ce78e003f8a6528b3f16672726e738fcfe8d"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--green.xml.gz": {
+      "original_sha256": "76e3253dfaa749e2cf140fa5218e118258a71ddf31a47267c6dcc1a6d7af8849",
+      "original_bytes": 5865,
+      "retained_sha256": "253ae9bb30fc5616c8eadd9da1bf3131dcd0f3daab9b6d7cd9fe99fbc030441b"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--green.stdout.gz": {
+      "original_sha256": "dce4a8a7fee2a84582e1e8cd2049b8c8225a6f3017491dc33af46dd538f2fcc7",
+      "original_bytes": 1009,
+      "retained_sha256": "0978062cdae1275678268128a5777c9b643808eda2a8e75f591da697a4165b6d"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--green.stderr.gz": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "retained_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--architecture.xml.gz": {
+      "original_sha256": "fa40599a1a5ba07730b92fa39828844ecb07d6590a727a4ed1218a2e95439256",
+      "original_bytes": 1036,
+      "retained_sha256": "f1c30895699695e36e2c0052c2f6ae5b1a1911847116c095f318e2e96c72677b"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--lint.stdout.gz": {
+      "original_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "original_bytes": 19,
+      "retained_sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--lint.stderr.gz": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "retained_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--mypy.stdout.gz": {
+      "original_sha256": "8228fcc5ce46d42d01caf3cd941f4e9c5f2bcc372bb5b147a2f0572d2dd675a8",
+      "original_bytes": 43,
+      "retained_sha256": "b1e8cc1d5424cb065ea6f9ece4e303d0192d317a5db044d5cde52d591d933a5c"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--mypy.stderr.gz": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "retained_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--source-registration.json.gz": {
+      "original_sha256": "903d6878f20053b4d3ffbaac55c89b3851f000d2f10b354fef20d1e35e02afe5",
+      "original_bytes": 465,
+      "retained_sha256": "323a016c4bb16e07dcd27e693aca096d479e512a9b7c8bd63c13fc2758f33892"
+    },
+    "audits/issue-394/mutation-admission-parity-dec08-raw/green--terminal.json.gz": {
+      "original_sha256": "36f16c6e852e9593053ae69947c3b98a6e98e6e4b61366292cb177952b26994b",
+      "original_bytes": 272,
+      "retained_sha256": "57a00aae97c0abbafb554c46f768e6df9c61da0b914291036c0a132a00e9c06c"
+    }
+  },
+  "pending": [
+    "canonical mirror/projection normalization",
+    "full follow-up canonical pipeline on actual admitted parent",
+    "fresh installed/provider qualification as applicable"
+  ],
+  "whole_requirement_advancement": false,
+  "whole_requirements_closed": 0,
+  "whole_requirements_total": 82
+}

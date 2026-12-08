@@ -8,7 +8,6 @@ import re
 import subprocess
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -16,6 +15,7 @@ import yaml
 from jsonschema import Draft202012Validator
 
 from .evidence_claim_resolution import load_claim_gate_projection
+from .evidence_freshness import current_policy_freshness_issues, receipt_freshness_issues
 from .evidence_planning import qualification_applicability, receipt_applicability
 from .evidence_test_adapters import recompute_test_artifact_observations
 from .evidence_xml import read_evidence_xml
@@ -436,22 +436,7 @@ def _output_requirement_issues(receipt: dict[str, Any]) -> list[str]:
 
 
 def _freshness_issues(receipt: dict[str, Any]) -> list[str]:
-    limit = receipt.get("freshness_limit_seconds")
-    if limit is None:
-        return []
-    timestamp = receipt.get("timestamp")
-    if not isinstance(limit, int) or limit < 1 or not isinstance(timestamp, str):
-        return ["freshness_contract_invalid"]
-    try:
-        captured = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
-    except ValueError:
-        return ["timestamp_invalid"]
-    if captured.tzinfo is None:
-        return ["timestamp_timezone_missing"]
-    age = (datetime.now(UTC) - captured).total_seconds()
-    if age < 0:
-        return ["timestamp_in_future"]
-    return ["evidence_freshness_expired"] if age > limit else []
+    return receipt_freshness_issues(receipt)
 
 
 def _receipt_result(
@@ -515,7 +500,7 @@ def _receipt_result(
     issues.extend(_qualification_issues(repo_root, receipt))
     issues.extend(_environment_issues(receipt))
     issues.extend(_output_requirement_issues(receipt))
-    issues.extend(_freshness_issues(receipt))
+    issues.extend(current_policy_freshness_issues(repo_root, receipt))
     return {
         "evidence_id": receipt.get("evidence_id"),
         "gate_id": receipt.get("gate_id"),

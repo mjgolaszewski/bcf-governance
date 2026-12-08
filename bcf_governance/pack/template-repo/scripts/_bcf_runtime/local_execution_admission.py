@@ -216,8 +216,9 @@ class LocalExecutionAdmission:
     node_version: str | None
     node_executable: str | None
     typescript_version: str | None
+    admitted_dependency_plan: dict[str, object] | None = None
 
-    def as_dict(self) -> dict[str, str | None]:
+    def as_dict(self) -> dict[str, Any]:
         return {
             "status": self.status,
             "execution_id": self.execution_id,
@@ -227,6 +228,7 @@ class LocalExecutionAdmission:
             "node_version": self.node_version,
             "node_executable": self.node_executable,
             "typescript_version": self.typescript_version,
+            "admitted_dependency_plan": self.admitted_dependency_plan,
         }
 
 
@@ -239,6 +241,14 @@ def validate_local_toolchain(
     """Validate the selected interpreter and only graph-declared setup bytes."""
 
     executable = python_executable.resolve()
+    try:
+        plan = derive_interpreter_environment(repo_root)
+        admitted_plan: dict[str, object] | None = None if plan is None else {
+            "requirements": list(plan.requirements), "requires_python": plan.requires_python,
+            "source_kind": plan.source_kind, "source_sha256": plan.source_sha256,
+        }
+    except InterpreterEnvironmentError:
+        admitted_plan = None
     if not executable.is_file():
         raise LocalExecutionAdmissionError("selected project Python is unavailable")
     version = subprocess.run(
@@ -264,6 +274,7 @@ def validate_local_toolchain(
             node_version=None,
             node_executable=None,
             typescript_version=None,
+            admitted_dependency_plan=admitted_plan,
         )
     argv = toolchain_command.get("argv")
     cwd = toolchain_command.get("cwd")
@@ -304,6 +315,7 @@ def validate_local_toolchain(
         node_version=str(payload["node_version"]),
         node_executable=str(payload["node_executable"]),
         typescript_version=str(payload["typescript_version"]),
+        admitted_dependency_plan=admitted_plan,
     )
 
 

@@ -1,0 +1,166 @@
+document:
+  kind: execution_phase_workitem_ledger
+  name: Phase 32 Workitems
+  id: bcf-governance-phase-32-workitems
+  version: 1.0.0
+  generated_at_utc: '2026-12-07T00:00:00Z'
+  status: active
+  path: plans/phase-32-workitems.yml
+  phase_id: P32
+workitems:
+- id: P32-P0-01
+  priority: P0
+  status: IN_PROGRESS
+  summary: Authenticate predecessor closure, installed authority, required adopter qualifications and immutable custody
+  acceptance:
+  - requires-phase-closure:P31
+  - Commit complete affected-surface contract and executable bindings before production changes
+  - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace
+  - Prove source package template and applicable profile parity
+  - Require independent scoped BCF closure rather than authored DONE
+  - Bounded context ci_authority; layer tooling; side query; affected surfaces and tests in audits/issue-394/workplan.yml
+    workitems.foundation.admission
+  - All mapped issue requirements and positive plus cause-specific negative bindings are independently evidenced before closure
+  acceptance_evidence:
+  - test
+  - contract-test
+- id: P32-P0-02
+  priority: P0
+  status: TODO
+  summary: Reconcile issues 354 215 298 343 345 and 352 against exact code tests and installed consumers
+  acceptance:
+  - Derive exact qualification dependency origins and reject incompatible inputs before controller allocation; preserve independent
+    child probes
+  - Qualify bounded launcher relocation and cache custody against audits/issue-394/launcher-custody-contract.json; retain
+    admitted execution and locked-source controls
+  - Qualify bounded XML evidence admission and declared runtime/controller dependency through audits/issue-394/evidence-xml-contract.json;
+    preserve receipt and splinter identity
+  - Bind returned provider commit and ref identity to exact request subjects before authority consumption
+  - requires-workitem-closure:P32-P0-01
+  - Commit complete affected-surface contract and executable bindings before production changes
+  - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace
+  - Prove source package template and applicable profile parity
+  - Require independent scoped BCF closure rather than authored DONE
+  - Bounded context evidence; layer tooling; side query; affected surfaces and tests in audits/issue-394/workplan.yml workitems.foundation.residuals
+  - All mapped issue requirements and positive plus cause-specific negative bindings are independently evidenced before closure
+  acceptance_evidence:
+  - test
+  - contract-test
+- id: P32-P0-03
+  priority: P0
+  status: TODO
+  summary: Schema-validate and compile complete context-qualified lifecycle contracts through existing CI edges
+  acceptance:
+  - Mechanically inventory workspace and source-history divergence and block retirement pending reviewed source dispositions
+  - Declare one active checkout and branch per project with authoritative remote; register temporary worktrees by owner purpose
+    and retirement boundary; distinguish historical local remotes from publication destinations
+  - Checkpoint each bounded change on the declared branch and push to its declared remote; report dirty source and unpushed
+    commits explicitly and bind CI to the exact tested commit
+  - At checkpoint handoff and retirement independently inventory every registered or Git-discovered worktree every local branch
+    tip and modified or untracked source; report unavailable roots and unresolved inventory as blockers rather than silently
+    omitting them
+  - Compare history by ancestry and source by content separately; identical trees at different commits establish snapshot
+    equality only and confer neither provenance equivalence nor transferable CI authority
+  - Before retirement preserve differing source bytes with a verified manifest and required reachable Git history; block retirement
+    until each difference is integrated and qualified on the active branch or explicitly reviewed as superseded; retain originals
+    while assessment is open
+  - Expose one deterministic current inventory with multiple active checkouts unpushed commits dirty source stale temporary
+    copies and explicit dispositions through existing composition recovery and source-custody owners; never automatically
+    merge or delete differences
+  - Validation copies remain immutable inputs; transfer any repair to the active checkout qualify commit and push it before
+    describing it as delivered behavior
+  - requires-workitem-closure:P32-P0-02
+  - Commit complete affected-surface contract and executable bindings before production changes
+  - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace
+  - Prove source package template and applicable profile parity
+  - Require independent scoped BCF closure rather than authored DONE
+  - Bounded context ci_authority; layer tooling; side contract_then_command_and_query; affected surfaces and tests in audits/issue-394/workplan.yml
+    workitems.foundation.composition
+  - All mapped issue requirements and positive plus cause-specific negative bindings are independently evidenced before closure
+  acceptance_evidence:
+  - test
+  - contract-test
+- id: P32-P0-04
+  priority: P0
+  status: TODO
+  summary: Independently trace implementation effects and producer consumer populations in both directions
+  acceptance:
+  - Independently discover all workspace and source-history inventory populations and prove omission of an edge and its test
+    together cannot hide unresolved source
+  - requires-workitem-closure:P32-P0-03
+  - Commit complete affected-surface contract and executable bindings before production changes
+  - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace
+  - Prove source package template and applicable profile parity
+  - Require independent scoped BCF closure rather than authored DONE
+  - Bounded context ci_authority; layer tooling; side contract_then_command_and_query; affected surfaces and tests in audits/issue-394/workplan.yml
+    workitems.foundation.conformance
+  - All mapped issue requirements and positive plus cause-specific negative bindings are independently evidenced before closure
+  acceptance_evidence:
+  - test
+  - contract-test
+- id: P32-P0-05
+  priority: P0
+  status: TODO
+  summary: Compile complete provider operation deadline envelopes and reject inadequate outer deadlines early
+  acceptance:
+  - requires-workitem-closure:P32-P0-04
+  - Commit complete affected-surface contract and executable bindings before production changes
+  - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace
+  - Prove source package template and applicable profile parity
+  - Require independent scoped BCF closure rather than authored DONE
+  - Bounded context ci_authority; layer tooling; side contract_then_command_and_query; affected surfaces and tests in audits/issue-394/workplan.yml
+    workitems.foundation.deadlines
+  - All mapped issue requirements and positive plus cause-specific negative bindings are independently evidenced before closure
+  acceptance_evidence:
+  - test
+  - contract-test
+- id: P32-P0-06
+  priority: P0
+  status: TODO
+  summary: Inventory derivable decisions and matched pipeline observations then freeze reviewed targets and budgets using
+    naturally occurring governed provider runs plus controlled isolated local/adopter trials
+  acceptance:
+  - requires-workitem-closure:P32-P0-01
+  - requires-workitem-closure:P32-P0-02
+  - Commit complete affected-surface contract and executable bindings before production changes
+  - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace
+  - Prove source package template and applicable profile parity
+  - Require independent scoped BCF closure rather than authored DONE
+  - Bounded context operations; layer tooling; side query; affected surfaces and tests in audits/issue-394/workplan.yml workitems.foundation.baseline
+  - All mapped issue requirements and positive plus cause-specific negative bindings are independently evidenced before closure
+  acceptance_evidence:
+  - test
+  - contract-test
+- id: P32-P0-07
+  priority: P0
+  status: TODO
+  summary: Normalize derived governance before deriving submission scope and exact subject
+  acceptance:
+  - requires-workitem-closure:P32-P0-01
+  - Complete the exact affected-surface contract in audits/issue-394/submit-normalization-slice.yml
+  - Reject exact PR changelog omissions under canonical candidate scope before normalization allocation
+  - Reject known dirty committed candidates before provider discovery and proof allocation while retaining fresh consuming
+    rechecks
+  - Reject authored contradiction wrong intent assertion busy lease and normalization failure before dependent mutation or
+    proof
+  - Capture the fresh canonical subject after normalization and preserve exact prospective push and provider boundaries
+  acceptance_evidence:
+  - test
+  - contract-test
+- id: P32-P0-08
+  priority: P0
+  status: IN_PROGRESS
+  summary: deliver Deliver dormant noncertifying controller observation support through ordinary maintained admission without
+    native model or release credit
+  acceptance:
+  - Deliver dormant noncertifying controller observation support through ordinary maintained admission without native model
+    or release credit_is_complete
+  - Reject invalid or ineffective text-control transformations at existing cheap preflight through the same pure preparation used by actual mutation execution; preserve real oracle execution and exact-subject qualification
+  - Bind optional proof reuse to selected-prefix declared dependency versions and edges, recheck current configured freshness at restore and use, retain expired immutable inputs and require fresh execution when measurement is unavailable
+  - Child environment qualification uses a required native C99 byte reporter with direct baseline and preserves exact Unicode surrogate empty-name and child-PATH contracts
+  - No model runtime phase or release authority from executable or loaded-file observations
+  - Exact protected current-controller selection, immutable source, bounded process custody and failure controls remain mandatory
+  - Source fresh isolated install CLI and existing canonical/provider admission must pass on this maintained subject
+  acceptance_evidence:
+  - test
+  - contract-test

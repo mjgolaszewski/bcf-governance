@@ -1,0 +1,71 @@
+{
+  "authority": false,
+  "status": "bounded_repairs_scoped_qualified_full_canonical_open",
+  "qualified_code_subject": "f1259bc505117c23627619ea9e74eeb6c1502cf0",
+  "code_files": {
+    ".github/scripts/run_self_governance_gate.py": "12005502b4dfce05086d6e53522bfb36cbcad099c8a586a6588eb2b2cba40874",
+    "MANIFEST.in": "7bfad2854905d225f066a2e5cfe654a21139361e556a24c3296c67d17b18279e",
+    "tests/test_evidence_splintering.py": "868f7e308568ad14dc879979ff394b221a460b5e8ee3e7a0220d2191abe0b761",
+    "tests/test_preflight.py": "62575b9e35c072ccfa15847e97202bc7dc4e1455d6f336cee784646174b355cd"
+  },
+  "actual_controls": {
+    "affected_tests": 38,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scoped_lint": "PASS",
+    "native_oversized_selector": "actual pytest subprocess,262144-character parameter ID,exact selected population with spaces and Unicode",
+    "early_refusal": "NUL,empty,non-string and every str.splitlines boundary before toolchain/lease/worktree/worker allocation",
+    "source_archive": "existing validator confirms every tracked source byte, including retained gz archives",
+    "hotfix_fixture": "valid synthetic referenced current-phase hotfix admitted first; only note type mutated; unchanged strict schema refusal"
+  },
+  "baseline": {
+    "subject": "e0c17771df3204607c10213bc67e9b6e7b7fb6dc",
+    "failure_bundle": "5931e4a4ab389c662ca5984c6f2a5a95cffc416c527905bbdcc80b4c1f81bf49",
+    "failures": [
+      "OS E2BIG with262228-byte selector",
+      "retiredP31hotfix04 testfixture dependency",
+      "trackedgz evidence omitted from sdist"
+    ],
+    "four_leaf_receipts_passed": [
+      "security-dependency-audit",
+      "security-sbom",
+      "security-secret-scan",
+      "typecheck"
+    ],
+    "full_train": "FAILED; not provider qualification"
+  },
+  "contract_first": [
+    "b90e791d: real native E2BIG and malformed-selector late-work RED; fixture positive passed",
+    "ee2b0e3f:8 additional line-separator REDs with5 existing controls passing",
+    "f1259bc5:38 scoped controls PASS after exact splitlines validation"
+  ],
+  "review": {
+    "reviewer": "native_gap",
+    "result": "prior material line-boundary finding closed; no remaining material defect identified in bounded fix",
+    "qualification": "read-only review, no fullCI/provider/native claim"
+  },
+  "security_environment": {
+    "own_project_setuptools": "84.1.0",
+    "prior_vulnerable": "84.0.0",
+    "advisory": "GHSA-xmj3-9gf7-h52w",
+    "source": "https://github.com/advisories/GHSA-xmj3-9gf7-h52w",
+    "unchanged_native_gate": "PASS; no waiver"
+  },
+  "reuse_limits": [
+    "Exact commit/tree proof applicability prevents prior raw successful splinter from qualifying repaired subject",
+    "Raw partial JUnit retained as diagnostic evidence only; no synthesized proof manifests or timing vector",
+    "Existing timing compiler accepts eligible successful proof bundles, not arbitrary failed diagnostic JUnit; ingestion remains deferred",
+    "Prior parent70minute envelope lacks complete declared worst-case containment; deadline composition remains open"
+  ],
+  "whole_requirements_closed": 0,
+  "preserved_full_2_5_source": "7634ec43388489f3ace0bca03a4eb480017c0c36",
+  "raw_manifest_sha256": "dd1fc31482c3a641f516a164ad439be01fc19882f342f4265076e97c99b2718c",
+  "remaining": [
+    "canonical manifest/projection normalization",
+    "complete canonical CI on repaired subject",
+    "provider/current-controller installed qualification",
+    "full2.5 native/model/namespace/frame and operation-context production obligations",
+    "reviewed performance targets and immutable2.5custody"
+  ]
+}

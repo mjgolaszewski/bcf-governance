@@ -13,6 +13,10 @@ def write_wheel(
     metadata.extend(f"Requires-Dist: {requirement}" for requirement in requirements)
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr(f"{distribution}/__init__.py", "")
+        if distribution == 'bcf_governance':
+            archive.writestr(f'{distribution}/cli.py', 'def main():\n    return None\n')
+            archive.writestr(f'{metadata_root}/entry_points.txt',
+                             '[console_scripts]\nbcf = bcf_governance.cli:main\n')
         archive.writestr(f"{metadata_root}/METADATA", "\n".join(metadata) + "\n")
         archive.writestr(
             f"{metadata_root}/WHEEL",

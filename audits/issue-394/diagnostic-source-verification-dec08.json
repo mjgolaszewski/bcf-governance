@@ -1,0 +1,42 @@
+{
+  "authority": false,
+  "contract": "423afa46",
+  "implementation": "a2f999cf",
+  "contract_RED": {
+    "failed": 9,
+    "passed": 10,
+    "stage": "controller-support-diagnostic-source-controls-20261208"
+  },
+  "invalid_initial_dispatch": "Earlier controller-support-diagnostic-source-20261208 used nonexistent testfilename, collectednone, excluded from RED/GREEN evidence; nativecancel and fence release completed",
+  "initial_GREEN": {
+    "passed": 19
+  },
+  "final_affected": {
+    "passed": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "scoped_lint": "PASS",
+  "scoped_mypy": "PASS 1 source file",
+  "review_findings_closed": [
+    "Orphan and nested testcase population",
+    "Empty and root-level failure/error/skipped tags",
+    "Aggregate count disagreement",
+    "Frozen sanitized replacement-disabled Git source capture",
+    "Canonical descriptor and duplicate-key rejection",
+    "Bounded stable working descriptor admission"
+  ],
+  "provenance": "Diagnostic runtime explicitly unknown, no fake proofbundle/interpreter identity",
+  "distribution": "Canonical template/private-runtime regeneration pending",
+  "production_source_enabled": false,
+  "remaining": [
+    "Version partial-observation missing-cost policy without altering legacy default",
+    "Bind retained exact raw reports as advisory source inputs",
+    "Canonical reconcile and one consolidated candidate CI",
+    "Fresh installed and provider qualification",
+    "All broader full2.5 obligations"
+  ],
+  "whole_requirements_closed": 0,
+  "raw_manifest_sha256": "d30ef106b3413ce441f3b382952a3459da40d857627906082b4188d31cc727c7"
+}

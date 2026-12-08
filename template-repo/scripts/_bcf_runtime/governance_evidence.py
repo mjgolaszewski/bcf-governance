@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import base64
 import hashlib
 import json
 import re
@@ -84,7 +83,12 @@ from .negative_control_execution import (
     NegativeControlOracleExecution as NegativeControlOracleExecution,
 )
 from .test_manifests import PytestSelectorMap, TestManifestError
-from .yaml_mutations import YAMLMutationPathError, replace_yaml_value_bytes, typed_mutation_value
+from .yaml_mutations import (
+    YAMLMutationPathError,
+    prepare_text_mutation,
+    replace_yaml_value_bytes,
+    typed_mutation_value,
+)
 
 RECEIPT_SUFFIX = ".evidence.json"
 
@@ -146,22 +150,13 @@ def _apply_negative_control(worktree: Path, control: dict[str, Any]) -> tuple[bo
             return False, None
         path.write_text(mutated, encoding="utf-8")
         return True, tracked_relative
-    search = mutation.get("search")
-    replace = mutation.get("replace")
-    replace_base64 = mutation.get("replace_base64")
-    if not isinstance(relative_path, str) or not isinstance(search, str):
+    if not isinstance(relative_path, str):
         return False, None
-    if isinstance(replace_base64, str):
-        try:
-            replace = base64.b64decode(replace_base64, validate=True).decode("utf-8")
-        except (ValueError, UnicodeDecodeError):
-            return False, None
-    if not isinstance(replace, str):
+    try:
+        mutated = prepare_text_mutation(path.read_text(encoding="utf-8"), mutation)
+    except YAMLMutationPathError:
         return False, None
-    source = path.read_text(encoding="utf-8")
-    if str(search) not in source:
-        return False, None
-    path.write_text(source.replace(search, replace, 1), encoding="utf-8")
+    path.write_text(mutated, encoding="utf-8")
     return True, tracked_relative
 
 

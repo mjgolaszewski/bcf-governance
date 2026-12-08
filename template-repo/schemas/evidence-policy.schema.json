@@ -151,7 +151,7 @@
                 "additionalProperties": false,
                 "required": ["algorithm", "max_splinters", "minimum_cpus", "report"],
                 "properties": {
-                  "algorithm": {"const": "stable_lpt_v1"},
+                  "algorithm": {"enum": ["stable_lpt_v1", "stable_lpt_v2"]},
                   "max_splinters": {"type": "integer", "minimum": 1, "maximum": 16},
                   "minimum_cpus": {"type": "integer", "minimum": 1},
                   "report": {"type": "string", "minLength": 1}

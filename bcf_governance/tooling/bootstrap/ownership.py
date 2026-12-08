@@ -6,6 +6,7 @@ owner, typed port, aliases, adapter keys and the CLI-only compatibility route.
 from __future__ import annotations
 
 CONSUMER_CAPABILITIES: dict[str, tuple[str, ...]] = {'architecture_native_gate.compile_gate_ownership': ('comparison',),
+    'evidence_process_environment.command_environment_payload': ('process',),
  'architecture_release_context.decode_release_inputs': ('provider',),
  'architecture_release_context.released_native_membership': ('provider', 'scoped'),
  'release_adopter_qualification.run_candidate_qualification_train': ('scoped',),

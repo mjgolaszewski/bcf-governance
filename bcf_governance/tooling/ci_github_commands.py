@@ -109,6 +109,11 @@ def _bootstrap(argv: list[str]) -> None:
     parser.add_argument("--wheel-sha256", required=True)
     parser.add_argument("--python", type=Path, required=True)
     parser.add_argument("--tool-cache", type=Path, required=True)
+    parser.add_argument("--observe-current-runtime", action="store_true",
+                        help="Capture an unqualified current-controller executable observation.")
+    parser.add_argument("--observe-current-loaded-runtime", action="store_true",
+                        help="Compare actual loaded files with explicitly pinned image inputs (noncertifying).")
+    parser.add_argument("--loaded-runtime-selection", type=Path)
     args = parser.parse_args(argv)
     github_output = _github_output_path()
     result = install_controller(
@@ -126,6 +131,9 @@ def _bootstrap(argv: list[str]) -> None:
         wheel_sha256=args.wheel_sha256,
         selected_python=args.python,
         tool_cache=args.tool_cache,
+        observe_current_runtime=args.observe_current_runtime,
+        observe_current_loaded_runtime=args.observe_current_loaded_runtime,
+        loaded_runtime_selection=args.loaded_runtime_selection,
     )
     _github_output(result, path=github_output)
     print(json.dumps(result, sort_keys=True))

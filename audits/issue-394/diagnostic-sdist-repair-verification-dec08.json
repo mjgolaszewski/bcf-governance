@@ -1,0 +1,41 @@
+{
+  "authority": false,
+  "prior_full_ci": {
+    "subject": "2433583ddacbe768307234f3993998d8866661fd",
+    "status": "CANCELLED_FOR_OPERATOR_STATIC_PACKAGING_FINDING_NOT_WHOLE_TEST_RESULT",
+    "terminal": "2026-12-08T04:20:13.859367+00:00",
+    "physical_original_fence_free": true,
+    "passing_producers": [
+      "security-dependency-audit",
+      "security-sbom",
+      "typecheck",
+      "security-secret-scan"
+    ],
+    "retained_exact_prerequisite_files": 29,
+    "automatic_reuse_allowed": false,
+    "whole_test_result": "incomplete; no pass credit"
+  },
+  "existing_contract": "tests/test_release_artifacts.py::test_built_sdist_contains_every_governed_source_file -> release_source_inventory.validate_sdist_source_inventory",
+  "RED": {
+    "subject": "2433583ddacbe768307234f3993998d8866661fd",
+    "failed": 1,
+    "seconds": 6.19,
+    "cause": "Actual source archive omitted exactly three Git-owned diagnostic XML inputs"
+  },
+  "implementation": "29e3c26c15889dc64cc72ab006be6936ac87672e",
+  "change": "MANIFEST.in audited source selection now includes *.xml; complete Git-owned inventory rule unchanged",
+  "GREEN": {
+    "passed": 1,
+    "seconds": 6.86,
+    "scope": "Built actual sdist; every Git-owned file present and byte-identical"
+  },
+  "earliest_boundary_gap": "Complete source archive inventory currently runs within test producer. Static format omission found before whole train completion; mechanically deriving/ordering this check earlier remains an Issue394 obligation, not closed by this fix.",
+  "remaining": [
+    "Standard consolidated canonical CI/submit on repaired exact subject",
+    "Fresh isolated installed qualification",
+    "Independent provider certification/controller admission",
+    "All broader2.5 obligations"
+  ],
+  "whole_requirements_closed": 0,
+  "raw_manifest_sha256": "c238db9b4182090773fc35e6d2ecf15bc8f6e516b73402556604c8a3a14421a5"
+}

@@ -2759,3 +2759,28 @@ The executable controls are `test_profile_readiness_indexed_registry`,
 pack parity. Optional default-control retargeting and issue 449 maintenance are
 outside this release. Frozen consumer observations remain non-authoritative;
 Recovery's live source and interpreter are not qualification inputs.
+
+
+### P32 dormant current-controller observation support
+
+This maintained support candidate prepares optional observation through the
+ordinary controller pending rotation. It grants no runtime qualification,
+operation purity, certification, merge or publication authority. The complete
+2.5 implementation remains preserved on feat/394-release-train-terminal at
+7634ec43388489f3ace0bca03a4eb480017c0c36; its unresolved obligations remain open.
+
+| Input state | Required transition or refusal | Downstream boundary |
+| --- | --- | --- |
+| Default bootstrap without optional observation flags | Preserve the existing bootstrap path without launching an observer | Normal provider and installed-controller gates remain mandatory |
+| Exact effective current controller with supported sealed worker | Bind all nine controller coordinates, immutable source and bounded isolated process inputs before observation | Observed loaded files and image membership are evidence inputs, never model or namespace approval |
+| Current controller lacks the worker | Return unsupported without executing candidate or successor code as a replacement | Ordinary protected build, installation, probes and promotion must establish new controller custody |
+| Wrong controller coordinate, substituted worker or changing source | Reject before worker execution | No current-controller observation or consumer qualification credit |
+| Timeout, malformed or duplicate control, unsafe archive/link, extra loaded image file | Reject within bounded process and parser custody | No successful observation or release consequence |
+| Scoped source and fresh isolated installed controls pass | Retain evidence only for its exact source, wheel and dependency subjects | Existing canonical prospective CI, provider qualification and actual installed proof remain required |
+| Canonical workflow projection changes | Existing reconciler generates and promotes the complete definition/authority pair | Same-candidate matrix, normal review and protected authority transitions remain required |
+| Full 2.5 operation consumer still lacks protected context or approved native implementation | Retain unresolved production dependency | No phase advancement or whole-requirement closure from dormant support |
+
+The support controls include actual optional CLI flags, unchanged default
+bootstrap, wrong-subject and old-controller refusal, process isolation and
+loaded-file/image boundary controls. Their source and separate installed
+results are recorded in audits/issue-394/controller-support-maintained-verification-dec07.json.

@@ -11,6 +11,9 @@ from .ci_github_api import GitHubAPI
 from .ci_github_authority import authenticate_role_run
 from .ci_github_identity import GitHubControllerError, MainIdentity
 
+ARTIFACT_ARCHIVE_BYTE_LIMIT = 104_857_600
+ARTIFACT_EXPANDED_BYTE_LIMIT = 268_435_456
+
 
 @dataclass(frozen=True)
 class ProviderArtifact:

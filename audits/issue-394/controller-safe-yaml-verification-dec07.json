@@ -1,0 +1,80 @@
+{
+  "authority": false,
+  "subject": "e31537187e0f7e68b444b344cac834f7467b022c",
+  "scope": "existing semantic YAML SafeLoader owner; explicit read/dispose lifecycle, unchanged refusal and policy",
+  "prior_canonical": {
+    "subject": "78af1eebb5c4bb1aae603554ae5646e9eb0bc3f0",
+    "result": "FAILED security-vulnerability-scan",
+    "failure_bundle": "3ae122c46d8a2d229153bbaaca71683c03ec92ea6ff702dace1b7feeac3e29a3",
+    "observed_passing_receipts": [
+      "security-dependency-audit",
+      "security-sbom",
+      "typecheck",
+      "security-secret-scan",
+      "test"
+    ],
+    "observed_test_receipt": {
+      "positive_tests": 3954,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "behavioral_controls": 204,
+      "result": "passed"
+    },
+    "retention_limit": "Earlier positive receipts were observed during native run; native terminal retired prospective session. Three completed raw splinter JUnit reports retained as diagnostics, not complete reusable test proof. No receipt reconstruction or cross-subject qualification."
+  },
+  "actual_findings": {
+    "scanner": "Bandit B506",
+    "severity": "MEDIUM",
+    "locations": [
+      "bcf_governance/tooling/semantic_yaml.py:61",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/semantic_yaml.py:61"
+    ],
+    "root": "yaml.load with existing duplicate-rejecting SafeLoader subclass flagged; no unsafe constructor accepted by focused controls"
+  },
+  "contract_first": {
+    "contract": "46f41910",
+    "red": "native scanner test failed B506;13other controls passed",
+    "implementation": "e3153718",
+    "green": {
+      "affected_tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "scoped_lint": "PASS"
+    }
+  },
+  "review": {
+    "reviewer": "native_gap",
+    "result": "no material findings; same SafeLoader and exception/refusal semantics; disposal guaranteed after read; mirror qualification remains canonical"
+  },
+  "remaining": [
+    "canonical mirror/projection regeneration",
+    "full canonical qualification of new exact subject",
+    "provider/current-controller installed qualification",
+    "all open full2.5 release obligations"
+  ],
+  "whole_requirements_closed": 0,
+  "raw_manifest_sha256": "1350d29f32f87d80876fd08d23228bc85926763031375a4d9c86191852d3b12f",
+  "typed_disposal_followup": {
+    "subject": "6050999a2fd92c11a4d2c4bf0d3636847f4533da",
+    "actual_canonical_failure": {
+      "subject": "0a73342575e6a474f99d729123bfac22a52854db",
+      "gate": "typecheck",
+      "failure_bundle": "345c9464e04c38073548475d16bb9f50d8259b2233bcdbd56f514ba19a10df27",
+      "diagnostic": "Call to untyped PyYAML dispose in typed context",
+      "no_qualification": true
+    },
+    "repair": "existing typed PyYAML interface now declares dispose; same SafeLoader instance and lifecycle",
+    "qualification": {
+      "strict_mypy_modules": 344,
+      "strict_mypy": "PASS",
+      "affected_tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scoped_lint": "PASS"
+    },
+    "remaining": "canonical mirrors and full repaired-subject qualification"
+  }
+}

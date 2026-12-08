@@ -1,0 +1,58 @@
+{
+  "controller-support-recovered-provider-submit-20261208--terminal.json.gz": {
+    "sha256": "d50976e272bb7f8d763fddc6880fe9009c5610049dddca857ad3725f877d1071",
+    "bytes": 270
+  },
+  "controller-support-recovered-provider-submit-20261208--canonical-result.json.gz": {
+    "sha256": "291adb50f8bd23ccac4fc02594cd5f9238a5a873cc0831f2805d312a0960e371",
+    "bytes": 488
+  },
+  "controller-support-recovered-provider-submit-20261208--canonical.stderr.gz": {
+    "sha256": "9c4b1387112a9c4a57e8733fbe7e248ebec755d5060d17b7c772fefe4e5611b4",
+    "bytes": 390
+  },
+  "controller-support-recovered-provider-submit-20261208--timeout-rca-initial.json.gz": {
+    "sha256": "4fcac8d5891b2d898daf2fdf03759fbba9beb1aa23f5ff3dcfb818362863975d",
+    "bytes": 1388
+  },
+  "controller-support-diagnostic-metrics-contract-20261208--red.stdout.gz": {
+    "sha256": "79f05d072208825352855b45ddbabdeec4e284428a40b91ac23e70646807162d",
+    "bytes": 7342
+  },
+  "controller-support-diagnostic-metrics-contract-20261208--red.result.json.gz": {
+    "sha256": "4c6e78f462bbf3f7013fc7c7c57ec544d91b983798597bb1ccaa06bd76cbdcd0",
+    "bytes": 310
+  },
+  "controller-support-diagnostic-metrics-contract-20261208--red.xml.gz": {
+    "sha256": "3ee2c072467960ee27a4aac8078e00ffaac76fd9d8aa219dae77afe058c8c9f6",
+    "bytes": 8525
+  },
+  "controller-support-diagnostic-metrics-contract-20261208--green.stdout.gz": {
+    "sha256": "ac7c25693dfc563ad7109629a2bd23f552f2780ef9f81a003f17af0541800754",
+    "bytes": 99
+  },
+  "controller-support-diagnostic-metrics-contract-20261208--green.result.json.gz": {
+    "sha256": "98707ab6e9de1f5bf514f7e5361e32d5aa3c3c7cb224452fd3acc34a00fabe5d",
+    "bytes": 312
+  },
+  "controller-support-diagnostic-metrics-contract-20261208--green.xml.gz": {
+    "sha256": "6774ebc02273ea20a84f19be71e469fe6d9285760b298e156c473ca7f6c7253a",
+    "bytes": 1654
+  },
+  "controller-support-diagnostic-metrics-contract-20261208--terminal.json.gz": {
+    "sha256": "5999c2a98411be0a42572e6b28b92c792c138e9693e46c859afcddee7f3abe24",
+    "bytes": 271
+  },
+  "controller-support-diagnostic-metrics-owner-20261208--tests.stdout.gz": {
+    "sha256": "0bc71eae01baba759f0487603ef9ba23810c47cd33eb5a89dec4026aaf08963f",
+    "bytes": 99
+  },
+  "controller-support-diagnostic-metrics-owner-20261208--tests.result.json.gz": {
+    "sha256": "216585057785a5f30910e36442f07253b74deccfd784c3b84c336bc1784b3cad",
+    "bytes": 289
+  },
+  "controller-support-diagnostic-metrics-owner-20261208--tests.xml.gz": {
+    "sha256": "671df3f9ef3e80fa380362bf85a6fedb9775eb5945108e583e3a17399750e4cb",
+    "bytes": 1654
+  }
+}

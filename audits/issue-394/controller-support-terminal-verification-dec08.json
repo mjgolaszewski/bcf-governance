@@ -1,0 +1,146 @@
+{
+  "authority": false,
+  "subject": "54ee14f1ea464cdd803847bec0ad3ff59dc627f5",
+  "tree": "76a8510f4586208156dad7d6f69e9d745401516c",
+  "canonical_local_pipeline": {
+    "returncode": 0,
+    "seconds": 5098.429837510921,
+    "producers_passed": 7,
+    "positive_test_count": 3986,
+    "test_control_count": 204,
+    "other_control_count": 8,
+    "test_failures_errors_skips": 0,
+    "native_original_fence_released": true
+  },
+  "native_proof": {
+    "identity_sha256": "c3b47819f1df4e69a9db33df271cf779af325f244d7ace5859ea3e6c6df3bf2e",
+    "bundle_sha256": "88408b94ebab1ba624bcc58fd5ead5fbdf4be591a97e0ffff5e6f045df733269",
+    "files": 671,
+    "bytes": 13429500,
+    "complete_file_inventory_and_bytes_verified": true,
+    "identity_and_bundle_digest_verified": true
+  },
+  "fresh_installed": {
+    "counts": {
+      "tests": 481,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "exact_package_files": 817,
+    "origin_and_bytes_checked_before_and_after": true,
+    "wheel_sha256": "d4a011c919185f5d5f8dec131130cdaaab0a9e687f2d05a81b82ca01064eac88",
+    "native_original_fence_released": true
+  },
+  "review": "Consolidated packet_review accepts exact bounded implementation; independently verifies complete native proof and installed package bytes",
+  "publication": {
+    "branch": "feat/394-controller-support",
+    "pull_request": 452,
+    "url": "https://github.com/mjgolaszewski/bcf-governance/pull/452",
+    "exact_head": "54ee14f1ea464cdd803847bec0ad3ff59dc627f5",
+    "auto_merge": "enabled by canonical submission",
+    "provider_run": 47998175387,
+    "provider_state_at_2026_12_08_06_17_utc": "in_progress"
+  },
+  "cleanup": {
+    "obsolete_files_retired": 160886,
+    "observed_free_bytes_increase": 2750885888,
+    "original_fence_released": true,
+    "current_source_and_shared_history_preserved": true
+  },
+  "raw": {
+    "audits/issue-394/controller-support-terminal-dec08-raw/canonical--canonical-result.json.gz": {
+      "original_sha256": "6e43c4089e892f75f370d4a9e4aedadc84d73d203ce1bc11924f52c001834a00",
+      "original_bytes": 960,
+      "retained_sha256": "6d571109bec5f9eb7d3233d0bf9f80996a11df2c72669bf1a3a8a8359c0ca4e8"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/canonical--canonical.stdout.gz": {
+      "original_sha256": "6554aa8f38a249142d8c03aacf7d3554476d36b4595e193a94e93f5706b37db6",
+      "original_bytes": 3931,
+      "retained_sha256": "c70d2f340d0f53f6792ddb80706714cfdedd04cf0d9242b19a30c91e703fd75f"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/canonical--canonical.stderr.gz": {
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_bytes": 0,
+      "retained_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/canonical--terminal.json.gz": {
+      "original_sha256": "2f41f21431c64d9f418354e3f01e4d67f1ff7a95574143f340ec437abf721181",
+      "original_bytes": 271,
+      "retained_sha256": "661270c12081e08b8ad676d202a228a7e4fd5aace632a9f2a4dba844eb846964"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/canonical--native-proof-custody-verification.json.gz": {
+      "original_sha256": "eeadf0816fbf64d7756d0bd4386c3f4a318a3f06e7db739a4834706722793a60",
+      "original_bytes": 1003,
+      "retained_sha256": "9d6f240b450be1ad860d5a1c2b40cdd56bccc03145b0d152034aa7b07c6cedf6"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--subject.json.gz": {
+      "original_sha256": "90e60794510134b6e72c44b77d2ca1e8a7d3b8b9e67433d1670e5f9bc9081221",
+      "original_bytes": 135,
+      "retained_sha256": "1a03933161c55ba930ed9581f7efcfb2c0a09290803065fb45c83b2a9ee1ac04"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--installed.xml.gz": {
+      "original_sha256": "b3ba8df410258f07e0e75f54c5352c8b057660de8e420da1ff252359e9ea197c",
+      "original_bytes": 399545,
+      "retained_sha256": "8d86d942a60f1e39e49543fab972231deab3da92dba5bc134359b357f89de451"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--installed-counts.json.gz": {
+      "original_sha256": "29fc566bd50d9c58ef94acd6c246f8a18d4613eccf7f8382e723b8126b03b4b6",
+      "original_bytes": 67,
+      "retained_sha256": "22cece73b1e14fb27e5eeaa222a1657e6ab2b3d760b555a0d55834bb9688ceb4"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--installed-origin.json.gz": {
+      "original_sha256": "59958fe3c350c093cd418210cd1bb802d44ea99f6511da433239d5e8d7a76beb",
+      "original_bytes": 234,
+      "retained_sha256": "9106c0e06fc1d79fca945cda2a1e69081c5bfa716b1eba91b1ce25cdcf99401f"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--wheel.json.gz": {
+      "original_sha256": "faadb3055efc4737af03780d8ef95ceec26ce930474f777f50d79b29119298f4",
+      "original_bytes": 83,
+      "retained_sha256": "ec521e1b15f40044c79f23cf5b0da6a5441e97b9473202be2b852600e4f798c7"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--results.json.gz": {
+      "original_sha256": "354a9cf16d75c4342390d8a92b9519d894e7cbff7b6b153520934b5ccfa88e60",
+      "original_bytes": 5629,
+      "retained_sha256": "8ba9dbbc9a9288b3c41521c15ca6ae1b08912a8b8c0ebd8cac762c0bfa742cb7"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--terminal.json.gz": {
+      "original_sha256": "c85cd19da877210adebd7c38296f21e707bed7ef16bb27bb0e3046a55951a0de",
+      "original_bytes": 271,
+      "retained_sha256": "6db27d32c07132147fee31fe5d44a25788b890beaf77ef40f92bb7fcc00a5b4c"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--source-evidence-reuse.json.gz": {
+      "original_sha256": "cced7757cf8f3c8416af192291c3ccd6782b96a35fdec664c7054d4d2be07c62",
+      "original_bytes": 442,
+      "retained_sha256": "9cbca1e76328c74ee07db7220667336a818e10d59b6930a250c46dd53caea0aa"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--dependency-profile.json.gz": {
+      "original_sha256": "4a5e76dde371ca79208bc0eceaafac1bdaab6fdbba0c08dccc817c699cfeeebf",
+      "original_bytes": 230,
+      "retained_sha256": "7452189e9573dcaae953d8ac80106fa4256800c9e456a74988706aa0ab1b849c"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/installed--qualification-limits.json.gz": {
+      "original_sha256": "2fad42bb385528e23cf110c4548f2df0ff063058735f9c5eef5d349a95ff61ed",
+      "original_bytes": 257,
+      "retained_sha256": "ddf220ba2df2fcdf955183229f10602689cf0e36d755b85ae7085fa2c9d94ddc"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/native--proof-bundle.json.gz": {
+      "original_sha256": "7a62b767cd83da9d88ec98c2c1ffd0d73d404a8f1fa33c03bd78a1a3bac37cfc",
+      "original_bytes": 114453,
+      "retained_sha256": "525a046b63846417dc9f8846ee0dce6712e53eeac26c3bd6f3999552a4909e49"
+    },
+    "audits/issue-394/controller-support-terminal-dec08-raw/native-test--test.junit.xml.gz": {
+      "original_sha256": "008dfd971df24652e2ea30585dcc870951b0191637118ebf5da4da27ed597ed5",
+      "original_bytes": 939157,
+      "retained_sha256": "741043ca77c39b087cb72f79be1969bb7023668ea4e5df12f8a77c9ff1936d98"
+    }
+  },
+  "limits": [
+    "Local prospective pipeline success requires independent provider certification/protected merge/controller custody",
+    "No complete effective-native model, namespace/frame approval, strict2.5 computed closure or release authority",
+    "One measured local pipeline observation is not an approved performance target or p50/p95 improvement",
+    "Later follow-up subjects do not inherit this exact-subject whole proof"
+  ],
+  "whole_requirements_closed": 0,
+  "whole_requirements_total": 82
+}
