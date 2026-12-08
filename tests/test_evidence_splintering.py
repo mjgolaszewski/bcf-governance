@@ -59,6 +59,37 @@ def test_splinter_plan_is_stable_exact_and_duration_aware() -> None:
     )
 
 
+def test_v2_spreads_unknown_costs_without_changing_legacy_default() -> None:
+    nodes = {f"tests.demo::test_{index}": f"tests/demo.py::test_{index}" for index in range(8)}
+    durations = {next(iter(nodes)): 40000}
+    legacy = compile_test_splinter_plan(nodes, durations, max_splinters=4, identity=IDENTITY)
+    explicit = compile_test_splinter_plan(nodes, durations, max_splinters=4, identity=IDENTITY,
+                                         algorithm="stable_lpt_v1")
+    assert legacy == explicit
+    plan = compile_test_splinter_plan(nodes, durations, max_splinters=4, identity=IDENTITY,
+                                     algorithm="stable_lpt_v2")
+    assert plan["algorithm"] == "stable_lpt_v2"
+    assert [group["estimated_duration_ms"] for group in plan["splinters"]] == [80000] * 4
+    assert [len(group["nodes"]) for group in plan["splinters"]] == [2] * 4
+    validate_test_splinter_plan(plan)
+    validate_test_splinter_results(plan, {group["id"]: group["nodes"] for group in plan["splinters"]})
+    assert plan == compile_test_splinter_plan(dict(reversed(list(nodes.items()))), durations,
+                                            max_splinters=4, identity=IDENTITY, algorithm="stable_lpt_v2")
+
+
+@pytest.mark.parametrize("weights", [{}, {"tests.one::test_a": 2**53 - 1}, {"foreign": 1}])
+def test_v2_arbitrary_metrics_preserve_required_population(weights: dict[str, int]) -> None:
+    plan = compile_test_splinter_plan(_nodes(), weights, max_splinters=4, identity=IDENTITY,
+                                     algorithm="stable_lpt_v2")
+    validate_test_splinter_plan(plan)
+    validate_test_splinter_results(plan, {group["id"]: group["nodes"] for group in plan["splinters"]})
+
+
+def test_unsupported_splinter_algorithm_refuses() -> None:
+    with pytest.raises(ValueError, match="algorithm"):
+        compile_test_splinter_plan(_nodes(), {}, max_splinters=2, identity=IDENTITY, algorithm="unknown")
+
+
 def test_bad_metrics_and_incompatible_resources_fall_back_monolithically() -> None:
     partial = compile_test_splinter_plan(
         _nodes(),
@@ -229,8 +260,10 @@ def selector_launcher(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         retire_execution_state(parent)
 
 
-def test_splinter_launcher_executes_oversized_and_exact_selectors(selector_launcher) -> None:
+@pytest.mark.parametrize("algorithm", ["stable_lpt_v1", "stable_lpt_v2"])
+def test_splinter_launcher_executes_oversized_and_exact_selectors(selector_launcher, algorithm) -> None:
     gate, repo, contract, nodes, selectors = selector_launcher
+    contract["splinter"]["algorithm"] = algorithm
     junit = repo / ".artifacts/test.xml"
     assert max(len(value.encode("utf-8")) for value in selectors) > 262144
     assert gate._run_test_splinters("test", contract, junit) == 0
