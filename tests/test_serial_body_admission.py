@@ -100,3 +100,30 @@ def test_fresh_reference_serial_groups_fit_without_enlarging_outer_budget(tmp_pa
             truth = next(job for job in workflow["jobs"] if job["executor"]["kind"] == "truth")
             assert set(truth["needs"]) == producers
             assert set(truth["consumes"]) == {artifact for job in groups for artifact in job["produces"]}
+
+
+@pytest.mark.parametrize(("bounds", "expected"), [
+    ([], []),
+    ([("a", 200), ("b", 200)], [["a", "b"]]),
+    ([("a", 200), ("b", 400)], [["a"], ["b"]]),
+    ([("a", 440)], [["a"]]),
+])
+def test_ordered_reference_partition_uses_each_declared_body(bounds, expected):
+    from bcf_governance.tooling.ci_graph_timeouts import partition_gate_body_bounds
+    original = list(bounds)
+    assert partition_gate_body_bounds(bounds, available_seconds=500, headroom_seconds=60) == expected
+    assert bounds == original
+
+
+@pytest.mark.parametrize("body", [441, True, 0, -1, "200"])
+def test_reference_partition_refuses_unrepresentable_or_invalid_singleton(body):
+    from bcf_governance.tooling.ci_graph_timeouts import partition_gate_body_bounds
+    with pytest.raises(CIGraphError):
+        partition_gate_body_bounds([("a", body)], available_seconds=500, headroom_seconds=60)
+
+
+@pytest.mark.parametrize(("available", "headroom"), [(True, 60), (500, False), (0, 60)])
+def test_reference_partition_preserves_invalid_outer_budget_refusal(available, headroom):
+    from bcf_governance.tooling.ci_graph_timeouts import partition_gate_body_bounds
+    with pytest.raises(CIGraphError, match="invalid"):
+        partition_gate_body_bounds([("a", 200)], available_seconds=available, headroom_seconds=headroom)

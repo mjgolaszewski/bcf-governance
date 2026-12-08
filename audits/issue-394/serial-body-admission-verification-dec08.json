@@ -1,0 +1,133 @@
+{
+  "document": {
+    "kind": "bounded_deadline_verification",
+    "authority": false
+  },
+  "scope": "Necessary fixed serial body sum and fresh reference compatibility under unchanged budgets",
+  "contract_commit": "95ab524e9f7955439a171b9e046d150a33a237a8",
+  "deconstruction_commit": "814b230f873bc07768de4b07a02efec64730d79d",
+  "source_sha256": {
+    "bcf_governance/tooling/ci_graph_builders.py": "373feabf2a8af62e42314c62f27cca28c9ad38967048e79f091d9eda12ceeb79",
+    "bcf_governance/tooling/ci_graph_timeouts.py": "46b8851a3b18104ffea0d3c18c980ff756094d931fc76fb6ce3d21a1479e785c",
+    "bcf_governance/tooling/ci_graph_defaults.py": "21a9acb2ec0d5a92059cfb112a2c9f0faa2ae0af061015167f4dc12848507a3c",
+    "bcf_governance/tooling/ci_graph_reference_scheduled.py": "f25881e4530345bac679e1829855852be117c5f8cf98ebd079f45e0f3ade458c"
+  },
+  "baseline": {
+    "tests": 16,
+    "failures": 9,
+    "passed": 7,
+    "interpretation": "Six largest-only insufficient-budget acceptance cases plus three oversized fresh reference populations; not nine independent safety exploits"
+  },
+  "affected": {
+    "tests": 163,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "architecture": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "PASS",
+  "strict_types": "PASS four source modules",
+  "security": "PASS unchanged canonical Bandit medium-or-higher threshold on affected source; full generated gate remains pending",
+  "causal_counterfactual": {
+    "tests": 6,
+    "failures": 6,
+    "errors": 0,
+    "skipped": 0
+  },
+  "causal_interpretation": "Replacing serial sum with previous maximum admits the six insufficient-budget cases and causes the exact refusal oracles to fail; child-only fixture, no source mutation",
+  "reference_compatibility": {
+    "profiles": [
+      "lite2.0",
+      "lite3.0",
+      "standard2.0",
+      "standard3.0"
+    ],
+    "outer_budget_minutes": 45,
+    "default_body_seconds": 1800,
+    "headroom_seconds": 300,
+    "topology": "Ordered lane parts retain first producer/artifact IDs; scheduled parts chain success dependencies, each consumes the original session and publishes its own receipt artifact; preflight and terminal truth authenticate all parts",
+    "migration": "Fresh generation changes producer/artifact populations; current authored graphs are not silently changed. Canonical reconciliation owns any selected migration. Overrides still undergo actual runtime registry validation; reference defaults do not authenticate arbitrary overrides."
+  },
+  "fixture_dispositions": [
+    "Initial151 affected run132PASS/19FAIL:18 pure graph fixtures relied on absent-policy1800-second defaults despite35-minute outer budgets, including128-body growth; one asserted old fixed producer list. Fixtures now explicitly declare10-second synthetic bodies without executing them; production limits and separate1800-second refusal control remain unchanged. New producer parts are asserted explicitly.",
+    "Touched preexisting graph test imports had ordering/unused constant lint defects; corrected imports only and verified unchanged nonimport AST, retaining163 passes.",
+    "An initial standalone Bandit invocation used its default all-severity threshold and flagged the unchanged workflow token expression as LOW B105; the existing canonical -ll threshold was then used. No scanner policy or suppressions changed."
+  ],
+  "raw_evidence": [
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/baseline.gz",
+      "raw_sha256": "e770319fc158c3dce3148f09fce00e6ca794350f51ea1806afeb5d4415a8d161",
+      "sha256": "9fbf3071598b650512ae101ad561eec0d573ab180b6d0e9df8d443a04b79c3d6",
+      "raw_bytes": 11095,
+      "bytes": 1491
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/initial-affected.gz",
+      "raw_sha256": "277690161311681ed1fbe62d6d1b8a85312c7266d916f5ff458d46c6bcb8b850",
+      "sha256": "b86edb8ad6bf7c5f56db472bde55a4bb611f698245527bcbcf630c1f8faa0bb9",
+      "raw_bytes": 81745,
+      "bytes": 7966
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/affected.gz",
+      "raw_sha256": "dfdcac1933c2e29868f8235506bbb0d73ed787cfcea3f5e582fbc1c0372a6bf9",
+      "sha256": "50eaa572eb3126ed53be4581d44e30da0116153d847556e1fc3c72471309936f",
+      "raw_bytes": 22638,
+      "bytes": 3658
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/architecture.gz",
+      "raw_sha256": "255e9a3facbac1b1d53181c72ac45800b8c873520783c61f9f72c4a34696b813",
+      "sha256": "93f88053e5a857257419af2dd8cd3a8e2fbcd06584f8d84d37ddf36f0f513c16",
+      "raw_bytes": 1051,
+      "bytes": 413
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/counterfactual.gz",
+      "raw_sha256": "01d9db53391908517930e78092b52792e84690508eaaf0643b956ffe433fc550",
+      "sha256": "7ce615c01194a5d9aafa6f45b0194bd45b9742c436d695c2a118243454b0e8d6",
+      "raw_bytes": 4945,
+      "bytes": 766
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/lint.gz",
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd",
+      "raw_bytes": 19,
+      "bytes": 39
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/types.gz",
+      "raw_sha256": "71144743c83babea384888a735db0c4daba3d4d7b7942b6839984bd5c21b52bb",
+      "sha256": "526be37fd719f886da29481818416ba9085b3d0d12413a72826d5e9fd6111fa0",
+      "raw_bytes": 43,
+      "bytes": 63
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/initial-scanner.gz",
+      "raw_sha256": "c51d00f1ba1ef9585fe4623ef5431b9a49189863e1685c0975528c3a3ac8bcc9",
+      "sha256": "c98deb606c41b3792e55daae01670377f5695393ceb891951a066ebdc037be3f",
+      "raw_bytes": 883,
+      "bytes": 530
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-admission-dec08/canonical-scanner.gz",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "raw_bytes": 0,
+      "bytes": 20
+    }
+  ],
+  "limits": [
+    "Necessary positive-body lower bound only",
+    "Gate_shard retains largest-body floor until actual assigned serial populations are independently admitted",
+    "No setup/control/probe/cleanup/terminal/enclosing-provider expiry composition supplied",
+    "No complete foundation.deadlines, native/model/runtime, approved performance or release custody credit",
+    "Canonical projection, full CI, fresh installed qualification and provider admission pending"
+  ]
+}

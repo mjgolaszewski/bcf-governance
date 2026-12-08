@@ -15,6 +15,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
+- Reject fixed serial gate groups whose declared body budgets plus headroom exceed their outer job deadline. Fresh reference graphs partition these groups under the existing 45-minute budgets, adding deterministic producer and artifact parts; existing authored graphs require explicit reconciliation and inadequate singleton budgets refuse. This is necessary body admission, not complete deadline certification.
+
 - Use admitted read-only Git blob-identity queries for repository correspondence while retaining SHA-256 content fingerprints and exact-byte source admission.
 - Register source Git environment use with the existing typed process-capability owner.
 - Keep the scheduled public-operation completeness mutation bound to its extracted implementation owner.

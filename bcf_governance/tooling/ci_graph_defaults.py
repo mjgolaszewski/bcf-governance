@@ -5,12 +5,17 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .ci_graph_builders import ComponentActionInputs
+from .ci_graph_builders import CANDIDATE_JOB_TIMEOUT_MINUTES, ComponentActionInputs
 from .ci_graph_builders import component as _component
 from .ci_graph_builders import job as _job
 from .ci_graph_execution import direct_post_merge_mode
 from .ci_graph_pr_evaluator import apply_standard_pr_evaluator
 from .ci_graph_reference_scheduled import build_scheduled_reference_workflow
+from .ci_graph_timeouts import (
+    LEGACY_GATE_TIMEOUT_SECONDS,
+    REFERENCE_GATE_HEADROOM_SECONDS,
+    partition_gate_body_bounds,
+)
 from .evidence_shards import workflow_shard_matrix
 from .repository_comparison_context import (
     comparison_base_input_contract,
@@ -391,8 +396,17 @@ def build_reference_ci_graph(
         raise ValueError(f"unsupported CI graph profile {profile}")
     if not gates or not candidate_labels or not trusted_labels:
         raise ValueError("CI graph requires gates and explicit candidate/trusted runner mappings")
-    lane_groups = _lane_groups(gates)
-    lane_producers = [f"{lane}-evidence" for lane, _ in lane_groups]
+    lane_groups = [
+        (f"{lane}-evidence" + suffix, f"{lane}-receipts" + suffix, part)
+        for lane, values in _lane_groups(gates)
+        for index, part in enumerate(partition_gate_body_bounds(
+            [(gate, LEGACY_GATE_TIMEOUT_SECONDS) for gate in values],
+            available_seconds=CANDIDATE_JOB_TIMEOUT_MINUTES * 60,
+            headroom_seconds=REFERENCE_GATE_HEADROOM_SECONDS,
+        ))
+        for suffix in ["" if index == 0 else f"-part-{index + 1}"]
+    ]
+    lane_producers = [producer for producer, _, _ in lane_groups]
     artifacts: dict[str, Any] = {
         "evidence-session": {
             "path": ".artifacts/bcf/sessions",
@@ -448,8 +462,7 @@ def build_reference_ci_graph(
     }
     lane_jobs: list[dict[str, Any]] = []
     lane_artifacts: list[str] = []
-    for lane, lane_gates in lane_groups:
-        artifact = f"{lane}-receipts"
+    for producer, artifact, lane_gates in lane_groups:
         artifacts[artifact] = {
             "path": ".artifacts/bcf/sessions",
             "kind": "lane-input",
@@ -459,8 +472,8 @@ def build_reference_ci_graph(
         lane_artifacts.append(artifact)
         lane_jobs.append(
             _job(
-                f"{lane}-evidence",
-                f"{lane}-evidence",
+                producer,
+                producer,
                 needs=["cheap-preflight"],
                 executor={"kind": "gate_group", "gates": lane_gates},
                 produces=[artifact],
@@ -664,7 +677,7 @@ def build_reference_ci_graph(
                 "sleep", "poll", "watch", "wait", "while", "until",
                 "wait-for-runner", "lease-runner",
             ],
-            "minimum_gate_timeout_headroom_seconds": 300,
+            "minimum_gate_timeout_headroom_seconds": REFERENCE_GATE_HEADROOM_SECONDS,
         },
     }
     if profile_contract_version == "3.0":
