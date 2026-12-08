@@ -126,3 +126,17 @@ def test_duration_observation_tampering_fails_closed(tmp_path: Path) -> None:
 
     with pytest.raises(DurationObservationError, match="identity is invalid"):
         load_test_duration_observations(root)
+
+
+@pytest.mark.parametrize("raw_time", ["-0.1", "NaN", "Infinity", "-Infinity", "1e309", "not-a-number"])
+def test_junit_duration_rejects_invalid_observations(tmp_path: Path, raw_time: str) -> None:
+    from bcf_governance.tooling.test_duration_observations import _junit_durations
+
+    report = tmp_path / "junit.xml"
+    report.write_text(
+        '<testsuite><testcase classname="tests.test_demo" name="test_a" '
+        f'time="{raw_time}" /></testsuite>'
+    )
+
+    with pytest.raises(DurationObservationError, match="invalid time"):
+        _junit_durations(report)
