@@ -50,6 +50,7 @@ execution_evidence:
   - bcf reconcile --repo-root . --python .venv/bin/python --apply
   - bcf cleanup --repo-root . --phase-retention-mode git-history --apply --yes --format json
   notes:
+  - Dec08 actual0d10c1d2 admission refused incomplete providerinventory445declared/443returned beforetests; fourbounded reads retained. No sourcepin fallback or fullqualification. Remaining82requirements/dependencies refreshed in audits/issue-394/resume-assurance-status-dec08.json
   - Dec07 native0a733425 strictmypy refusal retained. Typeddisposal correction6050999a passes344module strictmypy and27affected controls; canonical mirror and candidate qualification OPEN. audits/issue-394/controller-safe-yaml-verification-dec07.json
   - Dec07 canonical78af1eeb test3954 and204controls passed; BanditB506 failed. Explicit same SafeLoader lifecycle fixe3153718 scoped27PASS; no policy waiver or wholeclosure. audits/issue-394/controller-safe-yaml-verification-dec07.json
   - Dec07 selector and source-archive repair scoped38controls PASS; actualcanonical e0failure/nativebundle retained. No fulltrain/provider/native/phase or release credit. audits/issue-394/controller-selector-repair-verification-dec07.json
