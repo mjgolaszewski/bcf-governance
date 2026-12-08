@@ -1,0 +1,78 @@
+{
+  "scope": "Recover the preserved exact typed process consumer for semantic source Git environment; no raw access or capability-family expansion",
+  "starting_subject": "c0ebe6c9a22ebd3a5dfe0cb5a9b2d22a4851c099",
+  "full_producer": {
+    "result": "failed",
+    "whole_submit_seconds": 3536.0413737220224,
+    "tests": 4165,
+    "passed": 4163,
+    "failed": 2,
+    "worker_seconds": [
+      2779.15,
+      2625.78,
+      2800.6,
+      2658.4
+    ],
+    "cause": "semantic_source_paths._source_git_environment absent from reviewed consumer catalog; independent population gate and quality-tool failure control both reject",
+    "protected_push_started": false,
+    "native_controls_after_failed_positive": "not qualified"
+  },
+  "diagnostic_bundle": {
+    "identity_sha256": "b4fa2960d48a74e3d1bfb90920c6a448da101c30dab462b34cfeef967180cdf1",
+    "manifest_sha256": "21a5fb64b93b68a14d8b4ee73fa1138722644b02a0f4a32768bd825d1220b762",
+    "all_retained_files_verified": true,
+    "proof_reuse_allowed": false,
+    "truncated_files": "Head-tail records do not establish complete reusable proof; full required producer will rerun"
+  },
+  "contract_red": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0
+  },
+  "repair": "Add only semantic_source_paths._source_git_environment -> process to canonical CONSUMER_CAPABILITIES; same entry exists in preserved7634ec43; validator unchanged",
+  "qualification": {
+    "affected": {
+      "tests": 57,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "additional_recheck_tests": 2,
+    "additional_recheck_passed": 2,
+    "cause_specific_controls": [
+      "removing exact owner causes whole population refusal",
+      "process capability cannot access token",
+      "renamed unregistered helper has no owner"
+    ],
+    "lint": "PASS; initial direct-file lint exposed three preexisting constant-getattr test expressions; first direct-expression repair triggered B018, then equivalent evaluated assignments passed and were rechecked"
+  },
+  "source_sha256": {
+    "bcf_governance/tooling/bootstrap/ownership.py": "6c1ba13248d7d015102a635cb4b68b8a3b8d8d01ccb6dfa7913792b182fd224d",
+    "tests/test_governance_environment.py": "1722219ef110277660f29f36d05b1feae69980fcbc6ef282ee19c3fde5db83b0"
+  },
+  "raw_sha256": {
+    "audits/issue-394/raw/source-environment-owner-dec08/full-canonical-result.json.gz": "9945892c7c7680148bde63bb097809b12fd2bf6da1a5b2e7f502d3b577dcd97d",
+    "audits/issue-394/raw/source-environment-owner-dec08/full-canonical.stderr.gz": "0b511c807309f32f97002097bdf4a6cc6b69225e1ad1376f97d3cb01eb46751c",
+    "audits/issue-394/raw/source-environment-owner-dec08/full-terminal.json.gz": "3b78d2161ba2c53e077f5675a4e87955f8895e3a99a1e0ac2a67b9e7067f6c9f",
+    "audits/issue-394/raw/source-environment-owner-dec08/full-execution-state-retirement.json.gz": "9e3526f204fadf4e412e4a3f798b1680a1893c604dde52418051533e9a236825",
+    "audits/issue-394/raw/source-environment-owner-dec08/repair-results.json.gz": "23d4502d5d5fbd8abed559957e6ba316db6caa34b32b4bca2dfd22bb596372a0",
+    "audits/issue-394/raw/source-environment-owner-dec08/repair-red.xml.gz": "0cd03c36eb668a626ad5834eb2e6980c76be9140081a0e66850365e14d27a271",
+    "audits/issue-394/raw/source-environment-owner-dec08/repair-green.xml.gz": "cf91ed9dea44c45cd397060d0ec71bad2909decb09548dcdc43513dfd96e7923",
+    "audits/issue-394/raw/source-environment-owner-dec08/repair-contract-red.stdout.gz": "623f80d60934cf2094276bbc82d613a1e3be2dba587da69ba24c81b754ab2918",
+    "audits/issue-394/raw/source-environment-owner-dec08/repair-affected-green.stdout.gz": "d29024ddf0bfebcef4332ceee6cf86b293fe689a596f86b2a43c1d4d12c36d0b",
+    "audits/issue-394/raw/source-environment-owner-dec08/repair-lint.stdout.gz": "04a326b211c8e9c6aafc6495711c14f95d55dc6b9fda9411ce194d7c104e9c1f",
+    "audits/issue-394/raw/source-environment-owner-dec08/failed-final-results.json.gz": "3895052afcf87f6937050e644c8a4f543503e103a55a7ec6c23305adc7857295",
+    "audits/issue-394/raw/source-environment-owner-dec08/failed-final-green.xml.gz": "f0b13f04f5dd154f262171050b4bf7deb8768dbbe3113df70522969b0edfa25c",
+    "audits/issue-394/raw/source-environment-owner-dec08/failed-final-lint.stdout.gz": "e86ee326a2cad584ea9f919138ce2509b377d7784dbe07abdc5cbbfa65f2d963",
+    "audits/issue-394/raw/source-environment-owner-dec08/final-results.json.gz": "cc052a16ff1eecd6a5941923a887f7b11235d0d6bf9a42c6526e8b12ce69f04d",
+    "audits/issue-394/raw/source-environment-owner-dec08/final-green.xml.gz": "04147064f9fef8fbd8efd990bbe28179a7b33534adf84e69cd4b38374897d7d4",
+    "audits/issue-394/raw/source-environment-owner-dec08/final-affected-recheck.stdout.gz": "3442911c55ba4bfccc1b9c9a97406712df6caf233964cab05b94aa2d5a46e661",
+    "audits/issue-394/raw/source-environment-owner-dec08/final-lint.stdout.gz": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+  },
+  "limits": [
+    "Failed producer diagnostics confer no reusable proof or whole CI pass",
+    "Fresh installed qualification, consolidated full review and protected integration pending",
+    "No native/model/namespace/frame approval or whole Issue394 closure"
+  ],
+  "authority": false
+}

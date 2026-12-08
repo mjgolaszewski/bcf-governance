@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "subject": "a4bb8f0dca04409e165374694aa5e804ef1a6977",
+  "scope": "Captured registry digest/bytes and fixed executing-consumer schema; exact committed operation-source propagation; no runtime authority",
+  "modules": {
+    "bcf_governance/tooling/semantic_authority_contracts.py": "cbe55eef9d42c98d63591ef778ae4b5c79e0bf348b7a40a004acb174f264b37a",
+    "bcf_governance/tooling/semantic_authority_operations.py": "f86c8d847e71141296855765e2f92d7f8fd83bc1661cda14cde37c7e6562c780",
+    "bcf_governance/tooling/semantic_operation_python.py": "3a4c3632e2cc8ca77f6790d087de195ac3810d0cc9cefdcc4c92eda426afd0f3",
+    "bcf_governance/tooling/ci_github_authority.py": "513b1f59c78d121e63cd9d198b63902d5b24cc7cf0d9a596f148f31e4d102d95"
+  },
+  "module_lines": {
+    "bcf_governance/tooling/semantic_authority_contracts.py": 733,
+    "bcf_governance/tooling/semantic_authority_operations.py": 129,
+    "bcf_governance/tooling/semantic_operation_python.py": 107,
+    "bcf_governance/tooling/ci_github_authority.py": 191
+  },
+  "contract_red": {
+    "subject": "5286d60eee1a405728e983b109ab2b02b556d125",
+    "returncode": 1,
+    "seconds": 2.073667000979185,
+    "counts": {
+      "tests": 43,
+      "failures": 41,
+      "errors": 0,
+      "skipped": 0
+    },
+    "classification": "Direct required optional APIs absent; failures are contract RED, not blanket unsafe acceptance or runtime qualification",
+    "authority": false
+  },
+  "schema_admission_red": {
+    "tests": 3,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final_focused": {
+    "tests": 55,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "architecture": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "4sourcefilesPASS",
+  "strict_typecheck": "4sourcefilesPASS",
+  "raw_evidence": {
+    "audits/issue-394/raw/committed-operation-binding-dec08/contract-red-red-result.json.gz": {
+      "raw_bytes": 366,
+      "raw_sha256": "db8d68a408b58ab917da83ddb10cc91d666747a8bc01e77046ed378270bb0ba1",
+      "gzip_sha256": "61e36eb42de3c52e924b6c6da6f8e7709b1c1314cc7f11b475b51b9a96f6aead"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/contract-red-red.xml.gz": {
+      "raw_bytes": 98611,
+      "raw_sha256": "a65ad5ee02677340eae868f28e06676d5555339e8e652cb300373e8cde0b57bf",
+      "gzip_sha256": "4f7c76a00bf7dcbfd5d85438125afa54e5648e2d6bb13407f980532d0c2bd960"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/contract-red-red.stdout.gz": {
+      "raw_bytes": 94967,
+      "raw_sha256": "f691dd2008e5a4f795bae9ec4bb33cdb1b0a8d7eedc8cdf773058d08a102c8d0",
+      "gzip_sha256": "ad7f604dc61acee0dd078417b0aa8bc366951befe8dde9d88488ffa6d7e4a3df"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/preflight-source-patch-check.stderr.gz": {
+      "raw_bytes": 157,
+      "raw_sha256": "88e7ddd7c3052d2fc385c436a8dd170baff4a5452bb0e8e007ea9512bcc8da78",
+      "gzip_sha256": "19591fcbc930d788764c955b4ba2909e29556281b787187cd746ad8654d7fbef"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/preflight-results.json.gz": {
+      "raw_bytes": 104,
+      "raw_sha256": "56e7814f7272ec6bf60366d9c1f6c79e0b04c4bf4d7d400d6656c66268264cbe",
+      "gzip_sha256": "9f322f23ecc4db762c03675b27613cb4186e943902878fc26687b3c03b420eb7"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/initial-binding-green.xml.gz": {
+      "raw_bytes": 8159,
+      "raw_sha256": "092fdd85c0396367e953660be7fb88283345a9585eacf82439257efd5913bf1a",
+      "gzip_sha256": "7445f7d72d6ca9e96ef3e82183397d369241f07a074114f2b107453a53080fea"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/initial-results.json.gz": {
+      "raw_bytes": 473,
+      "raw_sha256": "1479e07dc6f11c2d86a2346af20dab21462998f7c4bf72665f79413a585fb41a",
+      "gzip_sha256": "cb5c064d3ef8b3a1bbfd2c03c517a960f9b42d638b51b206e8a0ed1b77189561"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-schema-red.xml.gz": {
+      "raw_bytes": 11711,
+      "raw_sha256": "19d7d6fc0b74917a97f180d93c225f92d16b180849d94a8d14f3815eccddc89e",
+      "gzip_sha256": "cae0b905e2102417e07a37d2ba3b796d5fae2e39d2cfb5786ffd81cdb4525da1"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-schema-red.stdout.gz": {
+      "raw_bytes": 10038,
+      "raw_sha256": "a7e9f7b7270fa4568125f461dac300aff5d6299edf0691ae015496bf802074ed",
+      "gzip_sha256": "7fe33e4ce4323641f465e310bf307717870fd012dc4477d50a156b5021b154ff"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-red-production-sha256.json.gz": {
+      "raw_bytes": 504,
+      "raw_sha256": "9c0eb9cbeb7eed9880874a75f96f308c55afdaefe4f146bdf15aaea342f8bdd1",
+      "gzip_sha256": "e93e0a50eeb5a0628ec91bd95cbeb5160c994df306aeafc93a7f1ff178e35092"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-binding-green.xml.gz": {
+      "raw_bytes": 8639,
+      "raw_sha256": "f527c1335d24fdc24ae3f1f370eb2c0a300bb8212f8c546a990997381a7e72bc",
+      "gzip_sha256": "1ce55e678234fe298c3f10e26dec52e9a6b7f4967513bd8fde747ca0a7650dfd"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-architecture.xml.gz": {
+      "raw_bytes": 1036,
+      "raw_sha256": "eeaced4dbf2fe214f80f41b724ca8d2c1be5734dcd1f203cd9eef81b0f1fb924",
+      "gzip_sha256": "886c845b16cd41db0a69244e5cde2e4ad18f09b4d656787dfd3ce84a86fa86f1"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-results.json.gz": {
+      "raw_bytes": 456,
+      "raw_sha256": "bee79840eeb550a85e237120ae8f273d8eb04b5f251a284c6f055fe28afd8505",
+      "gzip_sha256": "afb7bc46f944b2a74eb40891c692ae1733f85bcffc95b3b6ce437143b444bb92"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-lint.stdout.gz": {
+      "raw_bytes": 19,
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "gzip_sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-typecheck.stdout.gz": {
+      "raw_bytes": 43,
+      "raw_sha256": "71144743c83babea384888a735db0c4daba3d4d7b7942b6839984bd5c21b52bb",
+      "gzip_sha256": "526be37fd719f886da29481818416ba9085b3d0d12413a72826d5e9fd6111fa0"
+    },
+    "audits/issue-394/raw/committed-operation-binding-dec08/final-qualified-source.json.gz": {
+      "raw_bytes": 834,
+      "raw_sha256": "3b9c38b2bc02b420d422bd8c54c2348e5acf5050a25be3663f2af525f6f00647",
+      "gzip_sha256": "d00daa06052dafb9aac9bd1c6deadd2ae826d8cdaac603a3482631881c805e5b"
+    }
+  },
+  "limits": [
+    "Digest correspondence does not authenticate caller/policy provenance",
+    "Source subject/path/blob binding does not authenticate mutable function facts, native namespace or whole-call purity",
+    "Committed typed-registration and TypeScript adapters refuse missing prerequisites; ordinary callers remain unchanged",
+    "Portable schema resolver positives are fixtures only; actual private schema projection and portable/import/install qualification pending canonical generator extension",
+    "Full canonical projections/CI/installed/provider qualification pending for this subject; all82wholeIssue394requirementsremainopen"
+  ]
+}

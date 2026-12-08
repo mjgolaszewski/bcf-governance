@@ -1,0 +1,111 @@
+schema_version: '1.0'
+authority: false
+status: authored_projection_contract_before_generator_change
+owner: home:bcf-394-release-train-terminal:bcf-394-sentinel
+purpose: exact committed operation-registry and Python population source binding after characterized extraction
+retirement: root reviewed integration or explicit supersession; retain drafts and exact selected preimages while consumers remain
+dependencies:
+  - Qualified two-owner committed source seam including explicit-files alias refusal.
+  - Qualified maintained operation validator extraction with public helper bindings preserved.
+  - Existing fixed executing-consumer application-operations schema and unique YAML decoder.
+  - Caller-authenticated repository roots, commit/tree subjects and independently supplied registry digest.
+architecture:
+  layer: tooling
+  context: semantic_ownership
+  side: query
+  mapping: semantic_authority_ and semantic_operation_ existing context prefixes
+  cap: 800
+  deconstruction: completed and qualified before feature additions; no owner may exceed cap
+canonical_production_population:
+  - path: bcf_governance/tooling/semantic_authority_contracts.py
+    changes: optional expected_sha256/source_bytes loader admission; consumer-owned schema selection; subject forwarding through existing population helpers
+    apis: [_load_yaml, _schema, load_application_operations, _python_mapping_population, _python_decorator_population, _python_exports_population, _yaml_population, _discover_population]
+  - path: bcf_governance/tooling/semantic_operation_python.py
+    changes: committed text and module membership observation plus exact inventory-source subject extraction and entrypoint source binding
+    apis: [_operation_source_text, _inventory_source_subject, _module_aliases, _function_for_entrypoint]
+  - path: bcf_governance/tooling/semantic_authority_operations.py
+    changes: explicit opt-in committed source propagation without changing maintained default semantics or effect engine
+    apis: [_validate_operations]
+  - path: bcf_governance/tooling/ci_github_authority.py
+    changes: only existing packaged_repo_root layout selection; _bcf_runtime uses adjacent resources, installed package keeps pack/template-repo
+    apis: [packaged_repo_root]
+  - path: .github/scripts/build_pack_manifest.py
+    changes: canonical schema tree projects into template private runtime resources before packaged sync; check exact private JSON schema population and bytes in both rendered roots
+    apis: [check, main]
+dependency_only_population:
+  - bcf_governance/tooling/semantic_source_paths.py
+  - bcf_governance/tooling/semantic_ownership_inventory.py
+  - bcf_governance/tooling/semantic_yaml.py
+  - schemas/application-operations.schema.json
+  - bcf_governance/tooling/semantic_operation_registrations.py
+  - bcf_governance/tooling/semantic_operation_typescript.py
+  - bcf_governance/tooling/semantic_operation_effects.py
+  - bcf_governance/tooling/semantic_authority_commands.py
+  - bcf_governance/tooling/semantic_ownership_scan.py
+default_contract:
+  loader: no supplied digest/bytes retains authored repository schema and existing loading API
+  validator: maintained explicit source-effect observations remain unqualified; no strict model activation
+  public_api: preserve contracts imports, exception class and late helper-patch seams
+captured_registry_contract:
+  bytes: source_bytes requires exact bytes and a valid independent lowercase SHA256; never digest then reopen for decode
+  decoder: duplicate-rejecting existing unique YAML mapping owner with typed Unicode/parse failures
+  schema: expected digest selects fixed executing-consumer packaged schema, never candidate repository schema
+  supported_formats: unchanged maintained schema1.0 and1.1 with document1.0.0; no1.2 or new format support
+  structure: validate operation/population uniqueness and references before source discovery
+  trust: digest proves byte correspondence only; caller authenticates policy-root/subject provenance
+committed_population_contract:
+  binding: source_subject is exact admitted commit_sha/tree_sha from inventory source_population
+  raw_source: use existing committed blob capture and population owners; never fall back to dirty paths
+  alias_membership: evaluate module membership against selected committed population, not current worktree existence
+  catalog: committed YAML catalog also captures exact bytes under same subject
+  registry_subject: may differ from runtime subject only through explicit caller-separated authenticated identities; never infer equality or silently substitute candidate policy
+  unsupported: committed TypeScript, typed registration or model premises not implemented in this slice must raise a typed missing-prerequisite refusal before effect interpretation; no fallback or KeyError
+  invariants: complete discovered/classified forward and reverse coverage, exact source bytes/modes, no mixed inventories
+required_consumer_boundary:
+  rule: caller-supplied protected registry bytes may not use a candidate schema even when a later consumer validates again
+  source_observation: exact source binding itself does not authenticate caller, runtime namespace, model qualification or execution authority
+  deferred: do not restore protected runtime capture/factory consumers until their contracts and native premises are qualified
+controls_to_author_before_feature_execution:
+  - baseline defaults and deconstruction characterization remain passing
+  - exact captured registry bytes decode despite changed or missing working registry
+  - wrong/missing/malformed digest, nonbytes, duplicate YAML and wrong structure refuse before discovery
+  - permissive candidate schema cannot accept invalid captured policy; missing/false/malformed candidate schema cannot reject valid captured policy
+  - missing/malformed executing-consumer schema refuses without candidate fallback
+  - executing portable resolver selects module-adjacent resources with required ci-authority schema marker and unchanged application schema, despite false candidate schema
+  - committed mapping/decorator/export/catalog population remains stable under dirty source and import-module replacement
+  - mixed subject, wrong tree, missing committed source, nonregular blob and vanished prerequisite refuse before effect handling
+  - source functions and reverse discovered operation coverage cannot be erased by a candidate registry
+  - unsupported committed adapter has typed explicit refusal and grants no partial population
+  - observations preserve execution_qualified false and no new authority claim
+selected_preimages:
+  source: 7634ec43388489f3ace0bca03a4eb480017c0c36
+  retained: selected-preimages.json and selected-retained-tests.py.txt
+  runnable_status: historical excerpts only; required runtime factory dependencies must be adapted to bounded loader/population seams before tests are runnable
+forbidden:
+  - Whole7634 owner or schema restoration.
+  - Runtime contexts, new native producers, namespace/model approval or protected policy activation.
+  - Source-only fallback replacing a required runtime proposition.
+  - New mandatory repository files for ordinary callers.
+  - Provider writes, frozen900 edits, workflow pins or manual generated mirrors.
+  - Claiming historical fixture positives as actual runtime qualification.
+qualification_plan:
+  - Commit bounded controls and capture baseline causal outcomes before feature changes.
+  - One serial focused loader/population/deconstruction compatibility pipeline with actual missing-prerequisite refusals.
+  - Check canonical generator parity and architecture/caps after source passes.
+  - Before projection change run six minimal realfilesystem private-resource drift controls plus exact projection control; only unrelated manifest metadata build may be stubbed.
+  - After canonical projection run actual rendered loader controls against both template and packaged private runtime, without resolver monkeypatches.
+  - Defer installed and full consumer qualification until exact source subject and complete copied data inputs are fixed.
+execution: none by preparer; all qualification pending root finite executor
+portable_scope: scoped module file/package resolver fixture only; real portable import/install qualification remains pending
+projection_amendment:
+  prerequisite: resolver fixture alone cannot establish rendered private schema availability
+  producer: existing build_pack_manifest canonical sync only; no hand-written resources or runtime mirrors
+  controls_patch: private-schema-projection-controls.patch
+  focused_baseline_selection: tests/test_private_schema_projection.py without test_actual_rendered_loader_uses_its_generated_schema_resources
+  post_projection_selection: test_actual_rendered_loader_uses_its_generated_schema_resources both rendered roots
+  installed_inputs: copied tests and canonical schema data plus exact rendered template runtime input; packaged runtime must resolve from actual installed executing package, never copied source package
+  evidence_limit: actual rendered/import fixture consumption is not protected runtime factory or native/model qualification
+
+consumer_schema_semantics: syntactically valid JSON that is not a valid supported schema must produce typed consumer-schema refusal before interpreting policy
+
+captured_identity_native_types: digest, commit_sha, tree_sha and blob path require exact native str before any object hook or Git/schema operation; source bytes remain exact bytes; no runtime qualification inferred

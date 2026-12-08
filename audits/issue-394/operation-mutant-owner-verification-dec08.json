@@ -1,0 +1,67 @@
+{
+  "scope": "Repair scheduled operation-completeness mutation after characterization-first extraction; no product semantic expansion",
+  "starting_subject": "8e34c52bad7cd09d014918fb942b77e47695c38e",
+  "canonical_refusal": {
+    "seconds": 104.87177150486968,
+    "returncode": 1,
+    "reason": "old facade has zero exact operation-completeness mutation targets",
+    "native_producers_started": false,
+    "namespace_retired_and_removal_verified": true
+  },
+  "contract_red": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "reason": "existing exact-target preflight rejects stale target"
+  },
+  "repair": [
+    "Register extracted operation owner in semantic mutation routing",
+    "Bind exact qualified exception search/replace to extracted implementation; facade entrypoint and declared killer unchanged"
+  ],
+  "qualification": {
+    "initial_affected": {
+      "tests": 16,
+      "passed": 15,
+      "failed": 1,
+      "reason": "new extra assertion incorrectly demanded DID NOT RAISE"
+    },
+    "causal_recheck": {
+      "tests": 1,
+      "passed": 1,
+      "seconds": 170.99250534479506,
+      "mechanism": "removing completeness refusal exposes independent effect refusal; declared expected-completeness regex no longer matches",
+      "unsafe_acceptance_counterfactual": false
+    },
+    "final_fast_target_control": {
+      "tests": 1,
+      "passed": 1
+    },
+    "lint": "PASS after correcting existing test import order",
+    "reuse": "15 unchanged affected controls retained; no redundant nested causal subprocess in permanent fast target test"
+  },
+  "source_sha256": {
+    ".github/scripts/run_validator_mutants.py": "c378dea514bb937e94fb705e847244039b3fb60f23f151937f52c59295abdac4",
+    "tests/test_mutant_harness.py": "871de7fd1cfe21907fccb9363be1ef09459bdfb59d2e133be50c9dd756990cb0"
+  },
+  "raw_sha256": {
+    "audits/issue-394/raw/operation-mutant-owner-dec08/initial-results.json.gz": "80e22d347952551f251e3a2b5192120578ce99658be690a58853b494339a1175",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/initial-red.xml.gz": "a39455fc304a36e32655967e50d8cc97f2624e1c7174b4cb19d60c94cd457716",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/initial-green.xml.gz": "1afbb6f701a24d7d626198d37420de22c81dd60d1a0d098f6258207f23248d76",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/initial-contract-red.stdout.gz": "e518481785570d7bcc5d92c094dc1eb6ed3076f0418dbbcc1506b84357e85d2d",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/initial-affected-green.stdout.gz": "82ae5af87f7d3a6c04c54a02f6f8f33eddf1c4b362514baae9aa6de09a302f06",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/causal-results.json.gz": "1d129c6511c1e8a85a128735d6302a60073d458eb214cf4e62c55b4685e6f95c",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/causal-green.xml.gz": "9c8374aa700d10c627c715812e54faff8ad27f223bc8fba9d2f86a63b6a37ceb",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/causal-exact-owner-and-kill.stdout.gz": "742184c133c5ab25b67a6ed4e55a175e3007c541d41ee621a76ff14d2a0acd12",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/causal-lint.stdout.gz": "d35f00e23e3ada5865348c5ec6988fe1d6c9727d9cd176e64016e40ff81de206",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/final-results.json.gz": "d574ec4230911e7931d5259687a81b47f83d6620a4bd50f772f1a1609b9f6f35",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/final-green.xml.gz": "8ae83434d1b9567cf2b0e988a410874a55e4404eca67de1b865cd04a0af19972",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/final-lint.stdout.gz": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd",
+    "audits/issue-394/raw/operation-mutant-owner-dec08/final-fast-target-green.stdout.gz": "b1e5dd86cab18286313317693a21f53393eac258efc2726c006a20b3af725df7"
+  },
+  "limits": [
+    "Full candidate CI and fresh installed qualification remain pending",
+    "No required control removed, weakened, skipped or timeout expanded",
+    "No whole Issue394, runtime/native/model, provider or release approval"
+  ],
+  "authority": false
+}

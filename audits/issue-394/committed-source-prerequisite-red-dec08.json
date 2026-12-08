@@ -1,0 +1,27 @@
+{
+  "subject": "fee5820c5ad6d2fb89160d3086dac0a45b739fa0",
+  "returncode": 1,
+  "seconds": 2.1753412710968405,
+  "counts": {
+    "tests": 40,
+    "failures": 40,
+    "errors": 0,
+    "skipped": 0
+  },
+  "authority": false,
+  "classification": "One paths fsmonitor case causally executed the fixture monitor; remaining failures include absent APIs and unsupported optional signature. No blanket unsafe-acceptance claim.",
+  "raw_evidence": {
+    "red.xml": {
+      "sha256": "e52de4c1018efcb302ef8c032b7738b6d244a554e4ff9d3cb818a5d540b7d0bb",
+      "bytes": 57597
+    },
+    "red.stdout": {
+      "sha256": "f8bb4eb353221338053d325b687ac52234b71298bd6ecb5bc97f4a9e03863e65",
+      "bytes": 53391
+    },
+    "red.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

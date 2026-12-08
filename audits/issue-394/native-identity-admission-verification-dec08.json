@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "subject": "0da6f6324c59efc0d1562e502b90ae4d03ced372",
+  "contract_subject": "2439f7602d7cf640c0575f6d216284588685d4d7",
+  "scope": "Exact native string admission for new captured digest, commit/tree and regular blob path APIs; ordinary default behavior unchanged",
+  "module_sha256": {
+    "bcf_governance/tooling/semantic_source_paths.py": "8f1d4b3bdcb8c1479a64438e0568d70580f9439499c08de67be9d6bb829123cc",
+    "bcf_governance/tooling/semantic_ownership_inventory.py": "c0a25a7ce327bc44ce0665d5eb684f75af6698dcfaecc027a64529c21712ac0f",
+    "bcf_governance/tooling/semantic_authority_contracts.py": "e2f17fe820c26940f484ed5e2abbae53f63fa2e05c54a0faefb8bfa401eba1d2",
+    "bcf_governance/tooling/semantic_authority_operations.py": "f86c8d847e71141296855765e2f92d7f8fd83bc1661cda14cde37c7e6562c780",
+    "bcf_governance/tooling/semantic_operation_python.py": "3a4c3632e2cc8ca77f6790d087de195ac3810d0cc9cefdcc4c92eda426afd0f3",
+    "bcf_governance/tooling/ci_github_authority.py": "513b1f59c78d121e63cd9d198b63902d5b24cc7cf0d9a596f148f31e4d102d95",
+    ".github/scripts/build_pack_manifest.py": "018d007bd7c571a859b7d5bf56b2b3ae63dbd5d24e31f93765d99e57bd5143bb"
+  },
+  "red": {
+    "tests": 5,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 0
+  },
+  "green": {
+    "tests": 150,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "7source/generatorfilesPASS",
+  "strict_typecheck": "6canonicalsourcefilesPASS",
+  "causal_classification": "One genuine wrong-digest acceptance counterfactual: reflected str-subclass comparison made unequal digest pass and load captured policy. Other4cases prove missing refusal before object hooks or Git; no forged commit/tree pair or path escape is claimed.",
+  "stopped_projection": {
+    "input": "203d0458dad21e9c363d25d55d1f53c16367a41f",
+    "reason": "Known-invalid new digest boundary found by review; gracefully interrupted before further projection work",
+    "canonical_command_returncode": -2,
+    "seconds": 532.0502193102147,
+    "terminal_original_fence_free": true,
+    "root_source_dirty": false
+  },
+  "raw_evidence": {
+    "audits/issue-394/raw/native-identity-admission-dec08/identity-red.xml.gz": {
+      "raw_bytes": 12057,
+      "raw_sha256": "38d67d65b025d8edbf40310b9ea502304b35b7b62cd7f4383b1cd2309c6d35bc",
+      "gzip_sha256": "6ac861cff00cd01cb113d512243e4e87dae011a7a82367434cbc2927cda7fec0"
+    },
+    "audits/issue-394/raw/native-identity-admission-dec08/identity-red.stdout.gz": {
+      "raw_bytes": 11723,
+      "raw_sha256": "00e213fce440b79efa1f2ca0378633b491b7c87e87c16c254a08ad0dd8f1a517",
+      "gzip_sha256": "9af3f20bdb39887f594757c078089d252dd5f5058f1e0f263fd00a99083ec58d"
+    },
+    "audits/issue-394/raw/native-identity-admission-dec08/affected-green.xml.gz": {
+      "raw_bytes": 23664,
+      "raw_sha256": "c93dfb235e1d4e8969eb8c92dc4bfe997565972c8b17d2223493226b9378dfbd",
+      "gzip_sha256": "8839a666e5bbe0ac6e62ed84b45b345b4c161e6736975512f6de9a8e91736849"
+    },
+    "audits/issue-394/raw/native-identity-admission-dec08/affected-green.stdout.gz": {
+      "raw_bytes": 274,
+      "raw_sha256": "f2a210b04ed62b588c63e60824fc579a5d0897c117ba4a7c392f4e264a027320",
+      "gzip_sha256": "d540e48789e87e5b4c32e2a623bea7d43a9aa19fb75c4016b2a1ec74ca9349ff"
+    },
+    "audits/issue-394/raw/native-identity-admission-dec08/results.json.gz": {
+      "raw_bytes": 879,
+      "raw_sha256": "0d5b5b5edf45eaa850d77cc20672e642767e011b304ebae5efeee326443685bd",
+      "gzip_sha256": "b9d846f34b09bfabf463dc0cb7646f06acb26aaae108290948b3524befc23eeb"
+    },
+    "audits/issue-394/raw/native-identity-admission-dec08/lint.stdout.gz": {
+      "raw_bytes": 19,
+      "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "gzip_sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    "audits/issue-394/raw/native-identity-admission-dec08/typecheck.stdout.gz": {
+      "raw_bytes": 43,
+      "raw_sha256": "ab35ee42183d4d6d3ba483825ab037d18a5a15622d03be01d82220b1564851ff",
+      "gzip_sha256": "b63e7a6232ab20178cda6ffd08adacc728d5c6c9429bada47e52d0a44bcc03fd"
+    },
+    "audits/issue-394/raw/native-identity-admission-dec08/qualified-source.json.gz": {
+      "raw_bytes": 1021,
+      "raw_sha256": "74294b826e9fc122d705552e5e0878b37182023dbee7de7c7a96fe94a2678a32",
+      "gzip_sha256": "5ff378cc3fc85b98484ca83b7239e638682bf81f5b3c8dd6b215c97390145497"
+    }
+  },
+  "limits": [
+    "No protection against arbitrary hostile in-process namespace/global mutation is established",
+    "No runtime/native/model/namespace/frame approval follows from these type guards",
+    "Actual rendered consumers and full canonical/installed/provider qualification must bind the corrected source",
+    "WholeIssue3940of82closed;phaseunchanged"
+  ]
+}

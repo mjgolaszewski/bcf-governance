@@ -1,0 +1,39 @@
+schema_version: '1.0'
+authority: false
+status: component_characterized_and_extracted_full_qualification_pending
+owner: home:bcf-394-release-train-terminal:bcf-394-sentinel
+purpose: characterize and extract maintained operation validation before committed registry feature work
+retirement: after root integrates or explicitly supersedes these drafts; preserve until reviewed
+active_inputs: bounded maintained owner extraction; protected merged900 and preserved strict7634 retain their exact scopes
+architecture:
+  layer: tooling
+  layer_rule: architecture-boundaries.yml architecture.layers.tooling path_tokens tooling
+  context: semantic_ownership
+  context_rule: governance/self-governance-policy.yml tooling_contexts.semantic_ownership semantic_authority_ prefix
+  operation_side: query
+  cap: 800
+  before_lines: 793
+  requirement: AGENTS.yml agent_deconstruction_contract characterization_test_first one_fatty_per_phase ast_boundary_gate
+sequence:
+  - Commit characterization controls and run against unchanged maintained owner first.
+  - Extract only maintained _validate_operations to semantic_authority_operations.py.
+  - Preserve contracts._validate_operations as explicit public import alias.
+  - Verify characterized behavior, AST boundary and source module caps through root serial executor.
+  - Commit and qualify extraction before adding registry binding behavior.
+preserve:
+  - Exact signature and fail_closed default.
+  - Same SemanticAuthorityError class, causes and aggregate operation_failures full tuple.
+  - Schema then structure admission before population discovery.
+  - Point-of-use patches on contracts helpers, including discovery, entrypoint and effect owners.
+  - Typed specialization appends to a copied functions list and leaves caller inventory unchanged.
+  - Existing observations and maintained published-explicit-effects-v1 scope; no runtime credit.
+  - Complete sorted reverse coverage; precedence over accumulated effect failures.
+  - Aggregate display first32 with complete failure tuple retained.
+implementation_shape: lazy contracts-module binding inside extracted function; qualify existing global dependency references through that module
+forbidden:
+  - Copying frozen strict operations implementation wholesale.
+  - Moving additional responsibilities or introducing a duplicate exception class.
+  - New registry/source behavior, native model activation, protected policy or provider changes.
+  - Runtime qualification claims or phase advancement.
+future_outside_scope: committed registry byte/digest loader binding and operation source-subject propagation
+execution: baseline8PASS extracted9PASS architecture6PASS lint_and_strict_typecheck_PASS; report semantic-operation-deconstruction-verification-dec08.json

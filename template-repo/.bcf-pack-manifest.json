@@ -546,7 +546,7 @@
     },
     "scripts/_bcf_runtime/bootstrap/ownership.py": {
       "operation": "copy",
-      "sha256": "1bec22cec6792494c324d6948bbcaec1f2f68e822a657efd0c907466c296fcc7"
+      "sha256": "6c1ba13248d7d015102a635cb4b68b8a3b8d8d01ccb6dfa7913792b182fd224d"
     },
     "scripts/_bcf_runtime/break_glass_recovery.py": {
       "installation_scope": "self_authority",
@@ -680,7 +680,7 @@
     },
     "scripts/_bcf_runtime/ci_github_authority.py": {
       "operation": "copy",
-      "sha256": "dca28d3af047ca0e565f2b57e8e7d4b5fb6220564c688d939620946f82eaa4de"
+      "sha256": "513b1f59c78d121e63cd9d198b63902d5b24cc7cf0d9a596f148f31e4d102d95"
     },
     "scripts/_bcf_runtime/ci_github_automation.py": {
       "operation": "copy",
@@ -1594,6 +1594,250 @@
       "operation": "copy",
       "sha256": "b70066c52e211ed4449eee8d149dcd4cbbcb86ca34f02385f0ffc52dcf391e9e"
     },
+    "scripts/_bcf_runtime/resources/schemas/agents.schema.json": {
+      "operation": "copy",
+      "sha256": "8b0817ca99db767515f644afc8429ab5ab3f5fc460ef2ca8330f8e23affb5fff"
+    },
+    "scripts/_bcf_runtime/resources/schemas/application-operations.schema.json": {
+      "operation": "copy",
+      "sha256": "8384c944db3b35750f48bf5f26e832efcce208d4235cd93bf632bcc570a1d536"
+    },
+    "scripts/_bcf_runtime/resources/schemas/architecture-boundaries.schema.json": {
+      "operation": "copy",
+      "sha256": "00b2f04a125cda53e126ee78499e3ea3f8cf7e9fd5c9510bd358045ad663b907"
+    },
+    "scripts/_bcf_runtime/resources/schemas/artifact-manifest.schema.json": {
+      "operation": "copy",
+      "sha256": "50fe308568dd36872c6c587d2a00cbbfc496013ec5723b6ff3a7c5a5e26180ce"
+    },
+    "scripts/_bcf_runtime/resources/schemas/automation-producers.schema.json": {
+      "operation": "copy",
+      "sha256": "e6b583eb991edd1ed4403d8c77f17baed23221ec65be639bcd28ba474cfa5d27"
+    },
+    "scripts/_bcf_runtime/resources/schemas/bcf-runtime-lock.schema.json": {
+      "operation": "copy",
+      "sha256": "0ccc711f909a0e00a77621c43ba86a2f5508f744181377861da567b1930302a6"
+    },
+    "scripts/_bcf_runtime/resources/schemas/break-glass-recovery-policy.schema.json": {
+      "operation": "copy",
+      "sha256": "4a1ce466c678a8f942fdb0c35488a757d7065a60aa8141de7f43ace12963ed40"
+    },
+    "scripts/_bcf_runtime/resources/schemas/break-glass-recovery-receipt.schema.json": {
+      "operation": "copy",
+      "sha256": "e7fafb062a2c98118ff93b0419eca9327670a27e3c42aedac77f5ff8450b0453"
+    },
+    "scripts/_bcf_runtime/resources/schemas/build-plan.schema.json": {
+      "operation": "copy",
+      "sha256": "88908d8fb214c5b594056ed2abfc6524163a77ab62a4cf88fb27b4b415aaa42d"
+    },
+    "scripts/_bcf_runtime/resources/schemas/canonical-representations.schema.json": {
+      "operation": "copy",
+      "sha256": "63bc3e84289da3d4d29a836853eaefc1424b5743cd8a76c6377e005369b747c3"
+    },
+    "scripts/_bcf_runtime/resources/schemas/capability-na.schema.json": {
+      "operation": "copy",
+      "sha256": "3894ee3c78ea90e6fc7131b3bfbc03ceae12b79098a49517fb6827ad46b2e8ca"
+    },
+    "scripts/_bcf_runtime/resources/schemas/ci-authority.schema.json": {
+      "operation": "copy",
+      "sha256": "6f505d9672b607ca2eba98b3cda5aaadc4e5c2a6f6d0fe743f8b31689b182f06"
+    },
+    "scripts/_bcf_runtime/resources/schemas/ci-certification.schema.json": {
+      "operation": "copy",
+      "sha256": "5f0bb57e8a800f027c4fc1ed5b8e4204f557ddb020c0577de123a349df3bbfa5"
+    },
+    "scripts/_bcf_runtime/resources/schemas/ci-graph-extension.schema.json": {
+      "operation": "copy",
+      "sha256": "83175670beeac31d19834dcb9f30bfec55e71b5a02a4d604fd1600f99c26a6da"
+    },
+    "scripts/_bcf_runtime/resources/schemas/ci-graph.schema.json": {
+      "operation": "copy",
+      "sha256": "a2a89a3c642a525d4231f6087ae65acba21cf93318d5a689eda9cc7bc7eebe00"
+    },
+    "scripts/_bcf_runtime/resources/schemas/ci-provider-snapshot.schema.json": {
+      "operation": "copy",
+      "sha256": "a16f344547dafff61fc2cc7c78a25bf5c8640bb2a0ef6db323d4b2cfc2e14b32"
+    },
+    "scripts/_bcf_runtime/resources/schemas/ci-workflow-inventory.schema.json": {
+      "operation": "copy",
+      "sha256": "1b5ed6eff718997dc40e1cf396196fa483996eb9c186fac230b6603d7aa2103b"
+    },
+    "scripts/_bcf_runtime/resources/schemas/controller-transition.schema.json": {
+      "operation": "copy",
+      "sha256": "e529711d2c38e9673c2d9a3b712965b773ffdca65e96a0d742462aa405fe44b5"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-input-manifest.schema.json": {
+      "operation": "copy",
+      "sha256": "ab2829fc0154cef9f8f9318def829ebbeee149b32f2eb3858db14aa0e55b7a53"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-input-reference.schema.json": {
+      "operation": "copy",
+      "sha256": "5212b0f87dc32c32b2b270c60f247f4891fbd9a0687871288a65a3f7ea674976"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-policy.schema.json": {
+      "operation": "copy",
+      "sha256": "ef0a32a10808c1a81f7fccc3011de7dacdfe38eebe9485bd22fc2dff20ff7289"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-receipt.schema.json": {
+      "operation": "copy",
+      "sha256": "5a6da58af8635647b408d6ec3e826f41bae97459a73d3d19672b76b1feb1fe94"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-retention-snapshot.schema.json": {
+      "operation": "copy",
+      "sha256": "244931ad558f52bc3603c8eba43cbd8bb30f395d848ed45afcc7472fdd61de44"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-session-v3.schema.json": {
+      "operation": "copy",
+      "sha256": "64cc217379b66072d22d1e8f71beb37dd75ff15ec918442890ba885f06bcbe77"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-session.schema.json": {
+      "operation": "copy",
+      "sha256": "a5a611ce01b0fc332348f6a5258e6d3a034a7a22691d353eae039e73678f94cb"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-storage-migration-plan.schema.json": {
+      "operation": "copy",
+      "sha256": "02a0ff7da6d36cca2df2c848a4422fb7f93ed0777cdb5a261e072fd4a4fd556c"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-storage-topology.schema.json": {
+      "operation": "copy",
+      "sha256": "b1273aeededec7203786938d291b4138afa8d4720f60190f57f5405944591cee"
+    },
+    "scripts/_bcf_runtime/resources/schemas/evidence-storage.schema.json": {
+      "operation": "copy",
+      "sha256": "200cf5466024ee361762697c5cca784493e0ca9b23cab428c90082e6a6775055"
+    },
+    "scripts/_bcf_runtime/resources/schemas/findings.schema.json": {
+      "operation": "copy",
+      "sha256": "1920e7216eb71f47a4127180968626013bc8d8317656cd304035e25b87826dda"
+    },
+    "scripts/_bcf_runtime/resources/schemas/gate-contracts.schema.json": {
+      "operation": "copy",
+      "sha256": "6aeb8b72b96c077853756a07e6c42eb87badd004dde51e4db35f017bb4142042"
+    },
+    "scripts/_bcf_runtime/resources/schemas/github-ci-topology.schema.json": {
+      "operation": "copy",
+      "sha256": "76abd98e4d6d1388e2e78f6852bdd7932466f83a16755a84c4d54e04a41082fd"
+    },
+    "scripts/_bcf_runtime/resources/schemas/github-protection.schema.json": {
+      "operation": "copy",
+      "sha256": "42ec73058f91cfd52af27ba0ed514b5c3d6324fbf5855895d6b1ada75b46b4cc"
+    },
+    "scripts/_bcf_runtime/resources/schemas/governance-profile.schema.json": {
+      "operation": "copy",
+      "sha256": "975becb09554778a16aca02987df201fb943df77ee8c4b9efae16fa3cb50c223"
+    },
+    "scripts/_bcf_runtime/resources/schemas/hotfix-log.schema.json": {
+      "operation": "copy",
+      "sha256": "28173b8327ca6322ae27e42f9b1c9b70cbcf4adc7958b84d62111ab676a96386"
+    },
+    "scripts/_bcf_runtime/resources/schemas/memory.schema.json": {
+      "operation": "copy",
+      "sha256": "f9bb4a5f66b11e806bb166331b6ae6d515baee11e1d33979b98577ce8ec0a4e2"
+    },
+    "scripts/_bcf_runtime/resources/schemas/observability-contract.schema.json": {
+      "operation": "copy",
+      "sha256": "fd87d65939e09aa889dac0a31bc22bf491c525d9eb8580420c115bd9d27c5762"
+    },
+    "scripts/_bcf_runtime/resources/schemas/operational-observation.schema.json": {
+      "operation": "copy",
+      "sha256": "cba2c9fe80ff55a1a839d41251c9b525b5f338319d72206132c8e25b1e77803e"
+    },
+    "scripts/_bcf_runtime/resources/schemas/phase-history.schema.json": {
+      "operation": "copy",
+      "sha256": "24ec4489091f01f75ca11ee0dd5514924e0588e16a544b3ce788b625b753b555"
+    },
+    "scripts/_bcf_runtime/resources/schemas/phase-ledger.schema.json": {
+      "operation": "copy",
+      "sha256": "f3846bfa8d064a45135789b8ec7f23e801ed3b096bff57cbe6241374339fad4f"
+    },
+    "scripts/_bcf_runtime/resources/schemas/phase-log.schema.json": {
+      "operation": "copy",
+      "sha256": "dc30830b03ff29b1633e538f29bf923712c770dac5a5b219641b95d31526deba"
+    },
+    "scripts/_bcf_runtime/resources/schemas/phase-plan.schema.json": {
+      "operation": "copy",
+      "sha256": "0559c956ef86a72a6397b849515fd69e11407c765311578962245f140699cdbe"
+    },
+    "scripts/_bcf_runtime/resources/schemas/phase-workitems.schema.json": {
+      "operation": "copy",
+      "sha256": "073f15d70ffc16b379dcdadafa96a6eb32eabebbdf83b3845317efa3dcca5add"
+    },
+    "scripts/_bcf_runtime/resources/schemas/pr-transition.schema.json": {
+      "operation": "copy",
+      "sha256": "bc151292652720ab656f29cf5dba6bc42bcb2f9c2ac1ff07de6ecab7d67fa51d"
+    },
+    "scripts/_bcf_runtime/resources/schemas/prior-evidence-transport.schema.json": {
+      "operation": "copy",
+      "sha256": "0e938ebd2bf4d82d57bc7f50fc97bfe155f99e7dcddded297440f8a1da25e884"
+    },
+    "scripts/_bcf_runtime/resources/schemas/product-certification.schema.json": {
+      "operation": "copy",
+      "sha256": "75ed050652b6139d1aaedfdf6d68e2663b4dc15bf66a3b698254015564d5d8e9"
+    },
+    "scripts/_bcf_runtime/resources/schemas/product-parity.schema.json": {
+      "operation": "copy",
+      "sha256": "899a19c5de7c25b372c213df4044947ef923e64b217ff14fa88427d333910ce0"
+    },
+    "scripts/_bcf_runtime/resources/schemas/product-spec.schema.json": {
+      "operation": "copy",
+      "sha256": "354a2404471958e066bbab7e36194e31101ac3dd67a0d8bb4013ada734aae4db"
+    },
+    "scripts/_bcf_runtime/resources/schemas/proof-bundle.schema.json": {
+      "operation": "copy",
+      "sha256": "f1e9b5222e2d64a4b0215049f901981d8cff55971dd77af264323697888b61bb"
+    },
+    "scripts/_bcf_runtime/resources/schemas/prospective-train-telemetry.schema.json": {
+      "operation": "copy",
+      "sha256": "25b0d5e9b6ca126277349f30e3390e655d374576d374c0e6db48ab71135fa1bb"
+    },
+    "scripts/_bcf_runtime/resources/schemas/public-contracts.schema.json": {
+      "operation": "copy",
+      "sha256": "9d4ba185bbb2fb21442c810a8351762d6ab0fb55fd9db6c3a937827763acb3b7"
+    },
+    "scripts/_bcf_runtime/resources/schemas/reconcile-ledger.schema.json": {
+      "operation": "copy",
+      "sha256": "be21d6545c057029b797cbc92089731379c8490bba50bd749dfbf4278364a0b9"
+    },
+    "scripts/_bcf_runtime/resources/schemas/recovery-reentry-authorization.schema.json": {
+      "operation": "copy",
+      "sha256": "a4f3699ed4cb9dfb5f5b48246cfcc823313051cc228f951c1efa14bfa6bea4be"
+    },
+    "scripts/_bcf_runtime/resources/schemas/release-qualification.schema.json": {
+      "operation": "copy",
+      "sha256": "eb22a4fe38f803681eaccfd5142d2e0daab90b58025ad8a2c5ef1c98ed67c90b"
+    },
+    "scripts/_bcf_runtime/resources/schemas/repo-cleanup-contract.schema.json": {
+      "operation": "copy",
+      "sha256": "311cb3b6965f4a8ee83e76da2f88056b260554618fcf3bf4ec0a63eb1891c045"
+    },
+    "scripts/_bcf_runtime/resources/schemas/reuse-attestation.schema.json": {
+      "operation": "copy",
+      "sha256": "3f383ac9df34bb3f5db2ca2c79700dab8d145d9cd288c1d43e2047aad1a60985"
+    },
+    "scripts/_bcf_runtime/resources/schemas/runtime-capacity.schema.json": {
+      "operation": "copy",
+      "sha256": "88d803c38b14406210a067c249b1aea55d8506fee05a6a57043d9f59fd97015b"
+    },
+    "scripts/_bcf_runtime/resources/schemas/self-authority-overlays.schema.json": {
+      "operation": "copy",
+      "sha256": "1df494b1dbc5b23bf4c276325386cb71782ec004c6b28a018e2fdf3bffd0f6f3"
+    },
+    "scripts/_bcf_runtime/resources/schemas/semantic-families.schema.json": {
+      "operation": "copy",
+      "sha256": "952a979c9ea51b30c44adfac8ce8b1bf490be1a9fd7d4ee1189ccea65f4c9b77"
+    },
+    "scripts/_bcf_runtime/resources/schemas/semantic-lock.schema.json": {
+      "operation": "copy",
+      "sha256": "bf8f06dc9bcd1ad869de204db363711d4265aae00880232d68241e717f6491ae"
+    },
+    "scripts/_bcf_runtime/resources/schemas/test-tombstones.schema.json": {
+      "operation": "copy",
+      "sha256": "f601fef9cbc1e1e2e5a082b9554114acc2f5fe7ff7f43e3840b87e0e274430d8"
+    },
+    "scripts/_bcf_runtime/resources/schemas/trusted-controller-policy.schema.json": {
+      "operation": "copy",
+      "sha256": "8a87d2812cfbddfce55331246fde43f427865aa8481b40b1a497f8e422c8523f"
+    },
     "scripts/_bcf_runtime/routine_controller_admission_custody.py": {
       "operation": "copy",
       "sha256": "49ccfcbbddcd952e913269786465c9b517fb444a46ad41aa0865a627a7ee43f8"
@@ -1665,11 +1909,15 @@
     },
     "scripts/_bcf_runtime/semantic_authority_contracts.py": {
       "operation": "copy",
-      "sha256": "25db9bab27e0be7310f5fb86752d681eeb15a613a29293f7008e183c4a2efda7"
+      "sha256": "e2f17fe820c26940f484ed5e2abbae53f63fa2e05c54a0faefb8bfa401eba1d2"
     },
     "scripts/_bcf_runtime/semantic_authority_migrations.py": {
       "operation": "copy",
       "sha256": "c81f5cd33edb6c512eb5abe4627fd6a4d9ef520c910ce1b6f509f99ee643ae60"
+    },
+    "scripts/_bcf_runtime/semantic_authority_operations.py": {
+      "operation": "copy",
+      "sha256": "f86c8d847e71141296855765e2f92d7f8fd83bc1661cda14cde37c7e6562c780"
     },
     "scripts/_bcf_runtime/semantic_derivations.py": {
       "operation": "copy",
@@ -1685,7 +1933,7 @@
     },
     "scripts/_bcf_runtime/semantic_operation_python.py": {
       "operation": "copy",
-      "sha256": "42a54aaefcd242f928686c159347d5570eaa2f568fe7d14d1fbb1b189ddfc306"
+      "sha256": "3a4c3632e2cc8ca77f6790d087de195ac3810d0cc9cefdcc4c92eda426afd0f3"
     },
     "scripts/_bcf_runtime/semantic_operation_registrations.py": {
       "operation": "copy",
@@ -1709,7 +1957,7 @@
     },
     "scripts/_bcf_runtime/semantic_ownership_inventory.py": {
       "operation": "copy",
-      "sha256": "d9042f547d6fe67b776d0e212c7dbdf714749b53d2eaf8b97cdbd15d08843051"
+      "sha256": "14ecce460d00a650bd97e78d63c8af9c48f68bc03419ddab8b1e1db5bbf87503"
     },
     "scripts/_bcf_runtime/semantic_ownership_layout.py": {
       "operation": "copy",
@@ -1781,7 +2029,7 @@
     },
     "scripts/_bcf_runtime/semantic_source_paths.py": {
       "operation": "copy",
-      "sha256": "49459ba397307dc6244ad6f56562281d84ec620d598cfd2d7147b5ba21ea6a25"
+      "sha256": "441e28edea9517014a53805c63de5a8309798973758adab317b44cf0ba243f1d"
     },
     "scripts/_bcf_runtime/semantic_typescript_effects.mjs": {
       "operation": "copy",
@@ -2056,11 +2304,6 @@
     ],
     "scripts/_bcf_runtime/routine_controller_prospective.py": [
       "73dee152c9fc4136026796c36e399f61e0e58d08a3b5a4c692a4a22bfee262c6"
-    ],
-    "scripts/_bcf_runtime/semantic_authority_operations.py": [
-      "4bc8c8f73742dec26f18cbf7dbe19083c9a99f94d49a0efc933fbb045c9e164d",
-      "b4c46d2578899ea6cd9a8aaed360dba3ebd185c091be815bdca51c786a453323",
-      "ea816895d481aacf85d17a99478a315055d031ab7f90f897a3af09e721849517"
     ],
     "scripts/_bcf_runtime/semantic_python_calls.py": [
       "20c4a389a39affd89dc99e3f225d861e1342bd4d04d9e422ee2db21dbc6860b5",

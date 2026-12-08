@@ -52,6 +52,7 @@ CONSUMER_CAPABILITIES: dict[str, tuple[str, ...]] = {'architecture_native_gate.c
  'scaffold_governance_artifacts._run_reconcile_command': ('process',),
  'semantic_authority_migrations.validate_exact_base_migrations': ('comparison',),
  'semantic_derivations._reproduce_outputs': ('process',),
+ 'semantic_source_paths._source_git_environment': ('process',),
  'test_manifests._collect_raw_nodes': ('process',)}
 
 LEGACY_CLI_MODULES = frozenset({

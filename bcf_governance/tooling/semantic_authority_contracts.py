@@ -14,11 +14,14 @@ from pathlib import Path
 from typing import Any
 
 from jsonschema import Draft202012Validator
+from jsonschema.exceptions import SchemaError
 
+from .ci_github_authority import packaged_repo_root
 from .semantic_authority_migrations import (
     SemanticMigrationError,
     validate_exact_base_migrations,
 )
+from .semantic_authority_operations import _validate_operations as _validate_operations
 from .semantic_derivations import (
     SemanticDerivationError,
     collect_provenance,
@@ -29,21 +32,31 @@ from .semantic_locking import atomic_write as atomic_write
 from .semantic_locking import render_lock_yaml as render_lock_yaml
 from .semantic_locking import sha256_bytes, stable_payload_digest
 from .semantic_operation_effects import (
-    SemanticOperationEffectError,
-    validate_operation_effects,
+    SemanticOperationEffectError as SemanticOperationEffectError,
+)
+from .semantic_operation_effects import (
+    validate_operation_effects as validate_operation_effects,
 )
 from .semantic_operation_python import (
     _expression_symbol,
-    _function_for_entrypoint,
     _module_aliases,
+    _operation_source_text,
 )
-from .semantic_operation_registrations import TypedRegistrationError, discover_typed_registrations
+from .semantic_operation_python import (
+    _function_for_entrypoint as _function_for_entrypoint,
+)
+from .semantic_operation_registrations import (
+    TypedRegistrationError as TypedRegistrationError,
+)
+from .semantic_operation_registrations import (
+    discover_typed_registrations as discover_typed_registrations,
+)
 from .semantic_operation_typescript import (
     TypeScriptOperationPopulationError,
     discover_typescript_population,
 )
 from .semantic_ownership_registry import Registry, load_registry
-from .semantic_yaml import SemanticYAMLError, load_unique_mapping
+from .semantic_yaml import SemanticYAMLError, load_unique_mapping, load_unique_mapping_text
 
 _legacy_generated_projections = legacy_generated_projections
 _validate_explicit_provenance = validate_explicit_provenance
@@ -109,20 +122,38 @@ class RepresentationProvenance:
     exception_count: int
 
 
-def _load_yaml(path: Path) -> dict[str, Any]:
-    if not path.is_file() or path.is_symlink():
+def _load_yaml(path: Path, *, expected_sha256: str | None = None, source_bytes: bytes | None = None) -> dict[str, Any]:
+    if expected_sha256 is not None and (
+        type(expected_sha256) is not str or len(expected_sha256) != 64
+        or any(value not in "0123456789abcdef" for value in expected_sha256)
+    ):
+        raise SemanticAuthorityError("protected registry digest is malformed")
+    if source_bytes is not None and (type(source_bytes) is not bytes or expected_sha256 is None):
+        raise SemanticAuthorityError("protected registry source bytes require bytes and an independent digest")
+    if source_bytes is None and (not path.is_file() or path.is_symlink()):
         raise SemanticAuthorityError(f"required semantic contract must be a regular file: {path}")
     try:
-        payload = load_unique_mapping(path)
-    except SemanticYAMLError as exc:
+        if expected_sha256 is None:
+            payload = load_unique_mapping(path)
+        else:
+            raw = path.read_bytes() if source_bytes is None else source_bytes
+            if sha256_bytes(raw) != expected_sha256:
+                raise SemanticAuthorityError("semantic registry differs from protected digest")
+            payload = load_unique_mapping_text(raw.decode("utf-8"))
+    except (OSError, UnicodeError, SemanticYAMLError) as exc:
         raise SemanticAuthorityError(f"cannot load {path}: {exc}") from exc
     return payload
 
 
-def _schema(repo_root: Path, name: str, payload: dict[str, Any]) -> None:
+def _schema(
+    repo_root: Path, name: str, payload: dict[str, Any], *, consumer_owned: bool = False,
+) -> None:
     try:
-        schema = json.loads((repo_root / "schemas" / name).read_text(encoding="utf-8"))
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        schema_root = packaged_repo_root() / "schemas" if consumer_owned else repo_root / "schemas"
+        schema = json.loads((schema_root / name).read_text(encoding="utf-8"))
+        if consumer_owned:
+            Draft202012Validator.check_schema(schema)
+    except (OSError, UnicodeError, ValueError, SchemaError) as exc:
         raise SemanticAuthorityError(f"cannot load schemas/{name}: {exc}") from exc
     errors = sorted(
         Draft202012Validator(schema).iter_errors(payload),
@@ -148,9 +179,13 @@ def load_semantic_families(repo_root: Path) -> SemanticFamilyRegistry:
     )
 
 
-def load_application_operations(repo_root: Path) -> ApplicationOperationRegistry:
-    payload = _load_yaml(repo_root / OPERATIONS_PATH)
-    _schema(repo_root, "application-operations.schema.json", payload)
+def load_application_operations(
+    repo_root: Path, *, expected_sha256: str | None = None, source_bytes: bytes | None = None,
+) -> ApplicationOperationRegistry:
+    payload = _load_yaml(repo_root / OPERATIONS_PATH, expected_sha256=expected_sha256, source_bytes=source_bytes)
+    _schema(repo_root, "application-operations.schema.json", payload, consumer_owned=expected_sha256 is not None)
+    if expected_sha256 is not None:
+        _validate_operation_structure(payload)
     return ApplicationOperationRegistry(
         populations=tuple(payload["populations"]),
         operations=tuple(payload["operations"]),
@@ -346,13 +381,14 @@ def _validate_secondary_coverage(
         )
 
 
-def _python_mapping_population(repo_root: Path, population: dict[str, Any]) -> dict[str, str]:
-    source = _safe_path(repo_root, population["source"], context=f"population {population['id']} source")
+def _python_mapping_population(repo_root: Path, population: dict[str, Any], *, source_subject: dict[str, str] | None = None) -> dict[str, str]:
+    source = _safe_path(repo_root, population["source"], context=f"population {population['id']} source", must_exist=source_subject is None)
     try:
-        tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(population["source"]))
+        tree = ast.parse(_operation_source_text(repo_root, source, source_subject), filename=str(population["source"]))
     except (OSError, UnicodeError, SyntaxError) as exc:
         raise SemanticAuthorityError(f"population {population['id']} cannot parse source: {exc}") from exc
-    aliases = _module_aliases(repo_root, tree, source)
+    aliases = (_module_aliases(repo_root, tree, source) if source_subject is None else
+               _module_aliases(repo_root, tree, source, source_subject=source_subject))
     target_name = str(population["symbol"])
     found: list[ast.Dict] = []
     for node in tree.body:
@@ -381,9 +417,9 @@ def _python_mapping_population(repo_root: Path, population: dict[str, Any]) -> d
     return result
 
 
-def _python_decorator_population(repo_root: Path, population: dict[str, Any]) -> dict[str, str]:
-    source = _safe_path(repo_root, population["source"], context=f"population {population['id']} source")
-    tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(population["source"]))
+def _python_decorator_population(repo_root: Path, population: dict[str, Any], *, source_subject: dict[str, str] | None = None) -> dict[str, str]:
+    source = _safe_path(repo_root, population["source"], context=f"population {population['id']} source", must_exist=source_subject is None)
+    tree = ast.parse(_operation_source_text(repo_root, source, source_subject), filename=str(population["source"]))
     allowed = set(population.get("decorators", []))
     found: dict[str, str] = {}
     for node in tree.body:
@@ -402,9 +438,9 @@ def _python_decorator_population(repo_root: Path, population: dict[str, Any]) ->
     return found
 
 
-def _python_exports_population(repo_root: Path, population: dict[str, Any]) -> dict[str, str]:
-    source = _safe_path(repo_root, population["source"], context=f"population {population['id']} source")
-    tree = ast.parse(source.read_text(encoding="utf-8"), filename=str(population["source"]))
+def _python_exports_population(repo_root: Path, population: dict[str, Any], *, source_subject: dict[str, str] | None = None) -> dict[str, str]:
+    source = _safe_path(repo_root, population["source"], context=f"population {population['id']} source", must_exist=source_subject is None)
+    tree = ast.parse(_operation_source_text(repo_root, source, source_subject), filename=str(population["source"]))
     explicit: list[str] | None = None
     definitions: list[str] = []
     for node in tree.body:
@@ -429,10 +465,14 @@ def _python_exports_population(repo_root: Path, population: dict[str, Any]) -> d
     return {name: f"{population['source']}::{name}" for name in names}
 
 
-def _yaml_population(repo_root: Path, population: dict[str, Any]) -> dict[str, str]:
-    value: Any = _load_yaml(
-        _safe_path(repo_root, population["source"], context=f"population {population['id']} source")
-    )
+def _yaml_population(repo_root: Path, population: dict[str, Any], *, source_subject: dict[str, str] | None = None) -> dict[str, str]:
+    source = _safe_path(repo_root, population["source"], context=f"population {population['id']} source", must_exist=source_subject is None)
+    if source_subject is None:
+        value: Any = _load_yaml(source)
+    else:
+        from .semantic_source_paths import committed_regular_blob_capture
+        identity, raw = committed_regular_blob_capture(repo_root, path=population["source"], **source_subject)
+        value = _load_yaml(source, expected_sha256=identity["sha256"], source_bytes=raw)
     for component in population.get("catalog_path", []):
         if not isinstance(value, dict) or component not in value:
             raise SemanticAuthorityError(f"population {population['id']} catalog path is unresolved")
@@ -458,17 +498,24 @@ def _typescript_population(repo_root: Path, population: dict[str, Any], inventor
         raise SemanticAuthorityError(str(exc)) from exc
 
 
-def _discover_population(repo_root: Path, population: dict[str, Any], inventory: dict[str, Any] | None = None) -> dict[str, str]:
+def _discover_population(repo_root: Path, population: dict[str, Any], inventory: dict[str, Any] | None = None, *, source_subject: dict[str, str] | None = None) -> dict[str, str]:
+    if source_subject is not None and population["adapter"] in {"typescript_exports", "python_typed_registrations"}:
+        raise SemanticAuthorityError("committed adapter prerequisite is unsupported")
     if population["adapter"] == "typescript_exports":
         return _typescript_population(repo_root, population, inventory)
-    adapters: dict[str, Callable[[Path, dict[str, object]], dict[str, str]]] = {
+    adapters: dict[str, Callable[..., dict[str, str]]] = {
         "python_mapping": _python_mapping_population,
         "python_decorators": _python_decorator_population,
         "python_module_exports": _python_exports_population,
         "canonical_yaml_catalog": _yaml_population,
         "typescript_exports": _typescript_population,
     }
-    return adapters[str(population["adapter"])](repo_root, population)
+    if source_subject is None:
+        return adapters[str(population["adapter"])](repo_root, population)
+    try:
+        return adapters[str(population["adapter"])](repo_root, population, source_subject=source_subject)
+    except (OSError, UnicodeError, SyntaxError, ValueError, TypeError, KeyError) as exc:
+        raise SemanticAuthorityError(f"committed operation population prerequisite is invalid: {exc}") from exc
 
 
 def _validate_operation_structure(
@@ -496,113 +543,6 @@ def _validate_operation_structure(
     return population_ids
 
 
-def _validate_operations(
-    repo_root: Path, payload: dict[str, Any], inventory: dict[str, Any],
-    *, unresolved_dynamic_policy: str = "fail_closed",
-) -> list[dict[str, Any]]:
-    _schema(repo_root, "application-operations.schema.json", payload)
-    populations = payload["populations"]
-    _validate_operation_structure(payload)
-    # Specialize actual lexical handlers only for the explicit closed adapter.
-    # Copy the inventory: the caller never receives a fabricated cached graph.
-    inventory = {**inventory, "functions": list(inventory.get("functions", []))}
-    discovered = {}
-    typed_bindings = {}
-    for row in populations:
-        if row["adapter"] == "python_typed_registrations":
-            try:
-                entries, bound = discover_typed_registrations(repo_root, row, inventory)
-            except TypedRegistrationError as exc:
-                raise SemanticAuthorityError(str(exc)) from exc
-            discovered[str(row["id"])] = entries
-            inventory["functions"].extend(bound)
-            typed_bindings.update({item["symbol"]: item["registration_binding"] for item in bound})
-        else:
-            discovered[str(row["id"])] = (
-                _discover_population(repo_root, row, inventory)
-                if row["adapter"] == "typescript_exports"
-                else _discover_population(repo_root, row)
-            )
-    origin_cache: dict[tuple[int, str, tuple[tuple[str, str], ...]], dict[str, Any]] = {}
-    classified: dict[tuple[str, str], str] = {}
-    functions = {str(row["symbol"]): row for row in inventory.get("functions", [])}
-    observations: list[dict[str, Any]] = []
-    operation_failures: list[str] = []
-    observation_keys: dict[str, set[str]] = {}
-    for operation in payload["operations"]:
-        population_id = str(operation["population"])
-        key = str(operation["population_key"])
-        slot = (population_id, key)
-        if slot in classified:
-            raise SemanticAuthorityError(
-                f"public operation {population_id}:{key} is multiply classified by {classified[slot]} and {operation['id']}"
-            )
-        classified[slot] = str(operation["id"])
-        actual_symbol = discovered[population_id].get(key)
-        if actual_symbol is None:
-            raise SemanticAuthorityError(f"operation {operation['id']} is stale; {population_id}:{key} is not discovered")
-        if operation["entrypoints"] != [actual_symbol]:
-            raise SemanticAuthorityError(
-                f"operation {operation['id']} entrypoints must exactly match discovered {actual_symbol}"
-            )
-        kind = str(operation["semantic_kind"])
-        binding = typed_bindings.get(actual_symbol)
-        if binding is not None:
-            query = binding["dispatch"] == "ask"
-            if (kind != ("query" if query else "command")
-                    or bool(operation["authoritative_read"]) != query
-                    or bool(operation["authoritative_mutation"]) == query):
-                raise SemanticAuthorityError(
-                    f"operation {operation['id']} classification contradicts actual typed dispatch"
-                )
-        mutates = bool(operation["authoritative_mutation"])
-        confers = bool(operation["authority_conferral"])
-        if kind in READ_ONLY_KINDS and (mutates or confers):
-            raise SemanticAuthorityError(f"{kind} operation {operation['id']} cannot mutate or confer authority")
-        if kind == "projection" and not operation["produces_projection"]:
-            raise SemanticAuthorityError(f"projection operation {operation['id']} must construct a read model")
-        if kind not in MUTATING_KINDS and (operation["allowed_mutation_ports"] or operation["allowed_authority_ports"]):
-            raise SemanticAuthorityError(f"non-mutating operation {operation['id']} cannot declare mutation or authority ports")
-        if mutates and not operation["allowed_mutation_ports"]:
-            raise SemanticAuthorityError(f"mutating operation {operation['id']} requires a declared mutation port")
-        if confers and not operation["allowed_authority_ports"]:
-            raise SemanticAuthorityError(f"authority operation {operation['id']} requires a declared authority port")
-        if operation["model_callable"] and confers:
-            raise SemanticAuthorityError(f"model-callable operation {operation['id']} cannot confer authority")
-        function = _function_for_entrypoint(repo_root, actual_symbol, functions)
-        if function is None:
-            raise SemanticAuthorityError(
-                f"operation {operation['id']} entrypoint is absent from the shared source inventory"
-            )
-        try:
-            write_count, authority_count = validate_operation_effects(
-                operation, str(function["symbol"]), inventory,
-                unresolved_dynamic_policy=unresolved_dynamic_policy, _origin_cache=origin_cache, experimental_protocols=False, _observation_keys=observation_keys,
-                source_modules=tuple(str(row["source"]) for row in populations if row["id"] == population_id),
-            )
-        except SemanticOperationEffectError as exc:
-            operation_failures.append(str(exc))
-            continue
-        observations.append({
-            "operation": operation["id"], "kind": kind, "entrypoint": actual_symbol,
-            "write_effect_count": write_count, "authority_effect_count": authority_count,
-            "execution_qualified": False, "effect_contract": "published-explicit-effects-v1",
-        })
-    missing = sorted(
-        f"{population_id}:{key}"
-        for population_id, entries in discovered.items()
-        for key in entries
-        if (population_id, key) not in classified
-    )
-    if missing:
-        raise SemanticAuthorityError("unclassified public application operations: " + ", ".join(missing))
-    if operation_failures:
-        omitted = max(0, len(operation_failures) - 32)
-        suffix = f"; {omitted} additional failing operations omitted" if omitted else ""
-        error = SemanticAuthorityError("; ".join(operation_failures[:32]) + suffix)
-        error.operation_failures = tuple(operation_failures)
-        raise error
-    return observations
 
 
 def collect_representation_provenance(

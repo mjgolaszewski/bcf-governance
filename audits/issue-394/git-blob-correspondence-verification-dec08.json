@@ -1,0 +1,106 @@
+{
+  "scope": "Git blob-format correspondence through existing admitted binary stdin; preserve SHA256 content evidence and exact-byte/mode admission",
+  "prior_subject": "8b1c982f59db00baf116d3df5517e776e765b677",
+  "contract_commit": "d373c7c13c4059009aa6c6e25941137b51186959",
+  "prior_full_CI": {
+    "positive_tests": 4165,
+    "positive_failures": 0,
+    "positive_errors": 0,
+    "positive_skipped": 0,
+    "terminal": "failed security-vulnerability-scan after4475.665541607887 seconds",
+    "failure_bundle_identity": "ad089cb82e07f49a62e1535ee85794f91060fab5d4ef39dcfea82336ff158c36",
+    "diagnostic_only": true,
+    "proof_reuse_allowed": false,
+    "retained_files_hash_verified": true
+  },
+  "exact_prior_scanner_findings": [
+    {
+      "file": "pack/template-repo/scripts/_bcf_runtime/semantic_ownership_inventory.py",
+      "line": 263,
+      "test_id": "B324",
+      "severity": "HIGH"
+    },
+    {
+      "file": "pack/template-repo/scripts/_bcf_runtime/semantic_source_paths.py",
+      "line": 190,
+      "test_id": "B324",
+      "severity": "HIGH"
+    },
+    {
+      "file": "tooling/semantic_ownership_inventory.py",
+      "line": 263,
+      "test_id": "B324",
+      "severity": "HIGH"
+    },
+    {
+      "file": "tooling/semantic_source_paths.py",
+      "line": 190,
+      "test_id": "B324",
+      "severity": "HIGH"
+    }
+  ],
+  "contract_red": {
+    "tests": 20,
+    "failures": 20,
+    "errors": 0,
+    "limit": "Absent helper API or unsupported input keyword; not an unsafe-acceptance counterfactual"
+  },
+  "initial_attempts": {
+    "large_input": "pytest byte parameter ID polluted PYTEST_CURRENT_TEST beyond ARG_MAX; bounded IDs repaired fixture; 3 cases passed before that fixture failed",
+    "next": "98 affected tests passed then new unused test import failed lint; import removed"
+  },
+  "implementation": [
+    "Share narrow read-only hash-object --stdin primitive between committed blob capture and exact inventory",
+    "Only explicit exact bytes admitted to that input route; write/filter/path/other command modes refuse",
+    "Require successful native query and one exact lowercase40-hex OID plus newline",
+    "Preserve independent SHA256 content fingerprints, equality to expected tree OID and executable-mode check before AST parsing; inventory prerequisite failure is typed"
+  ],
+  "qualification": {
+    "affected": {
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": "PASS",
+    "strict_types": "PASS two canonical modules",
+    "source_bandit": "PASS both changed canonical source modules; generated mirrors pending canonical projection",
+    "actual_filter_counterfactual": "path-qualified Git query executes controlled clean filter; qualified stdin-only query does not execute it and leaves all repository bytes unchanged",
+    "binary_stdin": "empty, ordinary, binary and2MiB captured bytes; existing actual native supervisor request-family controls also pass"
+  },
+  "source_sha256": {
+    "bcf_governance/tooling/semantic_source_paths.py": "441e28edea9517014a53805c63de5a8309798973758adab317b44cf0ba243f1d",
+    "bcf_governance/tooling/semantic_ownership_inventory.py": "14ecce460d00a650bd97e78d63c8af9c48f68bc03419ddab8b1e1db5bbf87503",
+    "tests/test_git_blob_correspondence.py": "8b3bb273f346c89850768ed3c6c114d1d2f6d06b214bb2e2ee896e64504fb347"
+  },
+  "raw_sha256": {
+    "audits/issue-394/raw/git-blob-correspondence-dec08/full-canonical-result.json.gz": "26eb937056bc200208106377a7efeff3133c35b403f83d4364c3d068e1ad8611",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/full-canonical.stderr.gz": "95367bcf529139951ea988a13c6c4d3d2bc63992c2d75585277a9e224eb08909",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/full-terminal.json.gz": "127c1976b50cf624bbb129276d7bb5564a42dd7e2d2cb02e135b52137e67005e",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/full-execution-state-retirement.json.gz": "43fcb6cdbbb354171dc5a8ce1a5f70f49885e8d438692ba512285d67c0e80aa0",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/initial-results.json.gz": "052729a449cb306a496236b4b1a43a0789a846bdf159e318e827f84c98faa566",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/initial-red.xml.gz": "586a7b440877e6a7f07e079a7f8de07370962b7a81f1dff96d7a4654c407aaa6",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/initial-contract-red.stdout.gz": "bcd90cd62b83aa31f59633358fe53672ad7dc7c917c71c569c7d86d8820ae07b",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/initial-affected-green.stdout.gz": "22ef1accd50c2cf268a1d8e715f0b40e410648c5e21021a47476a1f7b58617d7",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/fixture-results.json.gz": "9b7fa5989d0df765f5db51228b7966bba7d04d2afeea1b73ac493f2e9db899ce",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/fixture-green.xml.gz": "c45fad905dcd6a782aed4d4bcba1355a858ed44f617bdeb361e08a9123f45847",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/fixture-lint.stdout.gz": "4b1c3a5fc14bdfc929c58af0a2eb27a1031cd645ec40798c13ad2e1af6c1c757",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/final-results.json.gz": "b4ca044235f0f6d82706352a4a0da0a7977505f929f303b939495e29a4d50855",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/final-green.xml.gz": "6d6565ab20cdefb13bc9a9aa5e1bfc124f3833f822c625a187a0267cba515125",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/final-affected-green.stdout.gz": "0aeacd13c5c772ee653757ba46dcd8b8a0b91ec64e161b50503ad9afb1eca4ca",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/final-prior-findings.json.gz": "1669659bb772dcc956e97ec3bea91fc5ffce01ef6ea8b4739cb751bce5557dc0",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/final-exact-prior-bandit.stdout.gz": "76a1606b196bc88a73fc24b67ebf230d5cc30f5f2a8f0f89c9a7855ea265aca2",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/final-lint.stdout.gz": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/final-strict-types.stdout.gz": "5353cbac1ea88ffacb5152e4a4937d8dc6772cddeba348fb785c4a681308a0ab",
+    "audits/issue-394/raw/git-blob-correspondence-dec08/final-source-bandit.stdout.gz": "4cd1dab56f533fa60e4ad8885b9a649f5a6eefc9ed43c5e213b79744ab8c1326"
+  },
+  "limits": [
+    "Git OID correspondence is not a modern collision-resistant content digest or authenticated source provenance",
+    "No Git SHA1DC implementation qualification or collision-refusal witness claimed",
+    "Protected source collection, runtime/native/model/namespace/frame qualification remain absent",
+    "New subprocess cost on optional exact-source population is not a qualified production performance result",
+    "Full candidate CI, generated mirrors, installed qualification and protected integration remain pending"
+  ],
+  "scanner_policy_unchanged": true,
+  "authority": false
+}

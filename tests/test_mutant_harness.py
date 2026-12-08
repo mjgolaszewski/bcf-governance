@@ -9,7 +9,6 @@ import tempfile
 from dataclasses import replace
 from pathlib import Path
 
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 HARNESS = REPO_ROOT / ".github/scripts/run_validator_mutants.py"
 
@@ -49,6 +48,10 @@ def test_every_mutant_targets_exactly_one_canonical_semantic_owner() -> None:
     assert harness["validate_mutant_targets"]() == len(
         (*harness["MUTANTS"], *harness["TRUTH_MUTANTS"])
     )
+
+    mutant = next(value for value in harness["MUTANTS"]
+                  if value.mutant_id == "application-operation-completeness")
+    assert mutant.target_path == "scripts/semantic_authority_operations.py"
 
 
 def test_isolated_validator_mutant_projects_runtime_version_owner() -> None:
