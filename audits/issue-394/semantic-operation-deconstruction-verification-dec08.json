@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "subject": "f8694fa1dba70081241b2b08a9d2e0a6d46b5e5f",
+  "scope": "Responsibility extraction only; no registry/source binding or runtime behavior added",
+  "baseline_subject": "b34f78b1dba9f11dd595677f24a1f43b1bcdcce0",
+  "baseline": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "extracted": {
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "architecture": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "normalized_function_ast_equivalence": {
+    "old_subject": "9db1e350477a0d7ed5e673bfb4ca5d3ebff9d904",
+    "method": "Normalize only relocated contracts global references and remove explicit lazy contracts binding; whole function AST including signature/defaults/body identical",
+    "equivalent": true,
+    "authority": false
+  },
+  "module_sha256": {
+    "bcf_governance/tooling/semantic_authority_contracts.py": "318e227016da95926cfb0bd7547e97d7b71b81bf7f774218b1e7d8538aaebe46",
+    "bcf_governance/tooling/semantic_authority_operations.py": "3d9416512762bbd2d8148725ef1fa8480a06bfa8402288ca823a32e85d0352c8"
+  },
+  "tested_module_sha256": {
+    "bcf_governance/tooling/semantic_authority_contracts.py": "318e227016da95926cfb0bd7547e97d7b71b81bf7f774218b1e7d8538aaebe46",
+    "bcf_governance/tooling/semantic_authority_operations.py": "c78ee143df9ade22fd08c8acd0b0348f794ae81e82a82b2e046f091c7bcb1abc"
+  },
+  "nonmaterial_posttest_normalization": "Removed one blank line at EOF to satisfy git diff --check; complete module AST identical before/after, no test rerun for whitespace bookkeeping",
+  "module_lines": {
+    "bcf_governance/tooling/semantic_authority_contracts.py": 696,
+    "bcf_governance/tooling/semantic_authority_operations.py": 116
+  },
+  "lint": "PASS after import ordering correction; initial I001 refusal retained",
+  "strict_typecheck": "2sourcefilesPASS",
+  "raw_evidence": {
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/baseline-baseline.xml.gz": {
+      "raw_sha256": "9b5c476d4eaa2ff5526c58629351e09fbe7aa2baa3d2989c8dfae62b3071e05f",
+      "raw_bytes": 1405,
+      "gzip_sha256": "cc56e1df36dc360121c36cf828533cc4b220517335b155b85a70f2df66a81908"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/baseline-baseline.stdout.gz": {
+      "raw_sha256": "82469cff4e1df5f2929bd2a6f5a9056a2e1a28f7c4cf9d7c208922ea0c54d799",
+      "raw_bytes": 98,
+      "gzip_sha256": "75cfa4e76820a4d62a2a25aec49539b649fb48065ccad001380030a006f928f5"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/baseline-results.json.gz": {
+      "raw_sha256": "17890227186a8593396b8142bfbe0f65544277cd4397f201fc5565ffa5399425",
+      "raw_bytes": 795,
+      "gzip_sha256": "fb92f5a15c752a4ea4fa2ecf7dda3ab3d28bb6836d2e80979813631e9aac3442"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/baseline-lint.stdout.gz": {
+      "raw_sha256": "9c068cf53c2039982004726248f344a5a7e7610485b57943b03762d9196cd9b3",
+      "raw_bytes": 2197,
+      "gzip_sha256": "4aa332a5e9c75a6a445d63910023c8e51f6e3eff0c3aef137c8def34571c929f"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/extracted-green.xml.gz": {
+      "raw_sha256": "ffe582b21463268b95225753d0312d8f08383c880204b89d8a866af71df601ce",
+      "raw_bytes": 1549,
+      "gzip_sha256": "348c569f4516ba82080a1da5c4d95f5168d8a0b009287aa6d99052e39ba1a58d"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/extracted-extracted-green.stdout.gz": {
+      "raw_sha256": "63d7a2372c998e5eece86a21ba5445a6882758fc30f56b0cfbe09136c18f82d3",
+      "raw_bytes": 98,
+      "gzip_sha256": "f2fae0dd03ac8e0a49ba1095afc4b75815b8665f90310a4e20012650088e66b0"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/extracted-architecture.xml.gz": {
+      "raw_sha256": "14db127e14d56064e91d34daa5bfcf2babee75d70812dfdff3f3a5b6dc751b6e",
+      "raw_bytes": 1036,
+      "gzip_sha256": "357b8a3a3395233a7b1a12be6b5c453f0f416528a796eea48850011e1194faca"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/extracted-results.json.gz": {
+      "raw_sha256": "68cb09aba47ab47e349632aca4662648824eba478d10aa80b28af7eb392c5618",
+      "raw_bytes": 366,
+      "gzip_sha256": "73cc0a0baa630e7d51c19048b03ff5c3cbb42538a5a35a8b2787565516fd6b7f"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/extracted-lint.stdout.gz": {
+      "raw_sha256": "aac3a0503d8b95052cc85fb9f1717dc82b74aa55853a5aa9749b41e30275d472",
+      "raw_bytes": 38,
+      "gzip_sha256": "ccb76413606c8f301d68c9f8982efabd190de2c6928c4d01387e979788566341"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/extracted-typecheck.stdout.gz": {
+      "raw_sha256": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8",
+      "raw_bytes": 43,
+      "gzip_sha256": "5353cbac1ea88ffacb5152e4a4937d8dc6772cddeba348fb785c4a681308a0ab"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/extracted-ast-equivalence.json.gz": {
+      "raw_sha256": "3795f81a94b2f7e5ce1169c034dd20129b7ea33d42ca49824a19e02c387a9eb4",
+      "raw_bytes": 283,
+      "gzip_sha256": "f76310f4259dde10eecc838a3bcc69578933af3f7c121201d8699e5ca79fc05a"
+    },
+    "audits/issue-394/raw/semantic-operation-deconstruction-dec08/extracted-qualified-source.json.gz": {
+      "raw_sha256": "b94e9724effb258ba88fdedc5847691f2ae542399ef6f7c5f804e1a6ff90626d",
+      "raw_bytes": 522,
+      "gzip_sha256": "cd866792fe026921f8124ad815f43a7c27278ed0dbf99e0c714b320185b97062"
+    }
+  },
+  "limits": [
+    "Maintained signature, fail_closed default, shared exceptions and late contracts helper bindings preserved",
+    "Baseline and extracted fixture results are component qualification; full canonical/generated/installed checks pending",
+    "No runtime/native/model/phase/release authority;0of82wholeIssue394requirementsclosed"
+  ],
+  "integrated_support": {
+    "candidate": "900bc65430b9331e9918c24150ce354d337fb23c",
+    "merge": "7ba31fa8641b7a156a58aeb46f1b02ce495cd333",
+    "tree": "134166790e60b5f0cda7f83104dab30301486c2a",
+    "pr": 452,
+    "provider_run": 48023834720,
+    "provider_result": "success",
+    "merged_at": "2026-12-08T09:41:14Z",
+    "original_postpush_returncode": 1,
+    "postpush_failed_predicate": "unspecified/unproven; existing exact continuation completed without native or provider rerun"
+  }
+}
