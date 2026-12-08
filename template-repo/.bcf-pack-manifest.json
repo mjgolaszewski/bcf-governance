@@ -1909,7 +1909,7 @@
     },
     "scripts/_bcf_runtime/semantic_authority_contracts.py": {
       "operation": "copy",
-      "sha256": "e2f17fe820c26940f484ed5e2abbae53f63fa2e05c54a0faefb8bfa401eba1d2"
+      "sha256": "cc2536021df0f2e12ed43faff2372e4c98ca2082e5239aabca0bca8c5d93ec1e"
     },
     "scripts/_bcf_runtime/semantic_authority_migrations.py": {
       "operation": "copy",

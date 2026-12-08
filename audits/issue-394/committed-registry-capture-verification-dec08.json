@@ -1,0 +1,61 @@
+{
+  "scope": "Single committed application registry observation through existing capture/loader; not factory/native activation",
+  "contract_commit": "fff07d092d9569c451f937ab09ec64b5b2371ace",
+  "base_subject": "0512e2b6bef04cc26de3a0fdb67788e79f87fe83",
+  "contract_red": {
+    "tests": 18,
+    "failed": 17,
+    "passed": 1,
+    "errors": 0,
+    "limit": "Missing wrapper API, not unsafe acceptance; default loader case passed"
+  },
+  "implementation": [
+    "Reuse one committed_regular_blob_capture for fixed application registry path",
+    "Validate selected subject/path and nonauthoritative observation shape",
+    "Pass same captured bytes/digest into existing consumer-owned-schema loader",
+    "Preserve ApplicationOperationRegistry tuple/dictionary/raw shapes and existing default calls"
+  ],
+  "qualification": {
+    "affected": {
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": "PASS",
+    "typecheck": "PASS canonical contracts owner",
+    "source_bandit": "PASS",
+    "production_module_lines": 767,
+    "limit": 800,
+    "test_format": "Seven test-only one-line conditionals failed E701; formatter produced exact AST equivalence, preserving132 actual passes; no bookkeeping rerun",
+    "tested_preformat_sha256": "b32b6da9c3f7b0f3f60ab4f227f631ef8db3b88b081b72c99bc43ee2e9ba4e18",
+    "qualified_sha256": {
+      "bcf_governance/tooling/semantic_authority_contracts.py": "cc2536021df0f2e12ed43faff2372e4c98ca2082e5239aabca0bca8c5d93ec1e",
+      "tests/test_committed_registry_capture.py": "8fb5ed9a89c9937043a9dbf0fa082c7f31c9881486cf16d37ed33e92cd9d3527"
+    }
+  },
+  "raw_sha256": {
+    "audits/issue-394/raw/committed-registry-capture-dec08/contract-red-result.json.gz": "a3d6561656657963d14e70dce86e4a71f016cd584991c35ae49786857b817a1e",
+    "audits/issue-394/raw/committed-registry-capture-dec08/contract-red.xml.gz": "a17bbd936a9fb9e4599e90d49e6fa60e31dc1562a5de6db33c2c4fe857a4b0ce",
+    "audits/issue-394/raw/committed-registry-capture-dec08/contract-red.stdout.gz": "ce5e826af70006436d15fbc7bdd3b4aca8d6d22e3b22a8917d34ffc22c789772",
+    "audits/issue-394/raw/committed-registry-capture-dec08/implemented-results.json.gz": "29110e72cd2a766e1680dbaea7a669fe88400807799d3b16417993c756c69630",
+    "audits/issue-394/raw/committed-registry-capture-dec08/implemented-green.xml.gz": "7dbf51a02b40082561312e3e88728fd2c4870f782fb283d1863c248f1a2aee75",
+    "audits/issue-394/raw/committed-registry-capture-dec08/implemented-affected-green.stdout.gz": "f527a268aa86ba75cc1ca46862a5f4423a198088d31c6b0a5b5de35029605048",
+    "audits/issue-394/raw/committed-registry-capture-dec08/implemented-lint.stdout.gz": "981a55bda0f65336bc9a4fe34d3b0183d1a26ecb39650565587ac9418fcd304b",
+    "audits/issue-394/raw/committed-registry-capture-dec08/qualified-results.json.gz": "6bef1c3454f344f569b666fbe38664fa0b29efa486f597caa481fb72f36a6c38",
+    "audits/issue-394/raw/committed-registry-capture-dec08/qualified-qualified-source.json.gz": "f92c3ac6fc478367c27aeaf9342aa5f5057bbf73f9dfb3350bf57aa295b35b19",
+    "audits/issue-394/raw/committed-registry-capture-dec08/qualified-test-format.stdout.gz": "8d0525b20a8061b8cfed186f3e9acc067824d7316cd6cf3e3fe158909cda1bc3",
+    "audits/issue-394/raw/committed-registry-capture-dec08/qualified-lint.stdout.gz": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd",
+    "audits/issue-394/raw/committed-registry-capture-dec08/qualified-types.stdout.gz": "987ddaa05b107a11d3e3fac2b196c9dddbc00c77007709349eff3ed4ce332668",
+    "audits/issue-394/raw/committed-registry-capture-dec08/qualified-source-bandit.stdout.gz": "00aa40f77cfbe9f2d4edb8715a336bcb0e37a4fcc8a64dcafa6aa46d9bcf3f8d"
+  },
+  "limits": [
+    "Caller must authenticate roots, source selection, actor and producer custody",
+    "Captured registry dictionaries remain mutable observations, not a trusted runtime token",
+    "No effect_ports manufactured from counts; strict factory/source/model integration still pending",
+    "No native/model/namespace/frame approval, policy1.0 change or whole requirement credit",
+    "Canonical projections/full candidate CI/fresh installed qualification and protected integration pending for this new subject",
+    "Prior0512 local/installed/provider evidence remains tied to0512 only"
+  ],
+  "authority": false
+}
