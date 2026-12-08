@@ -55,6 +55,27 @@ def typed_mutation_value(mutation: dict[str, Any]) -> Any:
         raise YAMLMutationPathError("typed mutation value_base64 is invalid") from exc
 
 
+def prepare_text_mutation(source: str, mutation: dict[str, Any]) -> str:
+    """Prepare an effective first-occurrence text change without writing source."""
+
+    search = mutation.get("search")
+    replacement = mutation.get("replace")
+    encoded = mutation.get("replace_base64")
+    if not isinstance(search, str) or not search or search not in source:
+        raise YAMLMutationPathError("text mutation target is absent or stale")
+    if isinstance(encoded, str):
+        try:
+            replacement = base64.b64decode(encoded, validate=True).decode("utf-8")
+        except (ValueError, UnicodeDecodeError) as exc:
+            raise YAMLMutationPathError("text mutation replace_base64 is invalid") from exc
+    if not isinstance(replacement, str):
+        raise YAMLMutationPathError("text mutation replacement is absent")
+    result = source.replace(search, replacement, 1)
+    if result == source:
+        raise YAMLMutationPathError("text mutation leaves source unchanged")
+    return result
+
+
 @dataclass(frozen=True)
 class YAMLMutationTarget:
     container: dict[str, Any] | list[Any]
