@@ -1,6 +1,6 @@
 schema_version: '1.0'
 authority: false
-status: authored_not_executed_not_qualified
+status: scoped_evidence_recorded_full_qualification_pending
 scope: Current policy expiry for historical receipts and exact local proof cache admission
 invariant: Current required freshness cannot be waived by omitting a limit from old receipt bytes; cached proof is acceleration only and cannot bypass use-time validation.
 domain_owner: evidence applicability and local prospective proof custody
@@ -33,3 +33,5 @@ controls:
   - Policy tightening after restoration is caught by independent use-time validation.
 test_scope: Other receipt qualification checks are isolated in truth controls; actual current policy, receipt consumer, cache store/restore and wall clock remain in use. These tests confer no full receipt qualification.
 terminal_consequence: Recompute on cache miss; no waived gates, proof fabrication, runtime qualification or whole Issue394 closure.
+
+evidence_report: audits/issue-394/proof-reuse-and-provider-verification-dec08.json

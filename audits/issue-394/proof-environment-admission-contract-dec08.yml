@@ -42,3 +42,5 @@ remaining_design_choices:
   - Exact bounded JSON parser and trusted worker packaging route must reuse existing owners without private lease inspection.
   - Legacy schema admission may preserve historical reads while new eligible identities require the measured binding.
 execution: pending root serial executor; no test or production execution by author
+
+evidence_report: audits/issue-394/proof-reuse-and-provider-verification-dec08.json

@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "subject": "c8e7e258d63de39fd9e4de60207c2b3a440926aa",
+  "scope": "maintained evidence reuse admission and provider environment test fixture",
+  "contract_red": {
+    "tests": 21,
+    "failures": 17,
+    "errors": 0,
+    "skipped": 0
+  },
+  "first_implementation": {
+    "subject": "473fbb6be262b254d8ac6275926fcdea50d1ee4d",
+    "tests": 23,
+    "failures": 6,
+    "root_cause": "parent ordered dependency URIs instead of canonical distribution names"
+  },
+  "edge_repair": {
+    "subject": "68e6b826a6000cece1673686e1314883ff11324b",
+    "tests": 29,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "provider_fixture": {
+    "subject": "3aaffe6ac703de6af4e800ed60d0aa5230567e00",
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "production_supervisor_unchanged": true,
+    "required_test_toolchain": "C99 compiler cc; missing tool fails, no skip"
+  },
+  "combined_affected": {
+    "subject": "c8e7e258d63de39fd9e4de60207c2b3a440926aa",
+    "initial_run": {
+      "tests": 143,
+      "passed": 142,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    "harness_failure": "outer original workspace fence already held the default lock before contention test could acquire first lease",
+    "completion_same_subject": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "authenticated_execution_namespace": true
+    },
+    "single_143_test_green_run": false,
+    "lint": "PASS",
+    "architecture_tests": 6,
+    "architecture": "PASS",
+    "mypy_source_modules": 7,
+    "mypy": "PASS"
+  },
+  "provider_failure": {
+    "run": 47998175387,
+    "pr": 452,
+    "head": "54ee14f1ea464cdd803847bec0ad3ff59dc627f5",
+    "artifact": 16142647090,
+    "artifact_sha256": "286497912065916c6cc5f4313d1b9f88ee861b76b46feefb2dcb2b4ff413b4f2",
+    "tests": [
+      "test_requested_executable_uses_child_path",
+      "test_explicit_child_environment_remains_exact[environment2]"
+    ],
+    "cause_first": "provider multicall env rejects requested-env executable name",
+    "cause_second": "byte mismatch observed; exact differing values deliberately not logged, attribution remains unproven",
+    "rca": "https://github.com/mjgolaszewski/bcf-governance/issues/394#issuecomment-7509119839"
+  },
+  "compatibility": [
+    "legacy proof manifests readable, never upgraded into measured identities",
+    "unknown selected closure disables acceleration and retains fresh qualification",
+    "expired cache misses before copying and immutable expired inputs remain retained",
+    "no invented freshness TTL; strictest current gate/claim/receipt requirement governs"
+  ],
+  "limits": [
+    "versions and declared dependency edges are observed, not package file bytes or continuous immutability",
+    "advisory observed_at binding and24h class activation OPEN",
+    "canonical normalization, full CI, installed and provider qualification pending",
+    "no protected controller activation, native runtime qualification, release custody or whole Issue394 closure"
+  ],
+  "whole_requirements_closed": 0,
+  "whole_requirements_total": 82,
+  "raw_inventory": [
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-admission-contract-20261208--red.xml.gz",
+      "source_stage": "proof-reuse-admission-contract-20261208",
+      "source_name": "red.xml",
+      "bytes": 24199,
+      "sha256": "70058c6ae84e1a0db6cb81b69b9663ce7639c62e9427015e2c5de1f25934a740",
+      "compressed_sha256": "e68024775d6ac558049a640cbfb593de210293fb3583472f6bc5de08905e4c50"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-admission-contract-20261208--red.stdout.gz",
+      "source_stage": "proof-reuse-admission-contract-20261208",
+      "source_name": "red.stdout",
+      "bytes": 19956,
+      "sha256": "1177415338b4ac1a8e8e7a5ad8f4aeb96b88c85e1bcc8e98f51b6f56f1865631",
+      "compressed_sha256": "62ec915291c814b5156a5ad3ea5a591a1e657a74aa9d032d168a25d3b241bf26"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-admission-contract-20261208--red-result.json.gz",
+      "source_stage": "proof-reuse-admission-contract-20261208",
+      "source_name": "red-result.json",
+      "bytes": 223,
+      "sha256": "2549c395729caa151324a819de928f9570f5b944f3d70cc9971d9f4a90c08de7",
+      "compressed_sha256": "9eaeaec45a751cb879acc1228c8ce941b5ac958136e5c0c7dee554097d77b28b"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-admission-contract-20261208--terminal.json.gz",
+      "source_stage": "proof-reuse-admission-contract-20261208",
+      "source_name": "terminal.json",
+      "bytes": 272,
+      "sha256": "076b0bf060ab6a089e7071890226bd01b865eb9a0f6e39347de82f3dec8c621c",
+      "compressed_sha256": "ca9da2b780663cbbd812f55fece1665ff91111eaed75f94a65c15f122c314aa6"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-admission-implementation-20261208--green.xml.gz",
+      "source_stage": "proof-reuse-admission-implementation-20261208",
+      "source_name": "green.xml",
+      "bytes": 105307,
+      "sha256": "8863ccfc89ca9c789ac01addcf0052b1e18d22a3b67b4956bdc15a52b80e9644",
+      "compressed_sha256": "a34647f1721867afd9dc59414b0220c5c6c785cec86eb71849ed375c709df503"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-admission-implementation-20261208--green.stdout.gz",
+      "source_stage": "proof-reuse-admission-implementation-20261208",
+      "source_name": "green.stdout",
+      "bytes": 101600,
+      "sha256": "0e1224de00be4f7e5c892ea2cbd70d09939ea948f8779ead22b58635977844ad",
+      "compressed_sha256": "dc77eca6dd00d3b1a5cbdb23faf542bfdce421316b87f7c8707381624df89609"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-admission-implementation-20261208--green-result.json.gz",
+      "source_stage": "proof-reuse-admission-implementation-20261208",
+      "source_name": "green-result.json",
+      "bytes": 223,
+      "sha256": "0f092e684fe53b884b4bd98a23bc8c210f2c03bef7c94f551e0a41950f214aff",
+      "compressed_sha256": "ccad1333d2b79ccfe369090d185bedaabe458f585c1457e71dcfbe09009c8a49"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-admission-implementation-20261208--terminal.json.gz",
+      "source_stage": "proof-reuse-admission-implementation-20261208",
+      "source_name": "terminal.json",
+      "bytes": 271,
+      "sha256": "b1e2ba756482fd60f94986a890bea984ee1b5c9e40d9a65966c5053e7910503f",
+      "compressed_sha256": "d3850b3bd5a95ccfb71f064e5982b24bb384bc0ffdd516c2d5caecb38ff9c092"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-edge-repair-20261208--green.xml.gz",
+      "source_stage": "proof-reuse-edge-repair-20261208",
+      "source_name": "green.xml",
+      "bytes": 4450,
+      "sha256": "0047d6b688ad21a9c9b22c9df5bd6b9b985baaa09f51c7f0c9f8845179ea25f1",
+      "compressed_sha256": "2672cf0cc3c32d91553a0263cc9a65765ba1f0a628f7439736c033dbfc9311d4"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-edge-repair-20261208--green.stdout.gz",
+      "source_stage": "proof-reuse-edge-repair-20261208",
+      "source_name": "green.stdout",
+      "bytes": 100,
+      "sha256": "2f372e1026fc288b72f178119461c7d322e3775fb0d462ecea1343860c5dedd4",
+      "compressed_sha256": "96c76a55fb9c70ed2ffd52ebe044a7cf07df0097828559ca39a85d33047eacaa"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-edge-repair-20261208--green-result.json.gz",
+      "source_stage": "proof-reuse-edge-repair-20261208",
+      "source_name": "green-result.json",
+      "bytes": 223,
+      "sha256": "3bb9cce4c284c6b38c23187711d2cd04dc07a8a747cb0b121f5ff702ef92908a",
+      "compressed_sha256": "7a55b2ad4ecb8d8aa0a0432717338aa170ad141e106abe532f53fc4551414a09"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/proof-reuse-edge-repair-20261208--terminal.json.gz",
+      "source_stage": "proof-reuse-edge-repair-20261208",
+      "source_name": "terminal.json",
+      "bytes": 271,
+      "sha256": "75230222a4e60a3a495f1a81436e904025a1c156480c3a1f3a3ff3b501b05a3b",
+      "compressed_sha256": "30e68d25af6639cc655d152198e6f53eabe27869cebb4ec470cfb041c70962f3"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/provider-environment-fixture-repair-20261208--green.xml.gz",
+      "source_stage": "provider-environment-fixture-repair-20261208",
+      "source_name": "green.xml",
+      "bytes": 2957,
+      "sha256": "bad078d7a206ce4a73dbf6344fe35507d70f1f79e076c4f33d0ec537a50d8674",
+      "compressed_sha256": "fe0a90c8d12cfc7b2b3d056c51720f0097fc554d5091382b52b1b59dcf485c21"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/provider-environment-fixture-repair-20261208--green.stdout.gz",
+      "source_stage": "provider-environment-fixture-repair-20261208",
+      "source_name": "green.stdout",
+      "bytes": 99,
+      "sha256": "a8028b5c12f8838fffc8dec8c877d6a627aea14ece1bfb023d17dd9f8ee4abd1",
+      "compressed_sha256": "b2fd3626782cb004a431ff4b1b5edb4d133da75a2be148f549421fa0c3e077c0"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/provider-environment-fixture-repair-20261208--green-result.json.gz",
+      "source_stage": "provider-environment-fixture-repair-20261208",
+      "source_name": "green-result.json",
+      "bytes": 222,
+      "sha256": "66bf22fc31d25a508b0ff4a76a859763461f7de92bbc63e9c79f31471b248782",
+      "compressed_sha256": "2f2b67b5c1cf85515da4dc2c7aab268c6cd0333e8f8cb70535971b5fb8496f81"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/provider-environment-fixture-repair-20261208--terminal.json.gz",
+      "source_stage": "provider-environment-fixture-repair-20261208",
+      "source_name": "terminal.json",
+      "bytes": 272,
+      "sha256": "603504ca963c85a0b443d3cc9a809fc33b3e1c47959166c2df08c2548fd659c7",
+      "compressed_sha256": "e8b6351eba5a0ab707f9a624d7eb041c50deec1e73a7e239b60a80202e34bf69"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-affected-qualification-20261208--green.xml.gz",
+      "source_stage": "reuse-and-provider-affected-qualification-20261208",
+      "source_name": "green.xml",
+      "bytes": 26769,
+      "sha256": "f1355e4fc30d6f07083bac4cd6ce626a6aa077ca60730eb20fc08e1acb197fcc",
+      "compressed_sha256": "4eff4975585e9c5a53e59fdb62fddc8c0f6ede29a5195369a915c5df5b04a5d6"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-affected-qualification-20261208--green.stdout.gz",
+      "source_stage": "reuse-and-provider-affected-qualification-20261208",
+      "source_name": "green.stdout",
+      "bytes": 7706,
+      "sha256": "1f74d71a05e7cab347c91d6d46bd249e0d907149e69c602eec5ec370bbbd4015",
+      "compressed_sha256": "0211bf72977e720ce7a6465ec672c88a55520df24ed5740c85be7183620d47c1"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-affected-qualification-20261208--results.json.gz",
+      "source_stage": "reuse-and-provider-affected-qualification-20261208",
+      "source_name": "results.json",
+      "bytes": 914,
+      "sha256": "85c218c7d7b18a6db5b1f7eae54b5f91e301ffe24f275adaec8b0b50b8abd793",
+      "compressed_sha256": "9a4d445b7491634350a2907b6f2a07ae8ea7a18f7e858f760bfbb8305ada8dcb"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-affected-qualification-20261208--terminal.json.gz",
+      "source_stage": "reuse-and-provider-affected-qualification-20261208",
+      "source_name": "terminal.json",
+      "bytes": 271,
+      "sha256": "04670909a7c5ba87916c97ae6523aac4c988d814371330191782bd19474118a0",
+      "compressed_sha256": "b4f096f797db11e4f67b9e5c34799362236458e93ea02ab88d9424eec516dfc7"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--green.xml.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "green.xml",
+      "bytes": 378,
+      "sha256": "2287ee4be2cf5e481f1e2ae4a66cd7ea9f060b8de644b913442db6678bf1ce38",
+      "compressed_sha256": "7912c51de8626cda9ac06b2d822fb8242ecebf52b27fce65c3642cf261e5df00"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--green.stdout.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "green.stdout",
+      "bytes": 98,
+      "sha256": "fa8e3e1f0a4b084326a7027307e5cc3a94f799f9733ea598c3b878fa3c70f37c",
+      "compressed_sha256": "49658630e20ff6d6178a029d3a8a4a67dd1eb783b29735a4f278bdd791ad179f"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--green-counts.json.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "green-counts.json",
+      "bytes": 65,
+      "sha256": "fccce31e95b37aa629905046e90f8fe1791cf0d17d75d852eef40d78e27ae9fd",
+      "compressed_sha256": "80f8f6c3639a798c45de35b95e6d1ea01369ed45ca7f7e230139be136af231e2"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--lint.stdout.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "lint.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "compressed_sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--architecture.xml.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "architecture.xml",
+      "bytes": 1036,
+      "sha256": "25303c07b107dd48cc97456081c6316d445785a849de7867a3d189ef1872472a",
+      "compressed_sha256": "48dd36ce45c55bba82d117d03e83320f93b287fc80679e17502df88de82b361c"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--architecture.stdout.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "architecture.stdout",
+      "bytes": 98,
+      "sha256": "4f624ec8cf2fa41dc8c555ca66d5a8889f865d26dc39b1435a2b301c92c4b8cb",
+      "compressed_sha256": "4e12a24dcc0d1539fee4e2678ad6038bdd8ad3672d8ad221524046056fac3aca"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--mypy.stdout.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "mypy.stdout",
+      "bytes": 43,
+      "sha256": "050c52a2b0c61e8b681ef5c485e0bc03340b8d55148e0acef27d744c8be42033",
+      "compressed_sha256": "6dc997fac1af7786af5162fa675e6b682b9cf09304761bf65c4241474f320594"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--results.json.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "results.json",
+      "bytes": 3012,
+      "sha256": "09f45d3c753f1c3fc7a1a1f989a3280ae60615786640c45e6e6353f8e822fca7",
+      "compressed_sha256": "dd75abf4cca5b1c92706be3c78abeb9cf9c48781cc3e2bf5b6daf550ee18d156"
+    },
+    {
+      "path": "audits/issue-394/proof-reuse-provider-dec08-raw/reuse-and-provider-qualification-completion-20261208--terminal.json.gz",
+      "source_stage": "reuse-and-provider-qualification-completion-20261208",
+      "source_name": "terminal.json",
+      "bytes": 272,
+      "sha256": "bc5b68aa88caa864ec9cb690268714cc1dabc82665fa6e8b486675304efadb63",
+      "compressed_sha256": "b232ad3ff6371c3793f5d2485c883338bd98444e92d6bd1f4f73b08fb325b6da"
+    }
+  ]
+}
