@@ -3,12 +3,62 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
 from bcf_governance.tooling import evidence_process_supervisor as owner
+
+
+@pytest.fixture(scope="module")
+def native_environment_reporter(tmp_path_factory):
+    """Report kernel-delivered bytes without utility dispatch or locale handling.
+
+    This Linux native test fixture requires the host C99 compiler `cc`; a missing
+    compiler fails qualification rather than skipping environment contracts.
+    """
+    directory = tmp_path_factory.mktemp("native-environment-reporter")
+    source = directory / "reporter.c"
+    executable = directory / "reporter"
+    source.write_text(r"""
+#include <errno.h>
+#include <stddef.h>
+#include <string.h>
+#include <unistd.h>
+extern char **environ;
+int main(void) {
+    for (char **entry = environ; *entry != NULL; ++entry) {
+        const char *cursor = *entry;
+        size_t remaining = strlen(cursor) + 1;
+        while (remaining != 0) {
+            ssize_t count = write(STDOUT_FILENO, cursor, remaining);
+            if (count < 0 && errno == EINTR) continue;
+            if (count <= 0) return 1;
+            cursor += count;
+            remaining -= (size_t)count;
+        }
+    }
+    return 0;
+}
+""", encoding="ascii")
+    compiler = shutil.which("cc")
+    assert compiler is not None, "native environment qualification requires C99 compiler cc"
+    subprocess.run([compiler, "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror",
+                    str(source), "-o", str(executable)],
+                   capture_output=True, check=True, timeout=30)
+    return executable
+
+
+def _assert_native_baseline(executable, environment):
+    result = subprocess.run([str(executable)], env=environment, capture_output=True,
+                            check=True, timeout=3)
+    observed = dict(item.split(b"=", 1) for item in result.stdout.split(b"\0") if item)
+    expected = {os.fsencode(key): os.fsencode(value) for key, value in environment.items()}
+    if observed != expected:
+        pytest.fail("native reporter baseline differs; values are not logged")
 
 
 @pytest.mark.skipif(sys.platform != 'linux', reason='existing owned supervisor Linux scope')
@@ -30,8 +80,9 @@ def test_requested_preload_initializes_only_requested_child(tmp_path):
 
 @pytest.mark.parametrize('environment', [{}, {'CUSTOM_VALUE': 'ordinary', 'LC_ALL': 'C'},
     {'UNICODE': 'café', 'SURROGATE': '\udcff', 'EMPTY': '', '': 'empty-name', 'X.Y': 'dot-name'}])
-def test_explicit_child_environment_remains_exact(tmp_path, environment):
-    result = owner.run_owned_command(['/usr/bin/env', '-0'], cwd=tmp_path, env=environment,
+def test_explicit_child_environment_remains_exact(tmp_path, environment, native_environment_reporter):
+    _assert_native_baseline(native_environment_reporter, environment)
+    result = owner.run_owned_command([str(native_environment_reporter)], cwd=tmp_path, env=environment,
                                      timeout_seconds=3, cleanup_seconds=2, text=False)
     assert result.returncode == 0
     observed = dict(item.split(b'=', 1) for item in result.stdout.split(b'\0') if item)
@@ -40,10 +91,10 @@ def test_explicit_child_environment_remains_exact(tmp_path, environment):
         pytest.fail('explicit requested child environment differs; values are not logged')
 
 
-def test_inherited_child_environment_is_preserved(tmp_path, monkeypatch):
+def test_inherited_child_environment_is_preserved(tmp_path, monkeypatch, native_environment_reporter):
     monkeypatch.setenv('BCF_ENVIRONMENT_PROBE', 'inherited')
     expected = {os.fsencode(key): os.fsencode(value) for key, value in os.environ.items()}
-    result = owner.run_owned_command(['/usr/bin/env', '-0'], cwd=tmp_path, env=None,
+    result = owner.run_owned_command([str(native_environment_reporter)], cwd=tmp_path, env=None,
                                      timeout_seconds=3, cleanup_seconds=2, text=False)
     assert result.returncode == 0
     observed = dict(item.split(b'=', 1) for item in result.stdout.split(b'\0') if item)
@@ -51,11 +102,12 @@ def test_inherited_child_environment_is_preserved(tmp_path, monkeypatch):
         pytest.fail('inherited requested child environment differs; values are not logged')
 
 
-def test_requested_executable_uses_child_path(tmp_path):
+def test_requested_executable_uses_child_path(tmp_path, native_environment_reporter):
     executable = tmp_path / 'requested-env'
-    executable.symlink_to('/usr/bin/env')
+    executable.symlink_to(native_environment_reporter)
     environment = {'PATH': str(tmp_path), 'CHILD_ONLY': 'preserved'}
-    result = owner.run_owned_command(['requested-env', '-0'], cwd=tmp_path, env=environment,
+    _assert_native_baseline(executable, environment)
+    result = owner.run_owned_command(['requested-env'], cwd=tmp_path, env=environment,
                                      timeout_seconds=3, cleanup_seconds=2, text=False)
     assert result.returncode == 0
     observed = dict(item.split(b'=', 1) for item in result.stdout.split(b'\0') if item)
@@ -155,9 +207,9 @@ def test_new_parent_requires_its_environment_readiness(tmp_path, monkeypatch, mo
     assert observed
 
 
-def test_large_valid_environment_uses_sealed_transport(tmp_path):
+def test_large_valid_environment_uses_sealed_transport(tmp_path, native_environment_reporter):
     environment = {'LARGE_' + str(index): 'x' * 60000 for index in range(20)}
-    result = owner.run_owned_command(['/usr/bin/env', '-0'], cwd=tmp_path, env=environment,
+    result = owner.run_owned_command([str(native_environment_reporter)], cwd=tmp_path, env=environment,
                                      timeout_seconds=5, cleanup_seconds=2, text=False)
     assert result.returncode == 0
     observed = dict(item.split(b'=', 1) for item in result.stdout.split(b'\0') if item)
