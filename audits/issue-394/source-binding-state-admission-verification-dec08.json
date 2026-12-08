@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "failed_subject": "a29e6991716ec4ee2f06a61f69848e8eb733e7e9",
+  "failed_submission": {
+    "returncode": 1,
+    "seconds": 47.52536214189604,
+    "boundary": "preflight ci-state-matrix before native producers",
+    "cause": "ci_github_authority.py changed without same-candidate RELEASE_TRAIN_STATE_DAG coverage"
+  },
+  "repair": "Authored actual portable fixed-schema and committed-source permutations; no production, gate, graph, workflow pin or authority change",
+  "actual_guard": {
+    "status": "covered",
+    "comparison_base": "7ba31fa8641b7a156a58aeb46f1b02ce495cd333",
+    "changed_contracts": [
+      "bcf_governance/tooling/ci_github_authority.py",
+      "spec/RELEASE_TRAIN_STATE_DAG.md"
+    ],
+    "machine_backtrace": {
+      "edges": 7,
+      "transitions": 16
+    }
+  },
+  "guard_controls": "3PASS",
+  "harness_failure": "Initial unit run inherited actual7ba comparison SHA into fixture Git repositories and reached1FAIL/2PASS; rerun scopes actualbase only to actual-root guard; no production fix or test relaxation",
+  "full_new_subject_CI": "pending",
+  "whole_requirements_closed": 0
+}

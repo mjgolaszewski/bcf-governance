@@ -2784,3 +2784,28 @@ The support controls include actual optional CLI flags, unchanged default
 bootstrap, wrong-subject and old-controller refusal, process isolation and
 loaded-file/image boundary controls. Their source and separate installed
 results are recorded in audits/issue-394/controller-support-maintained-verification-dec07.json.
+
+
+### P32 committed registry and source binding permutations
+
+The existing schema-resource owner, `ci_github_authority.packaged_repo_root`,
+selects the executing consumer's immutable resource layout. This changes CI
+contract code without changing the provider DAG or granting authority. The
+semantic registry loader and operation owners consume that resource; canonical
+`build_pack_manifest` owns both private schema projections and their exact parity.
+
+| Input state | Required transition or refusal | Evidence and downstream boundary |
+| --- | --- | --- |
+| Ordinary installed package and authored registry without capture parameters | Retain the package resource root and authored candidate-schema behavior | Existing default loader and operation compatibility controls remain required |
+| Executing portable `_bcf_runtime` consumer with exact generated schema resources | Select only its own `resources` root; bind captured registry digest and decode the same bytes against the executing consumer schema | Both actual rendered-runtime controls and fresh installed package-origin verification; candidate schemas cannot weaken or replace that source |
+| Missing, extra, changed or malformed private schema population | Canonical parity refuses drift; loader refuses unavailable or invalid consumer schemas without candidate fallback | Six population-drift controls, exact generator projection and semantic-schema refusal controls; no policy or authority credit |
+| Missing, malformed or mismatching registry digest, nonbytes input or duplicate YAML | Refuse before schema and operation-structure admission | Direct digest-before-admission controls; digest correspondence alone does not authenticate caller or policy provenance |
+| Exact admitted source commit/tree with dirty or absent working source | Discover mapping, decorator, export and catalog entries from the selected committed blobs; preserve complete classified and reverse populations | Source/tree/blob and actual consumer forwarding controls; mutable function facts and runtime contexts are not authenticated by this observation |
+| Wrong tree, unavailable commit/blob, nonregular source or unqualified committed adapter | Return the typed missing-prerequisite refusal before effect interpretation | Native local-object/promisor and adapter controls; unknown native or model premises remain blocking |
+| Reconciled source with 4,160 positive test nodes | Reuse 4,021 applicable timing observations and retain 139 unknown costs under approved placement policy | Timing data supplies scheduling inputs only; full candidate test and behavioral-control proof remains required |
+| Changed CI source without this same-candidate matrix coverage | Stop at CI state-matrix admission before producer allocation | The first a29e6991 submission returned1 after47.525s; no producer, provider, merge or release credit |
+
+The authority and custody transitions remain the existing prospective proof,
+provider verification, protected merge, exact-main finalization and controller
+rotation. Source/component controls, fixed schema bytes and successful renderer
+checks confer no native/model/namespace/frame approval or whole Issue394 closure.
