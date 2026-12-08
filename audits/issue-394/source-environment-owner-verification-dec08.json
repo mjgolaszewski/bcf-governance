@@ -18,7 +18,6 @@
     "native_controls_after_failed_positive": "not qualified"
   },
   "diagnostic_bundle": {
-    "path": "/docker/bcf-governance/.git/bcf/failure-bundles/b4fa2960d48a74e3d1bfb90920c6a448da101c30dab462b34cfeef967180cdf1",
     "identity_sha256": "b4fa2960d48a74e3d1bfb90920c6a448da101c30dab462b34cfeef967180cdf1",
     "manifest_sha256": "21a5fb64b93b68a14d8b4ee73fa1138722644b02a0f4a32768bd825d1220b762",
     "all_retained_files_verified": true,
