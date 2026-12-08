@@ -60,6 +60,7 @@ execution_evidence:
     reused only on exactunchangedsubject; no canonical/provider/model/phase/release authority. Full2.5source7634preserved.
     audits/issue-394/controller-support-maintained-verification-dec07.json
   - Dec08 canonical99c0 timeout3600 FAILED;2969raw tests in3workers passed, fourth unfinished. Numeric timing refusal RED4fail then10PASS; canonical mirrors and diagnostic-source admission OPEN. audits/issue-394/diagnostic-metrics-verification-dec08.json
+  - Dec08 typed diagnostic timing sourcea2f999cf scoped47PASS/lint/mypy. OriginalGit/report bindings and unknownruntime are placement-only; no productioninput or canonical qualification yet. audits/issue-394/diagnostic-source-verification-dec08.json
 closeout_requirements:
   claims:
     workitems_closed:

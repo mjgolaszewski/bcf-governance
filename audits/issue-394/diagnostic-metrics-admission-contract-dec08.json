@@ -1,6 +1,6 @@
 {
   "authority": false,
-  "status": "AUTHORED_NOT_IMPLEMENTED_NOT_QUALIFIED",
+  "status": "IMPLEMENTED_SCOPED_CHECKS_PASS_CANONICAL_AND_INSTALLED_PENDING",
   "invariant": "Retained diagnostic metrics may affect ordering and partition weights only. They cannot grant claim credit, skip required work or convert a failed producer/train into PASS.",
   "domain_owner": "test duration observations",
   "primitive": "test_duration_observations.py diagnostic metric source admission, separate from existing proof bundle layout",
@@ -10,7 +10,7 @@
     "Exact raw report digest and byte length; regular bounded stable bytes",
     "Exact original source commit/tree and ancestor applicability",
     "Exact recorded producer/session and original execution population",
-    "Recorded policy and interpreter/toolchain provenance; unknown is not inferred",
+    "Runtime provenance explicitly typed unknown for diagnostic placement. No interpreter, comparable-environment, deadline or performance qualification inferred.",
     "Terminal complete report with exact counts, finite nonnegative durations, no duplicate or foreign nodes",
     "Source descriptor and raw data are independently hash-bound; conflicting identity refuses"
   ],
@@ -22,17 +22,22 @@
   ],
   "qualification_controls": [
     "Valid partial report yields advisory weights and preserves required population",
-    "Digest/length/source/policy/toolchain mismatch refuses",
+    "Digest/source-tree/runtime-label mismatch refuses; unknown is the sole admitted diagnostic runtime class",
     "Changing, malformed, duplicate, foreign and nonfinite inputs refuse",
-    "No terminal or missing provenance refuses",
+    "Missing source descriptor, source pin or terminal JUnit refuses; runtime unknown is explicit and noncertifying",
     "Conflicting source cohorts refuse",
     "Failed aggregate remains failed; diagnostic input cannot create proof claim or skip",
     "Deterministic projection through canonical reconciliation"
   ],
   "unresolved": [
-    "Current retained reports are not yet a fully qualified diagnostic source. Recover exact recorded bindings or refuse them.",
+    "No production diagnostic source descriptor enabled yet. Retained report identities must be represented honestly; raw scheduling observations never establish runtime qualification.",
     "Automatic persistent passing-leaf custody lifecycle remains separately unresolved; this contract grants no new cache writer.",
     "Full canonical, installed and provider qualification required for resulting code"
   ],
-  "whole_requirement_closure_credit": 0
+  "whole_requirement_closure_credit": 0,
+  "implementation": "a2f999cf",
+  "assurance_review": {
+    "reviewer": "deadline_frontier_dec06",
+    "decision": "I18/AC23 require correctness independent of timing accuracy. Exact source-pinned diagnostic bytes may supply placement weights with runtime_provenance unknown; they cannot certify proof, deadline sufficiency, performance, or skips. This explicit source variant preserves complete required execution."
+  }
 }
