@@ -9,6 +9,7 @@ from __future__ import annotations
 import ast
 import copy
 import hashlib
+import stat
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -40,7 +41,7 @@ from .semantic_python_method_identity import (
     root_name as _root_name,
 )
 from .semantic_python_model_binding import literal_type_aliases, qualify_model_bindings
-from .semantic_source_paths import candidate_source_files
+from .semantic_source_paths import candidate_source_files, committed_python_source_population
 
 
 class SemanticInventoryError(ValueError):
@@ -205,11 +206,40 @@ def _endpoint_facts(tree: ast.Module, path: str) -> list[dict[str, Any]]:
 
 
 def discover_python_source(
-    repo_root: Path, files: list[Path] | None = None
+    repo_root: Path, files: list[Path] | None = None,
+    *, source_subject: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """Parse the tracked population without consulting semantic declarations."""
     repo_root = repo_root.resolve()
-    paths = files if files is not None else tracked_python_files(repo_root)
+    population = None
+    if source_subject is not None:
+        try:
+            if not isinstance(source_subject, dict):
+                raise ValueError("source subject must be a mapping")
+            population = committed_python_source_population(repo_root, **source_subject)
+        except (TypeError, ValueError) as exc:
+            raise SemanticInventoryError("exact source population subject is invalid") from exc
+        if population["unresolved_entries"]:
+            raise SemanticInventoryError("exact source population contains unresolved links or submodules")
+    paths = files if files is not None else tracked_python_files(repo_root, allow_empty=population is not None)
+    expected_blobs = {} if population is None else {
+        row[0]: (row[1], row[2]) for row in population["python_blobs"]
+    }
+    if population is not None:
+        try:
+            observed_paths = []
+            for path in paths:
+                canonical = path.absolute()
+                relative_path = canonical.relative_to(repo_root)
+                if (".." in relative_path.parts or canonical != canonical.resolve()
+                        or not canonical.is_file()):
+                    raise ValueError("exact source path must be canonical and regular")
+                observed_paths.append(relative_path.as_posix())
+        except (OSError, RuntimeError, ValueError) as exc:
+            raise SemanticInventoryError("exact source population path must be canonical and regular") from exc
+        if len(observed_paths) != len(set(observed_paths)) or set(observed_paths) != expected_blobs.keys():
+            raise SemanticInventoryError("exact source file population differs from committed tree")
+        paths = sorted(paths, key=lambda path: _relative(repo_root, path))
     module_index = {_module_name(repo_root, path): _relative(repo_root, path) for path in paths}
     file_rows: list[dict[str, str]] = []
     functions: list[dict[str, Any]] = []
@@ -222,7 +252,21 @@ def discover_python_source(
     literal_aliases: list[str] = []
     for path in paths:
         relative = _relative(repo_root, path)
-        raw = path.read_bytes()
+        try:
+            raw = path.read_bytes()
+        except OSError as exc:
+            if population is None:
+                raise
+            raise SemanticInventoryError("exact source file is unavailable before parsing") from exc
+        if population is not None:
+            mode, expected_oid = expected_blobs[relative]
+            observed_oid = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+            try:
+                executable = bool(path.stat().st_mode & stat.S_IXUSR)
+            except OSError as exc:
+                raise SemanticInventoryError("exact source file mode is unavailable before parsing") from exc
+            if observed_oid != expected_oid or executable != (mode == "100755"):
+                raise SemanticInventoryError("exact source bytes or executable mode differ from committed tree")
         try:
             tree = ast.parse(raw.decode("utf-8"), filename=relative)
         except (UnicodeDecodeError, SyntaxError) as exc:
@@ -313,7 +357,7 @@ def discover_python_source(
                 fact = visitor.facts()
                 extend_python_effect_facts(tree, member, fact, relative, builtin_names=builtin_names)
                 functions.append(fact)
-    return {
+    result: dict[str, Any] = {
         "language": "python",
         "files": file_rows,
         "imports": import_rows,
@@ -335,6 +379,9 @@ def discover_python_source(
             key=lambda value: (value["path"], value["method"], value["symbol"]),
         ),
     }
+    if population is not None:
+        result.update(source_population=population, authority=False)
+    return result
 
 
 def _root_contains(root: str, path: str) -> str | None:
