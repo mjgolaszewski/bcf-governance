@@ -194,6 +194,40 @@ def load_application_operations(
     )
 
 
+def load_committed_application_operations(
+    repo_root: Path, *, policy_commit_sha: str, policy_tree_sha: str,
+) -> tuple[ApplicationOperationRegistry, dict[str, Any]]:
+    """Observe one committed policy capture; caller authenticates producer and roots."""
+    from .semantic_source_paths import committed_regular_blob_capture
+
+    try:
+        identity, raw = committed_regular_blob_capture(
+            repo_root, commit_sha=policy_commit_sha, tree_sha=policy_tree_sha,
+            path=OPERATIONS_PATH.as_posix(),
+        )
+        expected = {"commit_sha": policy_commit_sha, "tree_sha": policy_tree_sha}
+        keys = {"authority", "execution_qualified", "subject", "path", "blob_oid", "sha256"}
+        if (type(identity) is not dict or set(identity) != keys
+                or identity["authority"] is not False or identity["execution_qualified"] is not False
+                or type(identity["subject"]) is not dict or set(identity["subject"]) != set(expected)
+                or any(type(value) is not str for value in identity["subject"].values())
+                or identity["subject"] != expected
+                or type(identity["path"]) is not str or identity["path"] != OPERATIONS_PATH.as_posix()
+                or type(identity["blob_oid"]) is not str or len(identity["blob_oid"]) != 40
+                or any(value not in "0123456789abcdef" for value in identity["blob_oid"])):
+            raise ValueError("committed registry capture differs from selected policy")
+        registry = load_application_operations(
+            repo_root, expected_sha256=identity["sha256"], source_bytes=raw,
+        )
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        if isinstance(exc, SemanticAuthorityError):
+            raise
+        raise SemanticAuthorityError("committed application policy prerequisite is invalid") from exc
+    metadata = dict(identity)
+    metadata["registry_sha256"] = metadata.pop("sha256")
+    return registry, metadata
+
+
 def _safe_path(repo_root: Path, value: object, *, context: str, must_exist: bool = True) -> Path:
     if not isinstance(value, str) or not value:
         raise SemanticAuthorityError(f"{context} must be a non-empty repository path")
