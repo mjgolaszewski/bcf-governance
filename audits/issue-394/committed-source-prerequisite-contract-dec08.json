@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0",
-  "kind": "private_committed_source_prerequisite_contract_draft",
+  "kind": "committed_source_prerequisite_contract",
   "owner": "home:bcf-394-release-train-terminal:bcf-394-sentinel",
   "prepared_by": "/root/source_continuity_dec06",
   "purpose": "Prepare the first bounded committed-source and exact inventory-subject migration, before protected runtime-context/native namespace producer work.",
-  "retirement": "Retire this private draft after its disposition is recorded in the canonical workplan or replaced by reviewed implementation contracts; preserve unique source and reachable Git history.",
-  "status": "authored_contract_not_executed_not_qualified",
+  "retirement": "Retain governed contract and subject-bound evidence through integration; no private staging custody is granted.",
+  "status": "contract_red_before_implementation",
   "authority": false,
   "execution_qualified": false,
   "runtime_context_qualified": false,
-  "custody": "Root is sole executor and holds canonical reconciliation custody on the original fence. This draft grants no allocation, signing, publication or runtime trust.",
+  "custody": "Sentinel is BCF executor; this contract grants no execution allocation, signing, publication or runtime trust.",
   "subjects": {
     "maintained": "c8e7e258d63de39fd9e4de60207c2b3a440926aa",
     "preserved_strict": "7634ec43388489f3ace0bca03a4eb480017c0c36",
@@ -122,7 +122,9 @@
     {
       "path": "tests/test_semantic_source_paths.py",
       "reuse": "Subject/tree/type/replacement identity; complete population; modes/unusual paths/links/gitlinks; malformed records; exact blob capture and unsafe paths; optional exact inventory/default compatibility; missing/dirty/untracked/subset/wrong-mode refusal before parsing; deterministic order/disappearing source.",
-      "selection": "Select only controls for integrated APIs; delta control depends on optional committed_python_source_delta."
+      "selection": "17 selected functions,40 cases; optional delta omitted.",
+      "current_selected_path": "tests/test_committed_source_prerequisite_contract.py",
+      "historical_path": "tests/test_semantic_source_paths.py"
     },
     {
       "path": "tests/test_source_git_local_objects.py",
@@ -146,12 +148,33 @@
     "Fresh installed qualification must bind the actual delivered artifact and imports. No optional native/model/provider/release credit follows from source observations."
   ],
   "execution_record": {
-    "tests_run": false,
-    "imports_run": false,
-    "active_source_mutated": false,
-    "network_used": false,
-    "bus_used": false,
-    "implementation_created": false
+    "tests_run": true,
+    "implementation_created": false,
+    "red_subject": "fee5820c5ad6d2fb89160d3086dac0a45b739fa0",
+    "cases": 40,
+    "failures": 40,
+    "errors": 0,
+    "skipped": 0,
+    "classification": "One paths fsmonitor case causally executed the fixture monitor; remaining failures include absent APIs and unsupported optional signature. No blanket unsafe-acceptance claim."
   },
-  "active_baseline": "900bc65430b9331e9918c24150ce354d337fb23c"
+  "active_baseline": "900bc65430b9331e9918c24150ce354d337fb23c",
+  "pre_edit_scope": {
+    "bounded_context": "semantic source observations and ownership inventory",
+    "layer": "tooling",
+    "side": "query",
+    "targets": [
+      "bcf_governance/tooling/semantic_source_paths.py",
+      "bcf_governance/tooling/semantic_ownership_inventory.py"
+    ],
+    "forbidden": [
+      "semantic_operation_python._inventory_source_subject is not needed by the first operation and remains deferred",
+      "bootstrap and supervisor restoration",
+      "runtime-context factory and model bindings",
+      "protected receipt policy/authority migration",
+      "native namespace producer or certification",
+      "deadline/provider/scheduler migration",
+      "manual generated template or workflow-pin edits"
+    ],
+    "test_contract": "tests/test_committed_source_prerequisite_contract.py (17 functions, 40 cases)"
+  }
 }
