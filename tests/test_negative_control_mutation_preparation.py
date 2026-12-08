@@ -9,7 +9,6 @@ import yaml
 
 from bcf_governance.tooling import governance_evidence, preflight
 
-
 SOURCE = "VALUE = 'safe'\nOTHER = 'safe'\n"
 INVALID_REPLACEMENTS = [
     pytest.param({"replace_base64": "%%%"}, id="invalid-base64"),
