@@ -36,7 +36,26 @@
           "properties": {
             "admission": {"type": "object"},
             "implementation": {"type": "string", "minLength": 1},
-            "executable_sha256": {"$ref": "#/$defs/digest"}
+            "executable_sha256": {"$ref": "#/$defs/digest"},
+            "installed_environment": {
+              "type": "object", "additionalProperties": false,
+              "required": ["selected_python", "schema_version", "prefix", "inventory", "inventory_sha256"],
+              "properties": {
+                "selected_python": {"type": "string", "minLength": 1},
+                "schema_version": {"const": "1.0"},
+                "prefix": {"type": "string", "minLength": 1},
+                "inventory_sha256": {"$ref": "#/$defs/digest"},
+                "inventory": {
+                  "type": "object", "additionalProperties": false,
+                  "required": ["roots", "components", "dependencies"],
+                  "properties": {
+                    "roots": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+                    "components": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+                    "dependencies": {"type": "array", "minItems": 1, "items": {"type": "object"}}
+                  }
+                }
+              }
+            }
           }
         },
         "producer_authority": {"const": "local_non_authoritative"},

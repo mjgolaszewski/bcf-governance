@@ -18,6 +18,7 @@ contract:
   timestamps: Required freshness refuses missing, malformed, naive or future timestamps. Preserve no-limit historical behavior where no current policy requires expiry.
   restore: Byte-valid expired or invalid-time cache is an acceleration miss before destination copy; canonical caller recomputes all required producers. Do not relabel expiry as byte corruption or automatically grant retirement authority.
   use: Existing truth consumer independently rechecks current policy after restoration; restoration grants no perpetual freshness.
+  immutable_slot: Preserve an expired retained cache input. If its immutable identity slot prevents persisting a refreshed execution, return no cached manifest rather than reporting the expired snapshot as the fresh result. Fresh ordinary qualification remains independent of accelerator persistence.
   compatibility: Preserve receipt schemas, all gate and control requirements, strict qualification and current typed error/result envelopes.
 policy_binding_decision:
   advisory_database: Existing evidence-storage.yml 24h class is scoped to actual advisory_database evidence only. Bind its validated owner explicitly if applicable; do not copy a numeric constant silently.

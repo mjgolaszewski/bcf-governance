@@ -10,7 +10,11 @@ import pytest
 import yaml
 
 from bcf_governance.tooling import truth_receipts
-from bcf_governance.tooling.local_proof_bundles import restore_proof_bundle, store_proof_bundle
+from bcf_governance.tooling.local_proof_bundles import (
+    identity_digest,
+    restore_proof_bundle,
+    store_proof_bundle,
+)
 from tests.test_local_proof_bundles import _identity, _repository
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -121,3 +125,27 @@ def test_restore_does_not_waive_current_policy_recheck_at_use(tmp_path, monkeypa
     result = _truth(root, retained, monkeypatch)
     assert result["result"] == "invalid"
     assert any("freshness" in issue for issue in result["issues"])
+
+
+def test_expired_cache_miss_does_not_retire_retained_input(tmp_path):
+    root, identity = _cache(tmp_path, _receipt())
+    cached = root / ".git/bcf/proof-bundles" / identity_digest(identity)
+    receipt_path = cached / "evidence" / GATE / f"{GATE}.evidence.json"
+    before = receipt_path.read_bytes()
+
+    assert restore_proof_bundle(root, identity=identity, destination=tmp_path / "restored") is None
+    assert receipt_path.read_bytes() == before
+
+
+def test_fresh_execution_does_not_report_existing_expired_bundle(tmp_path):
+    root, identity = _cache(tmp_path, _receipt())
+    cached = root / ".git/bcf/proof-bundles" / identity_digest(identity)
+    before = (cached / "proof-bundle.json").read_bytes()
+    fresh = tmp_path / "fresh"
+    (fresh / GATE).mkdir(parents=True)
+    (fresh / GATE / f"{GATE}.evidence.json").write_text(
+        json.dumps(_receipt(datetime.now(UTC).isoformat())), encoding="utf-8",
+    )
+
+    assert store_proof_bundle(root, identity=identity, source=fresh) is None
+    assert (cached / "proof-bundle.json").read_bytes() == before
