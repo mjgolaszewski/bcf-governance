@@ -173,3 +173,11 @@ def test_portable_resolver_requires_authority_schema_marker(registry_case, monke
             authority.packaged_repo_root()
         with pytest.raises(owner.SemanticAuthorityError):
             captured(root, raw, digest(raw))
+
+
+@pytest.mark.parametrize("schema", ['{"type":"not-a-schema-type"}', 'null', '[]'])
+def test_semantically_invalid_consumer_schema_is_typed_refusal(registry_case, schema):
+    root, consumer, _, _, raw = registry_case
+    (consumer / "schemas/application-operations.schema.json").write_text(schema)
+    with pytest.raises(owner.SemanticAuthorityError, match="schemas"):
+        captured(root, raw, digest(raw))

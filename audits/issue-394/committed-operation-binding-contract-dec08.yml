@@ -92,3 +92,5 @@ qualification_plan:
   - Defer installed and full consumer qualification until exact source subject and complete copied data inputs are fixed.
 execution: none by preparer; all qualification pending root finite executor
 portable_scope: scoped module file/package resolver fixture only; real portable import/install qualification remains pending
+
+consumer_schema_semantics: syntactically valid JSON that is not a valid supported schema must produce typed consumer-schema refusal before interpreting policy
