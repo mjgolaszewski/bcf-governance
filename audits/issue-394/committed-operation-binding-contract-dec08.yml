@@ -1,6 +1,6 @@
 schema_version: '1.0'
 authority: false
-status: authored_contract_before_implementation
+status: authored_projection_contract_before_generator_change
 owner: home:bcf-394-release-train-terminal:bcf-394-sentinel
 purpose: exact committed operation-registry and Python population source binding after characterized extraction
 retirement: root reviewed integration or explicit supersession; retain drafts and exact selected preimages while consumers remain
@@ -29,6 +29,9 @@ canonical_production_population:
   - path: bcf_governance/tooling/ci_github_authority.py
     changes: only existing packaged_repo_root layout selection; _bcf_runtime uses adjacent resources, installed package keeps pack/template-repo
     apis: [packaged_repo_root]
+  - path: .github/scripts/build_pack_manifest.py
+    changes: canonical schema tree projects into template private runtime resources before packaged sync; check exact private JSON schema population and bytes in both rendered roots
+    apis: [check, main]
 dependency_only_population:
   - bcf_governance/tooling/semantic_source_paths.py
   - bcf_governance/tooling/semantic_ownership_inventory.py
@@ -89,8 +92,18 @@ qualification_plan:
   - Commit bounded controls and capture baseline causal outcomes before feature changes.
   - One serial focused loader/population/deconstruction compatibility pipeline with actual missing-prerequisite refusals.
   - Check canonical generator parity and architecture/caps after source passes.
+  - Before projection change run six minimal realfilesystem private-resource drift controls plus exact projection control; only unrelated manifest metadata build may be stubbed.
+  - After canonical projection run actual rendered loader controls against both template and packaged private runtime, without resolver monkeypatches.
   - Defer installed and full consumer qualification until exact source subject and complete copied data inputs are fixed.
 execution: none by preparer; all qualification pending root finite executor
 portable_scope: scoped module file/package resolver fixture only; real portable import/install qualification remains pending
+projection_amendment:
+  prerequisite: resolver fixture alone cannot establish rendered private schema availability
+  producer: existing build_pack_manifest canonical sync only; no hand-written resources or runtime mirrors
+  controls_patch: private-schema-projection-controls.patch
+  focused_baseline_selection: tests/test_private_schema_projection.py without test_actual_rendered_loader_uses_its_generated_schema_resources
+  post_projection_selection: test_actual_rendered_loader_uses_its_generated_schema_resources both rendered roots
+  installed_inputs: copied tests and canonical schema data plus exact rendered template runtime input; packaged runtime must resolve from actual installed executing package, never copied source package
+  evidence_limit: actual rendered/import fixture consumption is not protected runtime factory or native/model qualification
 
 consumer_schema_semantics: syntactically valid JSON that is not a valid supported schema must produce typed consumer-schema refusal before interpreting policy
