@@ -5,7 +5,7 @@ document:
   authority: false
   path: audits/issue-394/mutation-admission-parity-contract-dec08.yml
 source_subject: 54ee14f1ea464cdd803847bec0ad3ff59dc627f5
-workitem: P32-P0-03
+workitem: P32-P0-08
 bounded_context: existing_validation_and_evidence_owners
 architectural_layer: tooling
 operation_side: query_then_command
@@ -33,7 +33,9 @@ verification:
   red: Existing behavior must accept invalid preflight inputs or report an unchanged text write as applied; retain actual results rather than predicting failure counts.
   green: Affected mutation, preflight, evidence and YAML behavior plus architecture and lint checks; one canonical follow-up pipeline when parent custody and material implementation are ready.
 status:
-  implementation_complete: false
+  implementation_complete: true
   qualified: false
+  component_checks_passed: true
+  qualification_limit: Canonical projections and full follow-up qualification remain pending; component evidence is exact-subject only.
   whole_requirement_advancement: false
   all_whole_requirements_open: 82
