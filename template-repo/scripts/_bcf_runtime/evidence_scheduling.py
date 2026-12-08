@@ -235,14 +235,18 @@ def compile_test_splinter_plan(
     max_splinters: int,
     identity: Mapping[str, str],
     resources_compatible: bool = True,
+    algorithm: str = "stable_lpt_v1",
 ) -> dict[str, Any]:
     """Compile one immutable exact-union test partition or safe fallback.
 
     Normalized JUnit identities are authoritative inventory keys; pytest node
     selectors are execution projections. Applicable historical timing may be
-    a strict subset; newly introduced nodes receive the canonical 1 ms default.
+    a strict subset. V1 retains its 1 ms default; v2 estimates unknown costs
+    using the maximum observed cost, without calling those costs observations.
     """
 
+    if not isinstance(algorithm, str) or algorithm not in {"stable_lpt_v1", "stable_lpt_v2"}:
+        raise ValueError("test splinter algorithm is unsupported")
     if (
         not nodes
         or any(not key or not value for key, value in nodes.items())
@@ -280,14 +284,15 @@ def compile_test_splinter_plan(
     )
     loads = [0] * splinter_count
     assignments: list[list[str]] = [[] for _ in range(splinter_count)]
+    unknown_cost = max(usable_durations.values(), default=1) if algorithm == "stable_lpt_v2" else 1
     ranked = sorted(
         ordered_nodes,
-        key=lambda node: (-usable_durations.get(node, 1), node),
+        key=lambda node: (-usable_durations.get(node, unknown_cost), node),
     )
     for node in ranked:
         selected = min(range(splinter_count), key=lambda index: (loads[index], index))
         assignments[selected].append(node)
-        loads[selected] += usable_durations.get(node, 1)
+        loads[selected] += usable_durations.get(node, unknown_cost)
     splinters = [
         {
             "id": f"splinter-{index}",
@@ -306,7 +311,7 @@ def compile_test_splinter_plan(
     ).hexdigest()
     unsigned: dict[str, Any] = {
         "schema_version": "1.0",
-        "algorithm": "stable_lpt_v1",
+        "algorithm": algorithm,
         "identity": dict(sorted(identity.items())),
         "node_inventory": ordered_nodes,
         "duration_source": duration_source,
@@ -362,7 +367,8 @@ def validate_test_splinter_plan(plan: Mapping[str, Any]) -> None:
     if (
         set(plan) != expected
         or plan.get("schema_version") != "1.0"
-        or plan.get("algorithm") != "stable_lpt_v1"
+        or not isinstance(plan.get("algorithm"), str)
+        or plan.get("algorithm") not in {"stable_lpt_v1", "stable_lpt_v2"}
         or plan.get("duration_source")
         not in {"lexical_default", "exact_observations", "partial_observations"}
         or not isinstance(plan.get("partition_sha256"), str)

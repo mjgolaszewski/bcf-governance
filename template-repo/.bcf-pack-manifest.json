@@ -270,7 +270,7 @@
     },
     "schemas/evidence-policy.schema.json": {
       "operation": "copy",
-      "sha256": "40a63f9b0a50647e964ee612d96cfd6b3e82d44e97bb5a6464bfe8a77defee49"
+      "sha256": "ef0a32a10808c1a81f7fccc3011de7dacdfe38eebe9485bd22fc2dff20ff7289"
     },
     "schemas/evidence-receipt.schema.json": {
       "operation": "copy",
@@ -1036,7 +1036,7 @@
     },
     "scripts/_bcf_runtime/evidence_scheduling.py": {
       "operation": "copy",
-      "sha256": "9d1e3d8a76e5baca1181b88022800881badcecba065a90e9d13f694412267e8a"
+      "sha256": "d462740941b25b4c1839d2f109cedd8bbe470a3074642cae287bc7ac96ac3a7f"
     },
     "scripts/_bcf_runtime/evidence_session_cleanup.py": {
       "operation": "copy",
@@ -1789,7 +1789,7 @@
     },
     "scripts/_bcf_runtime/test_duration_observations.py": {
       "operation": "copy",
-      "sha256": "89fdfce75532fed209bbbf42c2d54dd53f7cbd4013521895b7f383e9f72c99ee"
+      "sha256": "c06cf36606b0005c101a41251e630a188c54eed91d88c2aaedd41ecba0facd66"
     },
     "scripts/_bcf_runtime/test_manifests.py": {
       "operation": "copy",
