@@ -6,6 +6,7 @@ from typing import Any, TypedDict
 
 # Closed action keyword shape, shared by the two graph projection owners.
 ComponentActionInputs = TypedDict("ComponentActionInputs", {"with": dict[str, object]})
+CANDIDATE_JOB_TIMEOUT_MINUTES = 45
 
 def job(
     job_id: str,
@@ -30,7 +31,7 @@ def job(
         "trust": trust,
         "needs": needs or [],
         "condition": condition,
-        "timeout_minutes": 45 if trust == "candidate" else 5,
+        "timeout_minutes": CANDIDATE_JOB_TIMEOUT_MINUTES if trust == "candidate" else 5,
         "permissions": permissions or {"contents": "read"},
         "checkout": (
             trust == "candidate" and executor["kind"] != "reusable_workflow"

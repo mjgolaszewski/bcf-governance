@@ -33,7 +33,7 @@ documents:
   canonical_topic_owner: CHANGELOG.md
   topic_role: historical
   before_sha256: 93f2d2655127b963ea28f205ec3c1e92d4a055eababc18ffaf3a113fcb0fe882
-  after_sha256: bff9302d5530fd481245f87495acd66f20a24f1725db86e761b1f4e78cefd700
+  after_sha256: 399c0c29d0588d0c0ee04607dd7adb3d781daaacc7a6cbd3d6a5cc2d0d56f676
   findings:
   - collapsed the unpublished 2.0 candidate and 2.1 repair chronology into the released 2.1 product contract
   disposition: historical
@@ -141,7 +141,7 @@ documents:
   canonical_topic_owner: spec/RELEASE_TRAIN_STATE_DAG.md
   topic_role: canonical
   before_sha256: a09ff359cfde5db5078b581128ec58c0f539c77c90c4713af180fd330fc8851c
-  after_sha256: 698402e01e61e05df988e72bc56135e4b1e91bfe843d679d1b779a58dcb26c4a
+  after_sha256: 1b20dbff40b02a29fefb4fe3de1495426a3adfde3f4e014910da0a30998af62c
   findings:
   - reviewed; no currency, consolidation, or pruning change required
   disposition: revised

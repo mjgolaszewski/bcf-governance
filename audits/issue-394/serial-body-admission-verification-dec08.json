@@ -158,5 +158,12 @@
     "actual_base_guard": "PASS against official main25ff4f8a",
     "existing_guard_tests": "PASS",
     "production_source_changed": false
+  },
+  "formatting_successor": {
+    "path": "bcf_governance/tooling/ci_graph_reference_scheduled.py",
+    "prior_sha256": "f25881e4530345bac679e1829855852be117c5f8cf98ebd079f45e0f3ade458c",
+    "successor_sha256": "ef81a3a9d8c19e2d23c4a48a8497c3d4d5b8ae23223271f289af74c4f4ccafcc",
+    "AST_identical": true,
+    "scope": "Only extra blank line at EOF removed; previous code behavior controls retain their exact earlier subjects; full successor CI remains pending"
   }
 }

@@ -114,4 +114,3 @@ def build_scheduled_reference_workflow(
             ),
         ],
     }
-
