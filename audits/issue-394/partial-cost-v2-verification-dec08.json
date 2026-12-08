@@ -1,0 +1,53 @@
+{
+  "authority": false,
+  "contract": "e41a339f",
+  "implementation": "86bce90e",
+  "self_policy_inputs": "17c26f15",
+  "RED": {
+    "failed": 6,
+    "passed": 47
+  },
+  "GREEN": {
+    "passed": 53
+  },
+  "final_affected": {
+    "passed": 53,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "PASS",
+  "scoped_mypy": "PASS 1sourcefile",
+  "semantics": {
+    "default": "stable_lpt_v1 unchanged",
+    "v2": "Unknown costs=maxobserved or1ifnone; estimates only, not measurements or runtime upper bounds",
+    "unchanged": [
+      "required nodeunion",
+      "negative controls",
+      "resourceadmission",
+      "native3600 deadline",
+      "proof/claim/authority eligibility"
+    ]
+  },
+  "inputs": {
+    "original_subject": "99c0e989a82b0c41ed13e66ed4554a39edfd0bfe",
+    "original_tests": 2969,
+    "original_workers": 3,
+    "runtime_provenance": "unknown",
+    "exact_original_JUnit": "audits/issue-394/diagnostic-timing-input-dec08",
+    "source_descriptor": "governance/test-duration-diagnostic-sources.json"
+  },
+  "review": {
+    "reviewer": "deadline_frontier_dec06",
+    "result": "No blockingassurance defect; maximumobserved heuristic doesnotprove improvedwallclock or upperbound; boundedparser and fullqualification required"
+  },
+  "remaining": [
+    "Canonical regeneration of manifests, durationprojection, packaged/private runtime and schema mirrors",
+    "One fullcanonical sourceCI",
+    "Freshinstalled/consumerqualification",
+    "Provider and ordinarycontrolleradmission",
+    "Broader2.5 obligations"
+  ],
+  "whole_requirements_closed": 0,
+  "raw_manifest_sha256": "49264fb451119ac777dc8d1428be7fa19c6272bf7a92f54e7c62808b2b7b95b4"
+}
