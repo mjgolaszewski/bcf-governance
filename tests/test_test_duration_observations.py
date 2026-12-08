@@ -141,3 +141,71 @@ def test_junit_duration_rejects_invalid_observations(tmp_path: Path, raw_time: s
 
     with pytest.raises(DurationObservationError, match="invalid time"):
         _junit_durations(report)
+
+
+def _diagnostic_source(root: Path) -> Path:
+    report = root / "audits/timing.xml"
+    report.parent.mkdir()
+    report.write_text('<testsuite tests="1" failures="0" errors="0" skipped="0">'
+                      '<testcase classname="tests.test_demo" name="test_a" time="0.025" />'
+                      '</testsuite>')
+    source = {
+        "subject_commit": _git(root, "rev-parse", "HEAD"),
+        "subject_tree": _git(root, "rev-parse", "HEAD^{tree}"),
+        "runtime_provenance": "unknown",
+        "reports": [{"path": "audits/timing.xml", "sha256": hashlib.sha256(report.read_bytes()).hexdigest()}],
+    }
+    path = root / "governance/test-duration-diagnostic-sources.json"
+    path.write_text(json.dumps({"schema_version": "1.0", "authority": False, "sources": [source]}))
+    _git(root, "add", ".")
+    _git(root, "commit", "-qm", "retain diagnostic input")
+    return path
+
+
+def test_diagnostic_timing_is_typed_advisory_partial_input(tmp_path: Path) -> None:
+    root = _fixture(tmp_path)
+    _diagnostic_source(root)
+    compiled = compile_test_duration_observations(root)
+    assert compiled["status"] == "observed_partial"
+    assert compiled["source"]["kind"] == "diagnostic_junit"
+    assert compiled["source"]["runtime_provenance"] == "unknown"
+    assert "proof_bundle_sha256" not in compiled["source"]
+    assert "interpreter_sha256" not in compiled["source"]
+    assert compiled["durations_ms"] == [25, 0]
+    reconcile_test_duration_observations(root, apply=True)
+    assert load_test_duration_observations(root) == {NODES[0]: 25}
+    reconcile_test_duration_observations(root, apply=False)
+
+
+@pytest.mark.parametrize("mutation", ["digest", "tree", "runtime", "path", "foreign", "nonfinite", "count", "duplicate"])
+def test_diagnostic_timing_refuses_invalid_input(tmp_path: Path, mutation: str) -> None:
+    root = _fixture(tmp_path)
+    path = _diagnostic_source(root)
+    payload = json.loads(path.read_text())
+    source = payload["sources"][0]
+    if mutation == "digest":
+        source["reports"][0]["sha256"] = "0" * 64
+    elif mutation == "tree":
+        source["subject_tree"] = "0" * 40
+    elif mutation == "runtime":
+        source["runtime_provenance"] = "qualified"
+    elif mutation == "path":
+        source["reports"][0]["path"] = "../timing.xml"
+    else:
+        report = root / "audits/timing.xml"
+        text = report.read_text()
+        if mutation == "foreign":
+            text = text.replace("test_a", "test_foreign")
+        elif mutation == "nonfinite":
+            text = text.replace('time="0.025"', 'time="Infinity"')
+        elif mutation == "count":
+            text = text.replace('tests="1"', 'tests="2"')
+        else:
+            source["reports"].append(dict(source["reports"][0]))
+        report.write_text(text)
+        source["reports"][0]["sha256"] = hashlib.sha256(report.read_bytes()).hexdigest()
+    path.write_text(json.dumps(payload))
+    _git(root, "add", ".")
+    _git(root, "commit", "-qm", "invalid diagnostic input")
+    with pytest.raises(DurationObservationError):
+        compile_test_duration_observations(root)
