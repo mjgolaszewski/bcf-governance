@@ -1,0 +1,34 @@
+schema_version: '1.0'
+authority: false
+status: authored_not_executed_not_qualified
+scope: Current policy expiry for historical receipts and exact local proof cache admission
+invariant: Current required freshness cannot be waived by omitting a limit from old receipt bytes; cached proof is acceleration only and cannot bypass use-time validation.
+domain_owner: evidence applicability and local prospective proof custody
+existing_fields:
+  gate: gates.<gate>.evidence.freshness_limit_seconds
+  claim: claim_model.claims.<claim>.freshness_limit_seconds
+  receipt: optional freshness_limit_seconds and timestamp
+primitive: Extract shared pure freshness arithmetic and current-policy resolution into an existing appropriate evidence owner; preserve existing wrappers and typed issues. Do not push truth_receipts or evidence_planning past module cap or undertake broad refactoring.
+production_targets:
+  - bcf_governance/tooling/truth_receipts.py
+  - bcf_governance/tooling/evidence_planning.py
+  - bcf_governance/tooling/local_proof_bundles.py
+contract:
+  limits: Enforce the strictest applicable current gate, current claim and receipt limits. Old receipts may omit their optional limit; current policy still governs.
+  timestamps: Required freshness refuses missing, malformed, naive or future timestamps. Preserve no-limit historical behavior where no current policy requires expiry.
+  restore: Byte-valid expired or invalid-time cache is an acceleration miss before destination copy; canonical caller recomputes all required producers. Do not relabel expiry as byte corruption or automatically grant retirement authority.
+  use: Existing truth consumer independently rechecks current policy after restoration; restoration grants no perpetual freshness.
+  compatibility: Preserve receipt schemas, all gate and control requirements, strict qualification and current typed error/result envelopes.
+policy_binding_decision:
+  advisory_database: Existing evidence-storage.yml 24h class is scoped to actual advisory_database evidence only. Bind its validated owner explicitly if applicable; do not copy a numeric constant silently.
+  static_bandit: No approved TTL identified. This contract authorizes no invented maximum age or static-scanner policy activation.
+  observation_time: Receipt completion timestamp and advisory observed_at are distinct. No claim that this slice binds advisory database observation age.
+tests: tests/test_current_policy_freshness_admission.py
+controls:
+  - Current gate or claim limit rejects old receipt omitting its limit through actual receipt consumer.
+  - Invalid timestamps refuse only where an effective limit requires freshness.
+  - Stricter receipt expiry remains effective and optional unlimited format remains compatible.
+  - Byte-valid expired cache refuses before materialization while fresh legacy-format cache restores.
+  - Policy tightening after restoration is caught by independent use-time validation.
+test_scope: Other receipt qualification checks are isolated in truth controls; actual current policy, receipt consumer, cache store/restore and wall clock remain in use. These tests confer no full receipt qualification.
+terminal_consequence: Recompute on cache miss; no waived gates, proof fabrication, runtime qualification or whole Issue394 closure.

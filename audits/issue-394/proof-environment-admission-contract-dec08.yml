@@ -1,0 +1,44 @@
+schema_version: '1.0'
+authority: false
+status: contract_and_controls_pending_execution
+scope: local exact-candidate proof reuse installed dependency closure
+historical_subject: 54ee14f1ea464cdd803847bec0ad3ff59dc627f5
+historical_limit: original fresh proof remains valid evidence of its actual execution
+owners:
+  identity_and_cache: bcf_governance/tooling/local_proof_bundles.py
+  selected_plan: bcf_governance/tooling/interpreter_environment.py
+  plan_contract: bcf_governance/tooling/interpreter_environment_plan.py
+  closure_semantics: bcf_governance/tooling/dependency_assurance.py
+  caller: bcf_governance/tooling/local_pr.py
+proposal:
+  carrier: toolchain.admitted_dependency_plan
+  plan_fields: [requirements, requires_python, source_kind, source_sha256]
+  compatibility: use already admitted plan; no new mandatory repository filenames
+  probe: fixed controller-owned isolated worker under original selected venv executable
+  response_fields: [schema_version, prefix, inventory, inventory_sha256]
+  inventory_fields: [roots, components, dependencies]
+  digest: existing canonical collect_installed_inventory payload digest semantics
+  response_version: '1.0'
+  timeout_seconds_maximum: 30
+  output: bounded closed JSON with duplicate, nonfinite, malformed and unexpected fields refused
+  prefix: must equal selected environment prefix; resolving executable is permitted only for separate binary hashing
+  imports: no candidate collector or project-installed BCF implementation
+  lookup: fresh valid snapshot included in closed identity before automatic lookup
+  storage: remeasure and compare before storing newly executed proof; movement refuses storage
+  unknown: disable or refuse automatic reuse without preventing ordinary fresh execution
+  legacy: old keys never silently match or acquire the new measured proposition
+boundaries:
+  measured: declared installed distribution names, versions and dependency edges under admitted plan
+  unmeasured: distribution file integrity, unrelated packages, whole environment immutability, external advisory freshness
+  no_authority: provider, native model, protected policy adoption and release remain separate
+controls:
+  causal_red: existing identity currently permits old bundle restore after synthetic still-admissible version change
+  unchanged: same canonical snapshot retains exact reuse
+  prefix: selected venv path retained despite base executable symlink
+  refusals: [unknown snapshot, malformed response, failed worker, timeout, wrong prefix, movement before storage]
+  custody: synthetic subprocess responses and temporary Git cache only; no installs or network
+remaining_design_choices:
+  - Parent integration must catch unavailable reuse snapshots and run ordinary fresh evidence without publishing a reuse key.
+  - Exact bounded JSON parser and trusted worker packaging route must reuse existing owners without private lease inspection.
+  - Legacy schema admission may preserve historical reads while new eligible identities require the measured binding.
+execution: pending root serial executor; no test or production execution by author
