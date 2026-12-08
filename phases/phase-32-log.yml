@@ -12,6 +12,7 @@ phase:
 summary:
   outcome: planned
   highlights:
+  - "Dec08 nativeidentity 0da6f632 5causal/admissionREDto150consolidatedPASS; source/protocol boundaries strengthened withoutnativeapproval; correctedcanonical/installedpending. audits/issue-394/native-identity-admission-verification-dec08.json"
   - "Dec08 canonicalprivate-schema producer b2ac763a 7REDto7PASS; consolidated145affected/lint/mypyPASS, 2actualrendered consumers awaitcanonicalprojection;0/82wholeclosed. audits/issue-394/source-binding-consolidated-verification-dec08.json"
   - "Dec08 committedregistry/source a4bb8f0d 55focused/6arch/lint/mypyPASS after43contractcases+3schemaRED; actualprivate-schema producer and canonical/installedqualification pending;0/82wholeclosed. audits/issue-394/committed-operation-binding-verification-dec08.json"
   - "Dec08 protected900supportmerged7ba31fa8/providerPASS; operationowner f8694fa1 extracted after8baseline/9GREEN/6arch/lint/mypy and normalizedASTidentity; canonical/installednewsourcepending;0/82wholeclosed. audits/issue-394/semantic-operation-deconstruction-verification-dec08.json"
