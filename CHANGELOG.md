@@ -8,7 +8,14 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Added
 
+- Support exact committed-source inventories and captured application-registry bytes while preserving ordinary loader and source-discovery calls.
+- Project and verify private schema resources for standalone runtimes so captured policy uses the executing consumer schema. These observations remain non-authoritative.
 - Prepare optional, isolated observation of the exact current controller and its loaded runtime image; reject unsupported or mismatched subjects without substituting candidate code. Observation does not grant native-model approval or release authority.
+
+### Fixed
+
+- Prevent semantic source discovery from executing repository fsmonitor helpers.
+- Reject identity object subclasses before digest comparison, source formatting or path hooks, and reject aliases before exact-source parsing.
 
 ## [2.3.16] - 2026-11-16
 
