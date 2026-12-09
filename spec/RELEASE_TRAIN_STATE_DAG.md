@@ -2833,3 +2833,28 @@ reference/renderer/producer controls in `tests/test_ci_graph.py`, and the curren
 state-matrix guard. Results and limits are recorded in
 `audits/issue-394/serial-body-admission-verification-dec08.json`. No P32 closure,
 complete deadline certification, native-model credit or release authority follows.
+
+
+### P32 exact provider response and opener-request binding
+
+The existing API query owner binds returned commit SHA and canonical reference
+name before main/run identity consumers can use their target or tree. The
+existing GET retry owner conserves the observed method and URL at dispatch and
+opener return/error boundaries. These checks grant no provider or release authority.
+
+| Input state | Required transition or refusal | Remaining downstream boundary |
+| --- | --- | --- |
+| Returned commit/ref selector exactly matches its selected request | Preserve existing dictionary and annotated-tag target shapes | Other response/schema/run/tree/blob/artifact and authority checks remain required |
+| Returned selector is absent, null or different | Refuse in the API owner before returning identity data | Actual main/run consumers cannot pair a selected commit with another returned tree |
+| Opener returns success after changing GET method or URL | Retire the opened context without reading its body and refuse outside that context | No claim about context enter/read/exit protocol purity or all callback effects |
+| Opener raises a transient error after coordinate drift | Refuse before retry classification or repeat dispatch | Existing finite retry taxonomy remains unchanged for the original request |
+| Changed terminal GET reports404 | Refuse before optional release-absence mapping | Publication's exact tag/release/asset/attestation checks remain independent |
+| Unchanged genuine optional GET reports404 | Preserve the existing absent-release result | Absence alone cannot authorize publication |
+| Scoped source and existing affected controls pass | Retain exact source/component evidence | Canonical mirrors, full CI, fresh installed and protected-provider qualification remain pending |
+
+Contract-first baseline:18 controls,15 causal unexpected acceptances and three
+valid compatibility passes through the maintained transport/consumers. The
+implementation has285 unique scoped source tests and six architecture checks;
+this is neither a real-provider compromise demonstration nor whole P32 closure.
+See `audits/issue-394/provider-subject-binding-contract.yml` and
+`audits/issue-394/provider-subject-binding-verification-dec09.json`.

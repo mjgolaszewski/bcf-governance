@@ -1,0 +1,122 @@
+{
+  "kind": "provider_subject_binding_verification",
+  "authority": false,
+  "contract_commit": "ef3a6f61f2556bff938a09c55c0d8bc3b4bd2d9b",
+  "baseline_subject": "a8990f6d3f568f3d4c25028dbf4c0e2bb40ca323",
+  "baseline": {
+    "tests": 18,
+    "failures": 15,
+    "errors": 0,
+    "skipped": 0
+  },
+  "baseline_failures_all": "DID NOT RAISE on existing maintained consumers; no missing API/model failures",
+  "focused": {
+    "tests": 26,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "affected": {
+    "tests": 259,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "unique_scoped_source_tests": 285,
+  "architecture": {
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": "passed",
+  "strict_mypy": "passed for two owners under existing strict configuration",
+  "security": "unchanged canonical Bandit -ll threshold passed",
+  "source_sha256": {
+    "bcf_governance/tooling/ci_github_api.py": "24a751fe1615536b136cbaa1e9093db7c67d989a68a911c9fdd915f1ef9726a3",
+    "bcf_governance/tooling/provider_read.py": "d22bfaafa635269ee52b48272f06202d2fe92a5db82ff84d4772d4ff2971a3b3",
+    "tests/test_provider_subject_binding.py": "150e606324a1fe512d31d8a3fe61fc65da3c18b4e20a98e75b54688c1d9a4d9a"
+  },
+  "raw": [
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/focused.xml.gz",
+      "sha256": "9ff14720c5cc320b86c0563905544df6cf37d5396cdb4752f464ca237440aad8",
+      "uncompressed_sha256": "336b77979331fd21b5ee1b0b4b26b6a30763b61186e83c70fcedfa10d54fed83"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/affected.xml.gz",
+      "sha256": "0567a54c264d6250fc2bb66fdad6398504b41b029882a9a3c6d014e1d4b902df",
+      "uncompressed_sha256": "e717b20e97aca08c64eda48a70d12c6f23a395c270c3250d2b9e244ba64603a9"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/architecture.xml.gz",
+      "sha256": "8c7a5befaeb80a8231d83082724ea9ea7315cc8afb3735321a350ad65f413984",
+      "uncompressed_sha256": "ceb22f3a644d7a2a3c39cdc97acc507a01deff62c3be836b2d11ce62ebba024a"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/lint.stdout.gz",
+      "sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd",
+      "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/strict-types.stdout.gz",
+      "sha256": "5353cbac1ea88ffacb5152e4a4937d8dc6772cddeba348fb785c4a681308a0ab",
+      "uncompressed_sha256": "f9b031e5c45aa702cd4fef028d465551cb20a2c4698e0913c7b00766b20ac4d8"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/security.stdout.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/exact-base-state-guard.stdout.gz",
+      "sha256": "393b2e9bff0f8bb93291be37a38cfa7ce07232ae5fff8880e6850c39629b8c31",
+      "uncompressed_sha256": "017ee13eeff4892b8a044ebbffc0560e465a570c17fe255f811b5b2b44f1a333"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/state-guard-tests.xml.gz",
+      "sha256": "8f94e2a112ef212a3b5ad57a71c6fa2a84720a99f422657033ef97557feb092f",
+      "uncompressed_sha256": "db86e3d4af2c63f16d7edd88264d021f89bdb413d2da9cac1c21f4d01d7d2cea"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/unreconciled-governance.stdout.gz",
+      "sha256": "b6f54c7f02901a92a085495b59e45288a42dd6d974fe6330cb6690f0c885c3e7",
+      "uncompressed_sha256": "cf2f58d99809254d415612fa00947ee20cf4511a5196224354825f4758477f1b"
+    }
+  ],
+  "scope": [
+    "Returned commit SHA and canonical ref equality in existing GitHubAPI owner before returning to consumers",
+    "Original method/URL conservation around observed opener success/error and before repeat dispatch; opened response retired without body consumption on detected drift",
+    "Actual resolve_main/resolve_run_subject and optional_release_by_tag fixture-controlled consumers; valid ordinary shapes and unchanged genuine404 retained"
+  ],
+  "limits": [
+    "Source-focused evidence only; canonical generated mirrors/full new candidate/fresh installed/provider qualification remain pending",
+    "No context enter/read/exit or observation-hook complete conservation/purity theorem",
+    "Existing redirect/run/tree/blob/artifact/tag/publication checks remain separate, not bypassed",
+    "No real provider compromise or false publication demonstrated",
+    "No native/model/namespace/frame approval, whole deadline qualification, phase closure or immutable2.5custody",
+    "All82whole requirements remain open"
+  ],
+  "state_matrix": {
+    "actual_base_guard": {
+      "status": "covered",
+      "comparison_base": "403b18fed8f9168e4edb547b4b56dc05189f8fe7",
+      "changed_contracts": [
+        "bcf_governance/tooling/ci_github_api.py",
+        "bcf_governance/tooling/ci_graph_builders.py",
+        "bcf_governance/tooling/ci_graph_defaults.py",
+        "bcf_governance/tooling/ci_graph_reference_scheduled.py",
+        "bcf_governance/tooling/ci_graph_timeouts.py",
+        "spec/RELEASE_TRAIN_STATE_DAG.md"
+      ],
+      "machine_backtrace": {
+        "edges": 7,
+        "transitions": 17
+      }
+    },
+    "existing_guard_tests": 3,
+    "fixture_authority_not_provider_certification": true
+  },
+  "governance_validation": "PASS governance-yaml-ok on unreconciled source; does not establish generated/private mirror or fullCI parity",
+  "unique_scoped_node_inventory_sha256": "8ad045d50a70304019a68d859d2266ab8d637b35efaa830c27704c92ae49998b"
+}

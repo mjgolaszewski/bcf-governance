@@ -15,6 +15,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
+- Bind returned provider commit and ref identities to their exact requested selectors. Reject opener changes to GET method or URL before retry, success-body consumption or optional release-absence mapping; unchanged valid reads retain their result shapes.
+
 - Reject fixed serial gate groups whose declared body budgets plus headroom exceed their outer job deadline. Fresh reference graphs partition these groups under the existing 45-minute budgets, adding deterministic producer and artifact parts; existing authored graphs require explicit reconciliation and inadequate singleton budgets refuse. This is necessary body admission, not complete deadline certification.
 
 - Use admitted read-only Git blob-identity queries for repository correspondence while retaining SHA-256 content fingerprints and exact-byte source admission.
