@@ -796,7 +796,7 @@
     },
     "scripts/_bcf_runtime/ci_graph_builders.py": {
       "operation": "copy",
-      "sha256": "8b6dacd8313556eef9c25b567a7a55d5f37488ef5e4f48c0366ee882b7ac2390"
+      "sha256": "373feabf2a8af62e42314c62f27cca28c9ad38967048e79f091d9eda12ceeb79"
     },
     "scripts/_bcf_runtime/ci_graph_commands.py": {
       "operation": "copy",
@@ -832,7 +832,7 @@
     },
     "scripts/_bcf_runtime/ci_graph_defaults.py": {
       "operation": "copy",
-      "sha256": "ee14320e4afe2b5c25d20f200bb166b1edd917a2905ce744c4557a4b1dd5ae03"
+      "sha256": "21a9acb2ec0d5a92059cfb112a2c9f0faa2ae0af061015167f4dc12848507a3c"
     },
     "scripts/_bcf_runtime/ci_graph_diagnostics.py": {
       "operation": "copy",
@@ -886,6 +886,10 @@
       "operation": "copy",
       "sha256": "3569a3b8a7eea551ab6aacdbf1679290448c8b6bb904dc39fe3f0930378fba03"
     },
+    "scripts/_bcf_runtime/ci_graph_reference_scheduled.py": {
+      "operation": "copy",
+      "sha256": "ef81a3a9d8c19e2d23c4a48a8497c3d4d5b8ae23223271f289af74c4f4ccafcc"
+    },
     "scripts/_bcf_runtime/ci_graph_render.py": {
       "operation": "copy",
       "sha256": "a6d2fe6cae0d11bceab6328080179de8cc5c2235e8e7e4b1c139bd38e634c101"
@@ -916,7 +920,7 @@
     },
     "scripts/_bcf_runtime/ci_graph_timeouts.py": {
       "operation": "copy",
-      "sha256": "3101a6b4716d86dfe3463ff214798698172fe887b6cc395de819a2ff79517778"
+      "sha256": "46b8851a3b18104ffea0d3c18c980ff756094d931fc76fb6ce3d21a1479e785c"
     },
     "scripts/_bcf_runtime/ci_graph_values.py": {
       "operation": "copy",

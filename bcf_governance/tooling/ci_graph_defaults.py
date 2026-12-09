@@ -5,11 +5,17 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from .ci_graph_builders import ComponentActionInputs
+from .ci_graph_builders import CANDIDATE_JOB_TIMEOUT_MINUTES, ComponentActionInputs
 from .ci_graph_builders import component as _component
 from .ci_graph_builders import job as _job
 from .ci_graph_execution import direct_post_merge_mode
 from .ci_graph_pr_evaluator import apply_standard_pr_evaluator
+from .ci_graph_reference_scheduled import build_scheduled_reference_workflow
+from .ci_graph_timeouts import (
+    LEGACY_GATE_TIMEOUT_SECONDS,
+    REFERENCE_GATE_HEADROOM_SECONDS,
+    partition_gate_body_bounds,
+)
 from .evidence_shards import workflow_shard_matrix
 from .repository_comparison_context import (
     comparison_base_input_contract,
@@ -390,8 +396,17 @@ def build_reference_ci_graph(
         raise ValueError(f"unsupported CI graph profile {profile}")
     if not gates or not candidate_labels or not trusted_labels:
         raise ValueError("CI graph requires gates and explicit candidate/trusted runner mappings")
-    lane_groups = _lane_groups(gates)
-    lane_producers = [f"{lane}-evidence" for lane, _ in lane_groups]
+    lane_groups = [
+        (f"{lane}-evidence" + suffix, f"{lane}-receipts" + suffix, part)
+        for lane, values in _lane_groups(gates)
+        for index, part in enumerate(partition_gate_body_bounds(
+            [(gate, LEGACY_GATE_TIMEOUT_SECONDS) for gate in values],
+            available_seconds=CANDIDATE_JOB_TIMEOUT_MINUTES * 60,
+            headroom_seconds=REFERENCE_GATE_HEADROOM_SECONDS,
+        ))
+        for suffix in ["" if index == 0 else f"-part-{index + 1}"]
+    ]
+    lane_producers = [producer for producer, _, _ in lane_groups]
     artifacts: dict[str, Any] = {
         "evidence-session": {
             "path": ".artifacts/bcf/sessions",
@@ -447,8 +462,7 @@ def build_reference_ci_graph(
     }
     lane_jobs: list[dict[str, Any]] = []
     lane_artifacts: list[str] = []
-    for lane, lane_gates in lane_groups:
-        artifact = f"{lane}-receipts"
+    for producer, artifact, lane_gates in lane_groups:
         artifacts[artifact] = {
             "path": ".artifacts/bcf/sessions",
             "kind": "lane-input",
@@ -458,8 +472,8 @@ def build_reference_ci_graph(
         lane_artifacts.append(artifact)
         lane_jobs.append(
             _job(
-                f"{lane}-evidence",
-                f"{lane}-evidence",
+                producer,
+                producer,
                 needs=["cheap-preflight"],
                 executor={"kind": "gate_group", "gates": lane_gates},
                 produces=[artifact],
@@ -521,88 +535,11 @@ def build_reference_ci_graph(
             cron: str,
             scheduled_gates: list[str],
         ) -> dict[str, Any]:
-            session_artifact = f"{workflow_id}-session"
-            receipt_artifact = f"{workflow_id}-receipts"
-            truth_artifact = f"{workflow_id}-truth"
-            artifacts.update(
-                {
-                    session_artifact: {
-                        "path": ".artifacts/bcf/sessions",
-                        "kind": "session",
-                        "scope": "run-attempt",
-                        "retention_days": 30,
-                    },
-                    receipt_artifact: {
-                        "path": ".artifacts/bcf/sessions",
-                        "kind": "lane-input",
-                        "scope": "run-attempt",
-                        "retention_days": 30,
-                    },
-                    truth_artifact: {
-                        "path": ".artifacts/bcf/truth-report.json",
-                        "kind": "terminal",
-                        "scope": "run-attempt",
-                        "retention_days": 30,
-                    },
-                }
+            return build_scheduled_reference_workflow(
+                workflow_id, path, display_name, cron, scheduled_gates,
+                artifacts=artifacts, commands=commands,
+                make_preflight_argv=_preflight_argv, job_factory=_job,
             )
-            preflight_id = f"{workflow_id}-preflight"
-            controls_id = f"{workflow_id}-controls"
-            preflight_command = f"{workflow_id}-preflight"
-            commands[preflight_command] = {
-                **commands["preflight"],
-                "argv": _preflight_argv([controls_id]),
-            }
-            return {
-                "id": workflow_id,
-                "path": path,
-                "display_name": display_name,
-                "role": "scheduled",
-                "events": [
-                    {"type": "schedule", "cron": [cron]},
-                    {"type": "workflow_dispatch"},
-                ],
-                "permissions": {"contents": "read"},
-                "jobs": [
-                    _job(
-                        preflight_id,
-                        f"{workflow_id}-cheap-preflight",
-                        executor={"kind": "command", "command": preflight_command},
-                        produces=[session_artifact],
-                    ),
-                    _job(
-                        controls_id,
-                        f"{workflow_id}-controls",
-                        needs=[preflight_id],
-                        executor={"kind": "gate_group", "gates": scheduled_gates},
-                        produces=[receipt_artifact],
-                        consumes=[session_artifact],
-                        components=[
-                            "checkout",
-                            "python",
-                            "governance-dependencies",
-                            "download-evidence",
-                            "restore-private-modes",
-                        ],
-                    ),
-                    _job(
-                        f"{workflow_id}-truth",
-                        f"{workflow_id}-truth",
-                        needs=[controls_id],
-                        condition="always",
-                        executor={"kind": "truth", "command": "truth"},
-                        produces=[truth_artifact],
-                        consumes=[receipt_artifact],
-                        components=[
-                            "checkout",
-                            "python",
-                            "governance-dependencies",
-                            "download-evidence",
-                            "restore-private-modes",
-                        ],
-                    ),
-                ],
-            }
         workflows.extend(
             [
                 {
@@ -740,7 +677,7 @@ def build_reference_ci_graph(
                 "sleep", "poll", "watch", "wait", "while", "until",
                 "wait-for-runner", "lease-runner",
             ],
-            "minimum_gate_timeout_headroom_seconds": 300,
+            "minimum_gate_timeout_headroom_seconds": REFERENCE_GATE_HEADROOM_SECONDS,
         },
     }
     if profile_contract_version == "3.0":

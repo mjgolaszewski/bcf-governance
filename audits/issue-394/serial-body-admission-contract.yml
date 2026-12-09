@@ -1,0 +1,31 @@
+{
+  "document": {
+    "kind": "bounded_deadline_contract",
+    "authority": false
+  },
+  "bounded_context": "ci_authority",
+  "architectural_layer": "tooling",
+  "operation_side": "query",
+  "scope": "Necessary positive-body sum admission for fixed serial gate groups, with fresh reference topology compatibility under unchanged outer budgets",
+  "owner": "home:bcf-394-release-train-terminal:bcf-394-sentinel",
+  "prerequisite_subject": "03aefee8ef6b21e620b39af8b3b5e5623b4d77da",
+  "target_modules": [
+    "bcf_governance/tooling/ci_graph_timeouts.py",
+    "bcf_governance/tooling/ci_graph_defaults.py"
+  ],
+  "invariant": "A fixed serial population must contain sum of each declared body budget plus existing job headroom. Unassigned gate_shard retains largest-body floor; no assignment population fabricated.",
+  "compatibility": "Fresh reference groups must partition through existing graph ownership under unchanged45m outer budgets, preserving exact gate populations and producer/session/artifact/truth joins. Existing authored graphs are not silently rewritten; insufficient budgets refuse. Published topology changes need explicit migration note and executable compatibility controls.",
+  "historical_reuse": "Reuse7634 serial arithmetic and ordered partition topology only; old probe/cleanup constants,360m partition ceiling and automatic reference deadline enlargement are excluded.",
+  "qualification_limit": "Necessary body admission only. Controls, setup, probes, cleanup, terminal composition and authenticated enclosing expiry remain separate; foundation.deadlines cannot close from this slice.",
+  "forbidden_surfaces": [
+    "PR454 frozen branch and immutable proof",
+    "automatic deadline increases",
+    "manufactured smaller gate budgets",
+    "skipping gates or shrinking populations",
+    "manual generated workflow or authority pins",
+    "native/model approval",
+    "phase or release advancement"
+  ],
+  "module_limit": 800,
+  "deconstruction_prerequisite": "ci_graph_defaults is752lines; characterize and extract one responsibility before a feature would exceed800."
+}

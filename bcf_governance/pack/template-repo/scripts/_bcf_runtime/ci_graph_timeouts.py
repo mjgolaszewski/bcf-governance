@@ -11,6 +11,31 @@ from .ci_graph_yaml import GraphYAMLError, load_yaml_path
 LEGACY_GATE_TIMEOUT_SECONDS = 1800
 LEGACY_HEADROOM_SECONDS = 60
 
+REFERENCE_GATE_HEADROOM_SECONDS = 300
+
+
+def partition_gate_body_bounds(
+    bounds: list[tuple[str, int]], *, available_seconds: int, headroom_seconds: int
+) -> list[list[str]]:
+    """Partition ordered declared bodies, without claiming complete envelopes."""
+    if any(type(value) is not int or value < 1
+           for value in (available_seconds, headroom_seconds)):
+        raise CIGraphError("reference gate body budget is invalid")
+    parts: list[list[str]] = []
+    used = 0
+    for gate, body in bounds:
+        if type(body) is not int or body < 1:
+            raise CIGraphError("reference gate body timeout is invalid")
+        if body + headroom_seconds > available_seconds:
+            raise CIGraphError("reference gate body cannot contain one gate within the outer budget")
+        if not parts or used + body + headroom_seconds > available_seconds:
+            parts.append([])
+            used = 0
+        parts[-1].append(gate)
+        used += body
+    return parts
+
+
 
 def gate_timeout_contract(repo_root: Path) -> tuple[int, dict[str, int]]:
     """Read the canonical gate timeout defaults and optional per-gate overrides."""
@@ -45,7 +70,7 @@ def gate_timeout_contract(repo_root: Path) -> tuple[int, dict[str, int]]:
 
 
 def validate_gate_job_timeouts(repo_root: Path, graph: dict[str, Any]) -> None:
-    """Reject any evidence lane whose outer deadline cannot contain one gate deadline."""
+    """Admit necessary serial-body sums or the unassigned-shard individual floor."""
 
     default, overrides = gate_timeout_contract(repo_root)
     headroom = graph["policy"].get(
@@ -58,13 +83,14 @@ def validate_gate_job_timeouts(repo_root: Path, graph: dict[str, Any]) -> None:
             executor = job["executor"]
             if executor["kind"] not in {"gate_group", "gate_shard"}:
                 continue
-            maximum = max(overrides.get(str(gate), default) for gate in executor["gates"])
+            bounds = [overrides.get(str(gate), default) for gate in executor["gates"]]
+            body = sum(bounds) if executor["kind"] == "gate_group" else max(bounds)
             available = int(job["timeout_minutes"]) * 60
-            required = maximum + headroom
+            required = body + headroom
             if available < required:
                 raise CIGraphError(
                     f"CI graph evidence job {job['id']} timeout {available}s cannot contain "
-                    f"the {maximum}s gate timeout plus {headroom}s headroom"
+                    f"the {body}s gate timeout budget plus {headroom}s headroom"
                 )
 
 

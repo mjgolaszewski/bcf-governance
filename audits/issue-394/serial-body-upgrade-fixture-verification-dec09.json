@@ -1,0 +1,72 @@
+{
+  "kind": "bcf.serial-body-upgrade-fixture-verification",
+  "authority": false,
+  "failed_subject": "2f8a6f2a88b57aa97b84cafd28e3549f71355165",
+  "failed_tree": "56de4a932d687998978f3d9e9add67e991eb2e9e",
+  "canonical": {
+    "returncode": 1,
+    "seconds": 3709.835840644082,
+    "raw_passed": 4234,
+    "failed": 1,
+    "failed_node": "tests/test_install_release_custody.py::test_upgrade_atomically_projects_release_custody_with_runtime_bytes",
+    "whole_qualification": false
+  },
+  "cause": "Exact predecessor fixture declares 45-minute structural group with two 1800-second bodies plus300-second headroom. Necessary serial-sum refusal is correct.",
+  "repair": "Actual upgrade consumer must refuse original budget and preserve runtime/graph bytes and absent custody lock; custody-only success path explicitly declares10-second fixture body default. Gate bodies are not executed by this fixture. Production budgets/guard unchanged.",
+  "affected": {
+    "tests": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "initial_affected": {
+    "tests": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "initial_lint": "preexisting import-order I001; retained failure",
+  "import_only": {
+    "nonimport_ast_equal": true,
+    "before_sha256": "5864bf56e3f0f360c525d9c02fa0d9b8e07eb84f07a77ab6f25e1944399dd8ae",
+    "after_sha256": "27c6a616dbe178832934d46529da6c79bc75a7418efc0c20d844eaec500e31a5"
+  },
+  "test_source_sha256": "27c6a616dbe178832934d46529da6c79bc75a7418efc0c20d844eaec500e31a5",
+  "raw": [
+    {
+      "path": "audits/issue-394/raw/serial-body-upgrade-fixture-dec09/canonical-failure.stderr.gz",
+      "sha256": "4f7d502d888b784979cad24bf3f5f9edd3143fde6ec2bd6f97350691f607aa71",
+      "uncompressed_sha256": "7e40b4da751d552269c202721663c9700bbf9717bf276f98b1fe26f78f48b25c"
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-upgrade-fixture-dec09/canonical-result.json.gz",
+      "sha256": "23dead7481181ae2b1b9651631a1e0b4cbe8413f7235bbcd7ceb3694a31ffe1f",
+      "uncompressed_sha256": "bd834da48d845aeeef340bdd2e59678bdcaed7c873bb49c48e56cbcd8a3bd28d"
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-upgrade-fixture-dec09/initial-affected.xml.gz",
+      "sha256": "6564dd648f2e9fc1fff0a49a845214c93e65dbedf511c9f18d93d6c2b82178be",
+      "uncompressed_sha256": "2d903814fc73a27bf773a0a5cc3447259420dbed4018fd51c0cc991557bdc4e7"
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-upgrade-fixture-dec09/initial-lint.stdout.gz",
+      "sha256": "e49cc79f1f647355f4a43ab6626c3bd6e7fc717ae0692be7f3a7a9f5d8517043",
+      "uncompressed_sha256": "b2f54435756bd3882db0cb3f45f605eca3a69c59f188e0c50e7006a0dd9299b5"
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-upgrade-fixture-dec09/affected.xml.gz",
+      "sha256": "8dc23e37920ed87d0c44f594668ba28c3d9c9506642fe1334cd04632d909cce8",
+      "uncompressed_sha256": "eb646f89bc4eb2005890b50928544bb642f90b59e0cb1c4db15ef14162cfa718"
+    },
+    {
+      "path": "audits/issue-394/raw/serial-body-upgrade-fixture-dec09/lint.stdout.gz",
+      "sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd",
+      "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    }
+  ],
+  "limits": [
+    "Focused test/fixture evidence only; new canonical/fresh-installed/provider pending",
+    "No native/model/namespace qualification, phase closure or release custody",
+    "All82wholeIssue394 requirements remain open"
+  ]
+}

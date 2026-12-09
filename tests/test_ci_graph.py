@@ -13,15 +13,17 @@ import pytest
 import yaml
 
 from bcf_governance.tooling import evidence_shards
+from bcf_governance.tooling.ci_graph_audit import audit_ci_graph
 from bcf_governance.tooling.ci_graph_contracts import (
     CIGraphError,
     _validate_workflows,
     validate_ci_graph,
 )
 from bcf_governance.tooling.ci_graph_controller_lifecycle import ControllerLifecycleState
-from bcf_governance.tooling.ci_graph_audit import audit_ci_graph
+from bcf_governance.tooling.ci_graph_defaults import build_reference_ci_graph
+from bcf_governance.tooling.ci_graph_diagnostics import diagnose_ci_graph
+from bcf_governance.tooling.ci_graph_edges import compile_edge_contracts
 from bcf_governance.tooling.ci_graph_execution import (
-    DIRECT_POST_MERGE_MODE,
     direct_post_merge_mode,
     exact_main_evaluation,
     job_execution_issues,
@@ -29,6 +31,48 @@ from bcf_governance.tooling.ci_graph_execution import (
     local_gate_job_environments,
     resolve_local_job_environment,
     workflow_input_issues,
+)
+from bcf_governance.tooling.ci_graph_import import inventory_github_workflows
+from bcf_governance.tooling.ci_graph_locks import (
+    apply_ci_graph_locks,
+    check_ci_graph_locks,
+)
+from bcf_governance.tooling.ci_graph_post_merge import (
+    authored_candidate_title,
+    authored_post_merge_scope,
+    post_merge_evaluation,
+    reconcile_direct_post_merge_scope,
+    reconcile_post_merge_scope,
+)
+from bcf_governance.tooling.ci_graph_render import (
+    _command_step,
+    _executor_steps,
+    apply_ci_graph,
+    check_ci_graph,
+    render_ci_graph,
+)
+from bcf_governance.tooling.ci_graph_render import (
+    _job as render_job,
+)
+from bcf_governance.tooling.ci_graph_render import (
+    _workflow as render_workflow,
+)
+from bcf_governance.tooling.ci_graph_shell_projection import hoist_run_expressions
+from bcf_governance.tooling.ci_graph_timeouts import validate_component_job_timeouts
+from bcf_governance.tooling.ci_graph_values import resolve_graph_values
+from bcf_governance.tooling.ci_graph_workflow_run import (
+    WorkflowRunTopologyError,
+    validate_workflow_run_depth,
+)
+from bcf_governance.tooling.ci_graph_yaml import render_yaml
+from bcf_governance.tooling.evaluation_scope import (
+    EvaluationScopeError,
+    evaluation_scope,
+)
+from bcf_governance.tooling.governance_install.ci_graph import (
+    exact_main_controller_artifact_condition,
+    project_trusted_controller_management,
+    reconcile_trusted_controller_runtime_topology,
 )
 from bcf_governance.tooling.repository_comparison_context import (
     CALLER_COMPARISON_BASE_EXPRESSION,
@@ -39,49 +83,7 @@ from bcf_governance.tooling.repository_comparison_context import (
     PUSH_COMPARISON_BASE_EXPRESSION,
     direct_comparison_environment,
 )
-from bcf_governance.tooling.ci_graph_post_merge import (
-    authored_post_merge_scope,
-    authored_candidate_title,
-    post_merge_evaluation,
-    reconcile_direct_post_merge_scope,
-    reconcile_post_merge_scope,
-)
-from bcf_governance.tooling.ci_graph_yaml import render_yaml
-from bcf_governance.tooling.ci_graph_defaults import build_reference_ci_graph
-from bcf_governance.tooling.ci_graph_diagnostics import diagnose_ci_graph
-from bcf_governance.tooling.ci_graph_edges import compile_edge_contracts
-from bcf_governance.tooling.ci_graph_import import inventory_github_workflows
-from bcf_governance.tooling.ci_graph_locks import (
-    apply_ci_graph_locks,
-    check_ci_graph_locks,
-)
-from bcf_governance.tooling.ci_graph_render import (
-    _command_step,
-    _executor_steps,
-    _job as render_job,
-    _workflow as render_workflow,
-    apply_ci_graph,
-    check_ci_graph,
-    render_ci_graph,
-)
-from bcf_governance.tooling.ci_graph_timeouts import validate_component_job_timeouts
-from bcf_governance.tooling.ci_graph_shell_projection import hoist_run_expressions
-from bcf_governance.tooling.ci_graph_values import resolve_graph_values
-from bcf_governance.tooling.ci_graph_workflow_run import (
-    WorkflowRunTopologyError,
-    validate_workflow_run_depth,
-)
-from bcf_governance.tooling.evaluation_scope import (
-    EvaluationScopeError,
-    evaluation_scope,
-)
 from bcf_governance.tooling.truth_workflow_graph import graph_workflow_gate_issues
-from bcf_governance.tooling.governance_install.ci_graph import (
-    exact_main_controller_artifact_condition,
-    project_trusted_controller_management,
-    reconcile_trusted_controller_runtime_topology,
-)
-
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -1490,6 +1492,13 @@ def _write_graph(repo: Path, payload: dict[str, object] | None = None) -> Path:
     (repo / "schemas").mkdir(parents=True, exist_ok=True)
     for name in ("ci-graph.schema.json", "ci-graph-extension.schema.json"):
         (repo / "schemas" / name).write_bytes((REPO_ROOT / "schemas" / name).read_bytes())
+    # Pure graph fixtures declare small body budgets; no gate is executed here.
+    # Production/reference defaults and the explicit deadline counterfactual stay separate.
+    policy = repo / "governance/gate-contracts.yml"
+    if not policy.exists():
+        policy.write_text(yaml.safe_dump({
+            "execution_policy": {"default_timeout_seconds": 10}, "gates": {},
+        }))
     path = repo / "governance/ci-graph.yml"
     path.write_text(yaml.safe_dump(payload or _graph(), sort_keys=False), encoding="utf-8")
     return path
@@ -1853,6 +1862,11 @@ def test_evidence_job_timeout_must_contain_inner_gate_deadline_and_headroom(
     graph = _graph()
     graph["policy"]["minimum_gate_timeout_headroom_seconds"] = 300
     graph["workflows"][0]["jobs"][1]["timeout_minutes"] = 34
+    policy = tmp_path / "governance/gate-contracts.yml"
+    policy.parent.mkdir(parents=True, exist_ok=True)
+    policy.write_text(yaml.safe_dump({
+        "execution_policy": {"default_timeout_seconds": 1800}, "gates": {},
+    }))
     _write_graph(tmp_path, graph)
 
     with pytest.raises(CIGraphError, match="cannot contain.*gate timeout.*headroom"):
@@ -2999,7 +3013,9 @@ def test_standard_reference_graph_is_rich_single_push_authority(tmp_path: Path) 
     assert [job["id"] for job in governance["jobs"]] == [
         "cheap-preflight",
         "structural-evidence",
+        "structural-evidence-part-2",
         "quality-evidence",
+        "quality-evidence-part-2",
         "security-evidence",
         "runtime-evidence",
         "governance-truthfulness",
