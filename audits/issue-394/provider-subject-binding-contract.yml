@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "document": {
+    "kind": "provider_subject_binding_contract",
+    "authority": false,
+    "status": "contract_before_implementation"
+  },
+  "workitem": "P32-P0-02",
+  "workplan": "foundation.residuals",
+  "invariant": "Provider response and immutable GET request subjects must remain bound to the exact selected request before identity or optional absence consumption.",
+  "bounded_context": "evidence",
+  "layer": "tooling",
+  "side": "query",
+  "owners": [
+    "bcf_governance/tooling/ci_github_api.py",
+    "bcf_governance/tooling/provider_read.py",
+    "bcf_governance/tooling/ci_github_transport.py"
+  ],
+  "consumers": [
+    "ci_github_identity.resolve_main",
+    "ci_github_identity.resolve_run_subject",
+    "GitHubAPI.commit",
+    "GitHubAPI.reference",
+    "GitHubAPI.optional_release_by_tag"
+  ],
+  "rules": [
+    "Commit response SHA equals exact requested SHA before returning its tree to consumers.",
+    "Reference response canonical ref equals refs/ plus the exact requested reference; preserve annotated tag target support.",
+    "GET URL and method conservation is checked after callback facts become available, before repeat dispatch, response body consumption or terminal optional absence.",
+    "Valid ordinary result shapes and unchanged genuine optional404 semantics remain compatible.",
+    "Characterize actual maintained transport and consumers with fixture-controlled responses; no real provider write."
+  ],
+  "tests": [
+    "tests/test_provider_subject_binding.py"
+  ],
+  "evidence_trace": [
+    "invariant",
+    "existing query owner",
+    "exact selector/request identity primitive",
+    "provider read",
+    "response producer",
+    "main/run/release consumer",
+    "causal test output",
+    "refuse before identity/absence consumption"
+  ],
+  "forbidden": [
+    "production edits in characterization slot",
+    "manual workflow pins or authority pair",
+    "candidate runtime/native approval",
+    "signing trust protection release mutation"
+  ],
+  "limits": [
+    "Fixture-controlled transport evidence is not real-provider certification or an exploit demonstration.",
+    "Current redirect/run/tree/artifact/release-tag compensating checks remain separate.",
+    "No full request callback/protocol purity or deadline qualification.",
+    "PR455 frozen at a8990f6d; no predecessor proof transferred to new contract tree."
+  ]
+}
