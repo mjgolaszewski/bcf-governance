@@ -4,34 +4,33 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tarfile
+import zipfile
+from pathlib import Path
 from types import SimpleNamespace
 from urllib.request import Request
-import zipfile
 
 import pytest
 import yaml
 
 from bcf_governance import __version__
+from bcf_governance.tooling.ci_graph_defaults import build_reference_ci_graph
+from bcf_governance.tooling.ci_graph_yaml import render_yaml
+from bcf_governance.tooling.governance_install import cli as install_cli
 from bcf_governance.tooling.governance_install import release_custody
 from bcf_governance.tooling.governance_install.runtime_custody import (
     RuntimeCustodySnapshot,
     RuntimeCustodyState,
     inspect_runtime_custody,
 )
-from bcf_governance.tooling.governance_install import cli as install_cli
 from bcf_governance.tooling.governance_install.upgrade import (
     _upgrade_direct_comparison_input,
     _upgrade_evidence_capture_environment,
     _upgrade_provider_permission_edges,
 )
-from bcf_governance.tooling.ci_graph_defaults import build_reference_ci_graph
-from bcf_governance.tooling.ci_graph_yaml import render_yaml
 from bcf_governance.tooling.release_asset_inventory import exact_assets
-
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE_ROOT = REPO_ROOT / "bcf_governance/pack/template-repo"
@@ -460,7 +459,7 @@ def test_release_bound_adopter_can_enter_exact_nonauthoritative_candidate_qualif
 
 
 def test_upgrade_atomically_projects_release_custody_with_runtime_bytes(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     target = tmp_path / "repo"
     _install_exact_predecessor(target, tmp_path / "bcf-2.1.3")
@@ -498,16 +497,31 @@ def test_upgrade_atomically_projects_release_custody_with_runtime_bytes(
     assets = tmp_path / "assets"
     assets.mkdir()
 
-    install_cli.main(
-        [
-            "--target",
-            str(target),
-            "--upgrade",
-            "--release-assets",
-            str(assets),
-            "--require-strict-validation",
-        ]
-    )
+    argv = [
+        "--target", str(target), "--upgrade", "--release-assets", str(assets),
+        "--require-strict-validation",
+    ]
+    graph_path = target / "governance/ci-graph.yml"
+    original_graph = graph_path.read_bytes()
+    original_runtime = predecessor_runtime.read_bytes()
+    # The real legacy 45-minute group cannot contain two 30-minute bodies.
+    with pytest.raises(SystemExit) as refused:
+        install_cli.main(argv)
+    assert refused.value.code == 1
+    assert "cannot contain" in capsys.readouterr().err
+    assert not lock_path.exists()
+    assert predecessor_runtime.read_bytes() == original_runtime
+    assert graph_path.read_bytes() == original_graph
+
+    # This custody-only fixture validates the graph; it executes no gate bodies.
+    # Give its success path an explicit feasible fixture policy, keeping all
+    # production defaults and the invalid-budget refusal above unchanged.
+    policy_path = target / "governance/gate-contracts.yml"
+    policy = yaml.safe_load(policy_path.read_text(encoding="utf-8"))
+    assert policy["execution_policy"]["default_timeout_seconds"] == 1800
+    policy["execution_policy"]["default_timeout_seconds"] = 10
+    policy_path.write_text(yaml.safe_dump(policy, sort_keys=False), encoding="utf-8")
+    install_cli.main(argv)
 
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     assert lock["version"] == __version__
