@@ -668,7 +668,7 @@
     },
     "scripts/_bcf_runtime/ci_github_api.py": {
       "operation": "copy",
-      "sha256": "1c5ef6e50d1fd131d9c4e33d120403f2e2832e65056c8fd17b5f7c0008005422"
+      "sha256": "24a751fe1615536b136cbaa1e9093db7c67d989a68a911c9fdd915f1ef9726a3"
     },
     "scripts/_bcf_runtime/ci_github_artifact_inventory.py": {
       "operation": "copy",
@@ -1516,7 +1516,7 @@
     },
     "scripts/_bcf_runtime/provider_read.py": {
       "operation": "copy",
-      "sha256": "b1fa0e80cea921f06341a5477acdc2321198b5647a91297d6f20fe744291b3dd"
+      "sha256": "d22bfaafa635269ee52b48272f06202d2fe92a5db82ff84d4772d4ff2971a3b3"
     },
     "scripts/_bcf_runtime/provider_reuse_closure.py": {
       "operation": "copy",
