@@ -6,9 +6,9 @@ workflow_registry:
   admission:
     workflow_id: '346274480'
     active_path: .github/workflows/bcf-exact-main.yml
-    trusted_workflow_blob_oid: 05f9f44c44ddc4a8fec2ea79bca3befc61f6fed3
-    trusted_workflow_sha256: d89cb07e00ee12e59820c8a6a496e6e1a7caaedde086637e009265942107d62f
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: c3dfc59181bedc1d80382d775e59cd6684bd2b02
+    trusted_workflow_sha256: b7bebfbc3c645e4f3f11ff0c2611888f14bd63a31c137171fd15b6cb2173d9b8
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - push
     job_roles:
@@ -18,18 +18,18 @@ workflow_registry:
   governance:
     workflow_id: '334490532'
     active_path: .github/workflows/governance.yml
-    trusted_workflow_blob_oid: ea8a0e2af2f9d4dfaf5ea541a45a77c6e5b23ea1
-    trusted_workflow_sha256: 31321e59138a47d7dffb9f042ca2b687deff6aacfa24883274e7481a850774d2
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: 62ac9d6db63948be62433157691fec19898efdcd
+    trusted_workflow_sha256: 763ba380d03cd95f4d4048dc8d00796f6d906855cd8ccfb9f70babad9adf6711
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - pull_request
     - workflow_call
   controller-rotation:
     workflow_id: '368956359'
     active_path: .github/workflows/bcf-controller-rotation.yml
-    trusted_workflow_blob_oid: 10b94229bd693606d00989f57dd832cb19879ffc
-    trusted_workflow_sha256: 6c6ec0d87c736fde8d6c53137dfe07f7a75ec786836c352d7abb30eb3efb535d
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: 1296b86d8ea8062d73768b743d4c9ac89934a379
+    trusted_workflow_sha256: c15122707b40e561ee2a7602d8d7392cbea7badd26469d86fd29456e09fb3842
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - workflow_run
     expected_jobs:
@@ -47,9 +47,9 @@ workflow_registry:
   finalizer:
     workflow_id: '346274484'
     active_path: .github/workflows/bcf-trusted-finalizer.yml
-    trusted_workflow_blob_oid: d6052df8a1b8f1974dc6aa06b2ca3a794bdf591a
-    trusted_workflow_sha256: d4c0874d594b4dd8031994d9452aed5bc33dec3091ea72d4c046c5d0d824c27e
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: d6bc31724cdd614d1abeba5d23d096aa4dd462ac
+    trusted_workflow_sha256: 31b9a53d6c33df6a01acc0eb8e65e29266577e60ed3d3fa4287c55ec2fa2737b
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - workflow_run
     expected_jobs:
@@ -57,9 +57,9 @@ workflow_registry:
   status-publisher:
     workflow_id: '346274482'
     active_path: .github/workflows/bcf-status-publisher.yml
-    trusted_workflow_blob_oid: 2eb33f9651e5b2abd4a8ba9d7eec7ee79bd3efde
-    trusted_workflow_sha256: 4f2bd58e5b8cf6338b5e03d59532ac1a0896d21916ceb04f8cf3b37365c2b2e5
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: 773d413bbffca316d407ca0d5defa30314dcc3dd
+    trusted_workflow_sha256: 43ee6bbafef20a1892ff632ad9a2f49c3b4c71de66c6853dc181ea91972a5153
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - workflow_run
     expected_jobs:
@@ -68,9 +68,9 @@ workflow_registry:
   release:
     workflow_id: '331325235'
     active_path: .github/workflows/release.yml
-    trusted_workflow_blob_oid: 01416e8b2dd731190e0333a43d7ad0306d9048a3
-    trusted_workflow_sha256: a01d13d688a1fabdb7abed3d886499315a422e8a631bc9c02cccb4832591829e
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: a50083018a42ca7dc2c2d872f1ea1c257de15a64
+    trusted_workflow_sha256: 9ab39185a810a5cf36537fd66e9fd366c7bc2bdce9e49a190cc97bfc22c96738
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - workflow_dispatch
     expected_jobs:
@@ -80,9 +80,9 @@ workflow_registry:
   release-verifier:
     workflow_id: '346919672'
     active_path: .github/workflows/bcf-release-verifier.yml
-    trusted_workflow_blob_oid: ecb8e8b812e8052a805e6f089faf70580b2d331a
-    trusted_workflow_sha256: b3c0f451e4a2076327b76c08bd8c28fb12f99526e518b9cbe2978e4f907c35b2
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: 5de22c710734d2c74baecc744e0594a4985935e8
+    trusted_workflow_sha256: da229182848a27df1ee0a75bdfe0fc3309c33a64a3668f40d86e70c10c6407c1
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - workflow_run
     expected_jobs:
@@ -91,9 +91,9 @@ workflow_registry:
   release-publisher:
     workflow_id: '346919671'
     active_path: .github/workflows/bcf-release-publisher.yml
-    trusted_workflow_blob_oid: ac54f7e375fb4f2e1e164494220b8888c3d9cb7c
-    trusted_workflow_sha256: 2bd9ea17d91d8a7d100a242886d0cf0c844c6b2e1e8b9f146c2211b7c200d602
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: 882d91d3abb725f85af03549c5a48954ff01d8e0
+    trusted_workflow_sha256: 3e233ae4fd4bf767fb19ef1786efc6f40408d7cc5e6d92ac514e98853fa4b2db
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - workflow_run
     expected_jobs:
@@ -102,9 +102,9 @@ workflow_registry:
   authority-canary:
     workflow_id: '346919667'
     active_path: .github/workflows/bcf-authority-canary.yml
-    trusted_workflow_blob_oid: 6e0a7c7176ea65ebc9493b0eee9e18d7aa135a45
-    trusted_workflow_sha256: 4875f52051c78c834d342a4bcf1f5a1ad9669ae4e07c9ce7e5cd29582cf62e05
-    trusted_workflow_definition_commit: 97e88e70b215c50d2b469c9d485a9a5e8816bd4f
+    trusted_workflow_blob_oid: b1054e539d0fa54b23861c883d20d2160be49d23
+    trusted_workflow_sha256: b2e50f7ee371cb76d3cb5896f7727ac63f65ce4716a8dc7fda81f96ea135e55d
+    trusted_workflow_definition_commit: f26d4c80fd2645de623efde4c85c98891556a9af
     allowed_events:
     - workflow_dispatch
     job_roles:
