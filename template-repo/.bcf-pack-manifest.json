@@ -800,7 +800,7 @@
     },
     "scripts/_bcf_runtime/ci_graph_commands.py": {
       "operation": "copy",
-      "sha256": "3eed5ae1e71435be74ca66ac6ec1d7fe908282d60c086df518e5af220fa2ea77"
+      "sha256": "7a23ed2e4534b79bdd9e7948047bfc68e57fa41c4b4171b7195480ce8fc9e281"
     },
     "scripts/_bcf_runtime/ci_graph_compatibility.py": {
       "operation": "copy",
@@ -2042,6 +2042,18 @@
     "scripts/_bcf_runtime/semantic_yaml.py": {
       "operation": "copy",
       "sha256": "ecf7739ff3f0a7a44d8bab51dd8682d622f95d772f9b968646dcf026d5adc79b"
+    },
+    "scripts/_bcf_runtime/source_continuity.py": {
+      "operation": "copy",
+      "sha256": "fac677a2f93578a9b74a48ef65c9d493312468830bf0017680178e83f180845b"
+    },
+    "scripts/_bcf_runtime/source_continuity_inventory.py": {
+      "operation": "copy",
+      "sha256": "80a63a7c59d1d87b864c7fe4a2a3ea9f6b2e872afe91ba8d0fe7e915d5c989fb"
+    },
+    "scripts/_bcf_runtime/source_work_lineage.py": {
+      "operation": "copy",
+      "sha256": "1ca8f356f897b4120fa377015aeba3f71c52d5ccb26d54de54ca8aea12bfd627"
     },
     "scripts/_bcf_runtime/test_duration_observations.py": {
       "operation": "copy",
