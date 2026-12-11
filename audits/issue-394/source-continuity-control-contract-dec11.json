@@ -31,5 +31,18 @@
     "signing/trust/release changes",
     "rewriting existing safe-Git policies",
     "whole-phase closure claims"
-  ]
+  ],
+  "work_lineage_1_1": {
+    "status": "contract_before_implementation",
+    "invariant": "Stable bounded work identity must survive branch restarts; independent contributors and deliberate experiments remain valid.",
+    "identity": [
+      "id",
+      "contract",
+      "requirements",
+      "scope"
+    ],
+    "attempts": "Exact local common-dir/ref identity, contributor, state, relation, predecessor IDs and reason. Each workstream has one initial attempt; subsequent collaboration/experiment/continuation/replacement must link earlier attempts.",
+    "replacement": "Continuation/replacement binds each predecessor to a still-retained exact ref+commit. Dirty predecessor source cannot be conserved by a Git-ref assertion alone; refuse that replacement until independently preserved. Observation never grants deletion or proof reuse.",
+    "compatibility": "Registry1.0 stays ownership-only and explicitly reports lineage unavailable;1.1 requires workstreams and validates selected owner lineage. Similarity heuristics are not implemented or trusted as equivalence."
+  }
 }

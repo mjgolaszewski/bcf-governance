@@ -8,5 +8,18 @@
   "scope": "Real Git workspace observations behind existing graph-audit command with unrelated graph compilation stub. Missing requested source-continuity handling causes missing field RED; this is not a published CLI bypass, unsafe acceptance or runtime qualification.",
   "raw": "audits/issue-394/raw/source-continuity-control-dec11/contract-red.xml.gz",
   "xml_sha256": "dad37287e1f6a416aeb1a6f70770b7f27991e83104d0026486f2b0bbf511cd02",
-  "concurrency": "Registered dirty/unmerged independent contributors must remain permitted."
+  "concurrency": "Registered dirty/unmerged independent contributors must remain permitted.",
+  "work_lineage_1_1": {
+    "failed": 6,
+    "passed": 19,
+    "errors": 0,
+    "scope": "New1.1 lineage registry is rejected by1.0 parser; feature contract RED only, not unsafe-acceptance evidence.",
+    "source_sha256": {
+      "bcf_governance/tooling/source_continuity.py": "08bb03cb3a92d277782c49c70607254408532e5f92fdec62c5df41bbbb42e678",
+      "bcf_governance/tooling/source_continuity_inventory.py": "6e9356536c7df75b6e7e6c53c9ce8f1ac3a4f8ab5a8caa72bc948d2b7a60c82e",
+      "bcf_governance/tooling/ci_graph_commands.py": "c30f0a466a425faf159fede6c6755749a53ee1ed0278d0a6c645f70edd695e26"
+    },
+    "raw": "audits/issue-394/raw/source-continuity-control-dec11/work-lineage-red.xml.gz",
+    "xml_sha256": "104365efb1af29cc648dcf1b5d695fd55c21924fb3f5ccc77f1fd5a9324c3747"
+  }
 }
