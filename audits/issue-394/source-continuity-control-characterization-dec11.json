@@ -1,0 +1,12 @@
+{
+  "authority": false,
+  "subject": "ae8ee3574b174648fb91653e7053093c98262065",
+  "tests": 13,
+  "failed": 12,
+  "passed": 1,
+  "errors": 0,
+  "scope": "Real Git workspace observations behind existing graph-audit command with unrelated graph compilation stub. Missing requested source-continuity handling causes missing field RED; this is not a published CLI bypass, unsafe acceptance or runtime qualification.",
+  "raw": "audits/issue-394/raw/source-continuity-control-dec11/contract-red.xml.gz",
+  "xml_sha256": "dad37287e1f6a416aeb1a6f70770b7f27991e83104d0026486f2b0bbf511cd02",
+  "concurrency": "Registered dirty/unmerged independent contributors must remain permitted."
+}
