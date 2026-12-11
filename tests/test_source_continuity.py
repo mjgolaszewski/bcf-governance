@@ -335,3 +335,128 @@ def test_different_work_id_cannot_hide_same_declared_scope(workspace, capsys):
     registry["workstreams"].append(duplicate)
     code, report = run(active, registry, capsys)
     assert code == 1 and "duplicate_work_identity" in kinds(report)
+
+
+def test_same_contributor_can_run_explicit_parallel_experiment(workspace, capsys):
+    active, registry = workspace
+    old = active.parent / "old"
+    git(active, "worktree", "add", "-b", "old", str(old))
+    (old / "docs/guide.txt").write_text("unfinished original approach\\n")
+    registry["copies"].append(copy(old, "alice"))
+    lineage(registry, [attempt(active, "old", "refs/heads/old"),
+                       attempt(active, "experiment", "refs/heads/alice", relation="experiment",
+                               predecessors=["old"])])
+    code, report = run(active, registry, capsys)
+    assert code == 0 and report["ready"]
+
+
+def test_distinct_scopes_under_same_requirements_can_progress_independently(workspace, capsys):
+    active, registry = workspace
+    git(active, "branch", "other-scope")
+    lineage(registry, [attempt(active, "first", "refs/heads/alice")])
+    second = {"id": "work-2", "contract": "contracts/change.yml", "requirements": ["REQ-1"],
+              "scope": ["operation.other"],
+              "attempts": [attempt(active, "other", "refs/heads/other-scope", owner="bob")]}
+    registry["workstreams"].append(second)
+    registry["refs"].append({"common_dir": git(active, "rev-parse", "--path-format=absolute", "--git-common-dir"),
+                              "ref": "refs/heads/other-scope", "owner": "bob", "purpose": "other bounded scope",
+                              "retirement_boundary": "after integration"})
+    code, report = run(active, registry, capsys)
+    assert code == 0 and report["ready"]
+
+
+def test_own_registered_deferred_offline_work_does_not_block_selected_checkpoint(workspace, capsys):
+    active, registry = workspace
+    registry["copies"].append(copy(active.parent / "offline-own-work", "alice", "deferred"))
+    code, report = run(active, registry, capsys)
+    assert code == 0 and report["ready"]
+    assert not report["complete_workspace_reconciliation"]
+
+
+def test_registry_cannot_substitute_the_selected_project_identity(workspace, capsys):
+    active, registry = workspace
+    registry["repository"] = "https://example.invalid/different.git"
+    code, report = run(active, registry, capsys)
+    assert code == 1 and "repository_identity_mismatch" in kinds(report)
+
+
+def test_explicit_boundary_without_registry_is_rejected(workspace):
+    active, _ = workspace
+    from bcf_governance.tooling.ci_graph_contracts import CIGraphError
+    with pytest.raises(CIGraphError, match="source registry"):
+        ci_graph_commands.run_graph_command(argparse.Namespace(
+            graph_operation="audit", repo_root=active, format="json", source_owner=None,
+            source_registry=None, source_boundary="retirement"))
+
+
+def test_retirement_refuses_before_unnecessary_discovery(workspace, capsys, monkeypatch):
+    active, registry = workspace
+    from bcf_governance.tooling import source_continuity
+    def forbidden(*_args):
+        pytest.fail("absent retirement authority reached source discovery")
+    monkeypatch.setattr(source_continuity, "discover_sources", forbidden)
+    code, report = run(active, registry, capsys, boundary="retirement")
+    assert code == 1 and "retirement_authority_absent" in kinds(report)
+
+
+def test_public_cli_refuses_unregistered_source_before_graph_compilation(workspace):
+    active, registry = workspace
+    root = active.parent / "unregistered-archive"
+    (root / "bcf_governance").mkdir(parents=True)
+    (root / "bcf_governance/__init__.py").write_text("VALUE = 4\\n")
+    registry_path = active.parent / "registry.json"
+    registry_path.write_text(json.dumps(registry))
+    import sys
+    package_parent = Path(ci_graph_commands.__file__).resolve().parents[2]
+    program = ("import sys;sys.path.insert(0,sys.argv.pop(1));"
+               "from bcf_governance.cli import main;main(sys.argv[1:])")
+    result = subprocess.run(
+        [sys.executable, "-I", "-c", program, str(package_parent), "ci", "graph", "audit",
+         "--repo-root", str(active), "--source-registry", str(registry_path),
+         "--source-owner", "alice", "--source-boundary", "checkpoint", "--format", "json"],
+        capture_output=True, text=True, timeout=30, check=False,
+    )
+    assert result.returncode == 1, result.stderr
+    report = json.loads(result.stdout)["source_continuity"]
+    assert "unregistered_copy" in kinds(report)
+
+
+def test_selected_clone_origin_with_spaces_keeps_project_identity(workspace, capsys):
+    active, registry = workspace
+    renamed = active.parent / "alice project"
+    active.rename(renamed)
+    registry["copies"][0]["path"] = str(renamed)
+    peer = renamed.parent / "peer"
+    subprocess.run(["git", "clone", str(renamed), str(peer)], check=True, capture_output=True)
+    registry["copies"].append(copy(peer, "bob"))
+    code, report = run(peer, registry, capsys, owner="bob")
+    assert code == 0 and report["ready"]
+
+
+@pytest.mark.parametrize("version", [[], {}, 1])
+def test_non_string_registry_version_has_typed_refusal(workspace, capsys, version):
+    active, registry = workspace
+    registry["version"] = version
+    code, report = run(active, registry, capsys)
+    assert code == 1 and "invalid_registry" in kinds(report)
+
+
+def test_selected_branch_change_during_capture_is_not_a_stable_checkpoint(workspace, capsys, monkeypatch):
+    active, registry = workspace
+    git(active, "branch", "other")
+    registry["refs"].append({"common_dir": git(active, "rev-parse", "--path-format=absolute", "--git-common-dir"),
+                              "ref": "refs/heads/other", "owner": "alice", "purpose": "other work",
+                              "retirement_boundary": "after review"})
+    from bcf_governance.tooling import source_continuity_inventory
+    original = source_continuity_inventory._working_blob
+    switched = False
+    def switch_once(root, path):
+        nonlocal switched
+        if not switched:
+            git(root, "switch", "other")
+            switched = True
+        return original(root, path)
+    monkeypatch.setattr(source_continuity_inventory, "_working_blob", switch_once)
+    code, report = run(active, registry, capsys)
+    assert switched
+    assert code == 1 and "unavailable_source" in kinds(report)

@@ -1,0 +1,90 @@
+{
+  "kind": "source_continuity_control_source_verification",
+  "authority": false,
+  "contract_commits": [
+    "092faf95feefe8d940e5604edad662fee6a01a20",
+    "9aee1131bca43107f36eb3fff4ebf54041fb7e18"
+  ],
+  "source_sha256": {
+    "bcf_governance/tooling/ci_graph_commands.py": "7a23ed2e4534b79bdd9e7948047bfc68e57fa41c4b4171b7195480ce8fc9e281",
+    "bcf_governance/tooling/source_continuity.py": "fac677a2f93578a9b74a48ef65c9d493312468830bf0017680178e83f180845b",
+    "bcf_governance/tooling/source_continuity_inventory.py": "80a63a7c59d1d87b864c7fe4a2a3ea9f6b2e872afe91ba8d0fe7e915d5c989fb",
+    "bcf_governance/tooling/source_work_lineage.py": "1ca8f356f897b4120fa377015aeba3f71c52d5ccb26d54de54ca8aea12bfd627",
+    "tests/test_source_continuity.py": "e7c23239bd17b85d84879b2090b85481684a28a94337a6b74191210d67eb27cc"
+  },
+  "scoped_source_tests": 37,
+  "existing_consumers": 40,
+  "actual_repository_architecture_controls": 5,
+  "consolidated_unique_tests": 82,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "lint": "PASS",
+  "strict_mypy": "PASS four owners no-incremental existing strict config",
+  "bandit": "PASS unchanged -ll severity",
+  "semantic_ownership": {
+    "verdict": "conformant",
+    "blocking": 0,
+    "python_files": 1374
+  },
+  "raw": [
+    {
+      "path": "audits/issue-394/raw/source-continuity-control-dec11/final-affected.xml.gz",
+      "sha256": "f88b936a0a5a58c0c01d012928c5127250d13d026111754e27fb22d2734e9881",
+      "uncompressed_sha256": "e01a730ea33a60560e05a6bad31ee4e3c255556c7cc708b40fbfabe212d84795"
+    },
+    {
+      "path": "audits/issue-394/raw/source-continuity-control-dec11/semantic-final.json.gz",
+      "sha256": "d6e7dcdf121a0958babf49514577eb328f2da250aaff889ade16cb0a2dd37d0e",
+      "uncompressed_sha256": "fbaf67d331dce70117b0ed2636979584b6f61aa3218faea5c9fe7806e5ce6126"
+    },
+    {
+      "path": "audits/issue-394/raw/source-continuity-control-dec11/command-36.stdout.gz",
+      "sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd",
+      "uncompressed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "audits/issue-394/raw/source-continuity-control-dec11/command-37.stdout.gz",
+      "sha256": "526be37fd719f886da29481818416ba9085b3d0d12413a72826d5e9fd6111fa0",
+      "uncompressed_sha256": "71144743c83babea384888a735db0c4daba3d4d7b7942b6839984bd5c21b52bb"
+    },
+    {
+      "path": "audits/issue-394/raw/source-continuity-control-dec11/command-38.stderr.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audits/issue-394/raw/source-continuity-control-dec11/actual-architecture-red.xml.gz",
+      "sha256": "f7046bf46abf93ed0a9bf06a30193187ab88fe3cce18772bb0d7049366e87249",
+      "uncompressed_sha256": "33359943d21555907672b88b65e1a0a79138d2145c524786c9552320da891a40"
+    },
+    {
+      "path": "audits/issue-394/raw/source-continuity-control-dec11/origin-spaces-red.xml.gz",
+      "sha256": "28f6aa63cb9b9b19c50aa222d03bb37039df545c9d115188a9145507c66c7e19",
+      "uncompressed_sha256": "7aeaf959e2cba28fe225f109f00c35200fa304de146524319e61d838abe67e7d"
+    },
+    {
+      "path": "audits/issue-394/raw/source-continuity-control-dec11/typed-capture-red.xml.gz",
+      "sha256": "c6f057bf00d54e2450506fc9c194a0b50f5e77a480252b36647179983518a46a",
+      "uncompressed_sha256": "b4ddd2ac7d8096abca062f078a652be7e105e0242abc214bc29f51706154f253"
+    }
+  ],
+  "behavior": [
+    "Owned dirty/unmerged peers and explicitly deferred offline work allowed for selected clean checkpoint",
+    "Unknown project copies/local refs and contradictory ownership refuse before graph work",
+    "Registry1.1 checks declared bounded work lineage, explicit collaboration/experiment/replacement and retained exact predecessor ref/commit",
+    "Git-ref assertion cannot cover observed dirty predecessor source",
+    "Selected head/branch/index capture drift refuses; paths with spaces preserve local clone origin identity",
+    "Ordinary audit remains unchanged; actual public CLI refuses unknown source before graph compilation"
+  ],
+  "limits": [
+    "Explicit opt-in local query, not automatic preflight or branch-creation enforcement",
+    "Registry labels/contract IDs are declarations, not authenticated contributor or approved-policy certification",
+    "No semantic-similarity theorem; changing claimed scope/contract can require independent review",
+    "No complete workspace/source-conservation/retirement/native-model/provider/phase/release authority",
+    "Earlier feature REDs were missing control/unsupported1.1 format, not published CLI exploit or unsafe provider acceptance",
+    "Intermediate development RED observations retained as scoped diagnostics, not independently stamped historical source certification",
+    "Canonical private projections, full exact-candidate CI and fresh installed/provider qualification pending",
+    "All82whole requirements remain OPEN"
+  ]
+}

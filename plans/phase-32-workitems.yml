@@ -48,9 +48,11 @@ workitems:
   - contract-test
 - id: P32-P0-03
   priority: P0
-  status: TODO
+  status: IN_PROGRESS
   summary: Schema-validate and compile complete context-qualified lifecycle contracts through existing CI edges
   acceptance:
+  - Preserve concurrent owned contributor branches and dirty peer development; distinguish selected checkpoint from whole workspace reconciliation and retirement authority
+  - Track declared bounded work lineage across explicit collaboration experiment continuation and replacement; reject silent restarts and false predecessor retention without inferring semantic equivalence
   - Mechanically inventory workspace and source-history divergence and block retirement pending reviewed source dispositions
   - Declare one active checkout and branch per project with authoritative remote; register temporary worktrees by owner purpose
     and retirement boundary; distinguish historical local remotes from publication destinations

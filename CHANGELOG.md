@@ -8,6 +8,7 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Added
 
+- Add an explicit source-ownership decision to `bcf ci graph audit`: preserve concurrent contributors and deferred work while refusing unaccounted source at the selected checkpoint. Optional registry 1.1 tracks declared work lineage and exact retained predecessor refs across branch replacements; it grants no source-conservation, deletion or release authority.
 - Capture an explicitly selected committed application registry once and decode those same bound bytes, preserving existing registry return shapes and ordinary loader calls.
 - Support exact committed-source inventories and captured application-registry bytes while preserving ordinary loader and source-discovery calls.
 - Project and verify private schema resources for standalone runtimes so captured policy uses the executing consumer schema. These observations remain non-authoritative.
