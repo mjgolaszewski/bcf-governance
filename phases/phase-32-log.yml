@@ -32,7 +32,7 @@ workitems:
   status: IN_PROGRESS
   summary: Reconcile issues 354 215 298 343 345 and 352 against exact code tests and installed consumers
 - id: P32-P0-03
-  status: TODO
+  status: IN_PROGRESS
   summary: Schema-validate and compile complete context-qualified lifecycle contracts through existing CI edges
 - id: P32-P0-04
   status: TODO
