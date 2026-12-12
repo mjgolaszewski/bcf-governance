@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import io
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -44,9 +46,9 @@ def copy(path: Path, owner: str, state: str = "development") -> dict[str, str]:
             "retirement_boundary": "after reviewed integration", "state": state}
 
 
-def run(active: Path, registry: dict, capsys, *, boundary: str = "checkpoint", owner: str = "alice"):
+def run(active: Path, registry: dict | str, capsys, *, boundary: str = "checkpoint", owner: str = "alice"):
     path = active.parent / "registry.json"
-    path.write_text(json.dumps(registry))
+    path.write_text(registry if isinstance(registry, str) else json.dumps(registry))
     args = argparse.Namespace(graph_operation="audit", repo_root=active, format="json",
                               source_registry=path, source_boundary=boundary, source_owner=owner)
     code = 0
@@ -460,3 +462,127 @@ def test_selected_branch_change_during_capture_is_not_a_stable_checkpoint(worksp
     code, report = run(active, registry, capsys)
     assert switched
     assert code == 1 and "unavailable_source" in kinds(report)
+
+
+@pytest.mark.parametrize("field", ["version", "repository", "owner", "owner-alias"])
+def test_registry_duplicate_json_fields_refuse_before_graph_work(workspace, capsys, monkeypatch, field):
+    active, registry = workspace
+    raw = json.dumps(registry)
+    if field == "version":
+        raw = raw.replace('"version": "1.0"', '"version": "1.1", "version": "1.0"')
+    elif field == "repository":
+        value = json.dumps(registry["repository"])
+        raw = raw.replace('"repository": ' + value, '"repository": ' + value + ', "repository": ' + value)
+    else:
+        key = '"owner"' if field == "owner" else '"\\u006fwner"'
+        raw = raw.replace('"owner": "alice"', '"owner": "bob", ' + key + ': "alice"')
+    def forbidden(_root):
+        pytest.fail("ambiguous registry reached dependent graph work")
+    monkeypatch.setattr(ci_graph_commands, "audit_ci_graph", forbidden)
+    code, report = run(active, raw, capsys)
+    assert code == 1 and "invalid_registry" in kinds(report)
+
+
+@pytest.mark.parametrize("extra", [0, 1])
+def test_registry_byte_limit_preserves_the_exact_valid_boundary(workspace, capsys, extra):
+    active, registry = workspace
+    raw = json.dumps(registry)
+    raw += " " * (8 * 1024**2 + extra - len(raw.encode("utf-8")))
+    code, report = run(active, raw, capsys)
+    assert code == extra
+    assert report["ready"] is (extra == 0)
+    if extra:
+        assert "invalid_registry" in kinds(report)
+
+
+def _watch_registry_reads(monkeypatch, path: Path, *, allow_first_unbounded: bool = False):
+    """Observe the public I/O port, independently of the registry reader's helper."""
+    original = io.open
+    reads = []
+    class Reader:
+        def __init__(self, stream):
+            self.stream = stream
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return self.stream.__exit__(*args)
+        def __getattr__(self, name):
+            return getattr(self.stream, name)
+        def read(self, size: int = -1):
+            reads.append(size)
+            if not (allow_first_unbounded and len(reads) == 1):
+                assert 0 <= size <= 8 * 1024**2 + 1, "registry allocated an unbounded payload read"
+            return self.stream.read(size)
+    def opened(file, mode="r", *args, **kwargs):
+        stream = original(file, mode, *args, **kwargs)
+        if "r" in mode:
+            actual, expected = os.fstat(stream.fileno()), path.stat()
+            if (actual.st_dev, actual.st_ino) == (expected.st_dev, expected.st_ino):
+                return Reader(stream)
+        return stream
+    monkeypatch.setattr(io, "open", opened)
+    return reads
+
+
+def test_registry_payload_reads_are_bounded_before_allocation(workspace, capsys, monkeypatch):
+    active, registry = workspace
+    reads = _watch_registry_reads(monkeypatch, active.parent / "registry.json")
+    code, report = run(active, registry, capsys)
+    assert code == 0 and report["ready"] and reads
+
+
+def test_registry_growth_during_capture_has_bounded_typed_refusal(workspace, capsys, monkeypatch):
+    active, registry = workspace
+    path = active.parent / "registry.json"
+    from bcf_governance.tooling import source_continuity
+    original = source_continuity.discover_sources
+    changed = False
+    def grow(*args, **kwargs):
+        nonlocal changed
+        result = original(*args, **kwargs)
+        with path.open("r+b") as stream:
+            stream.truncate(8 * 1024**2 + 1)
+        changed = True
+        return result
+    _watch_registry_reads(monkeypatch, path, allow_first_unbounded=True)
+    monkeypatch.setattr(source_continuity, "discover_sources", grow)
+    code, report = run(active, registry, capsys)
+    assert changed and code == 1 and not report["ready"]
+    assert kinds(report) & {"registry_changed_during_capture", "registry_unavailable_after_capture"}
+
+
+def test_registry_identical_bytes_do_not_conceal_file_replacement(workspace, capsys, monkeypatch):
+    active, registry = workspace
+    path = active.parent / "registry.json"
+    from bcf_governance.tooling import source_continuity
+    original = source_continuity.discover_sources
+    def replace(*args, **kwargs):
+        result = original(*args, **kwargs)
+        replacement = path.with_suffix(".replacement")
+        replacement.write_bytes(path.read_bytes())
+        replacement.replace(path)
+        return result
+    monkeypatch.setattr(source_continuity, "discover_sources", replace)
+    code, report = run(active, registry, capsys)
+    assert code == 1 and "registry_changed_during_capture" in kinds(report)
+
+
+def test_registry_symlink_replacement_cannot_be_a_stable_input(workspace, capsys, monkeypatch):
+    active, registry = workspace
+    path = active.parent / "registry.json"
+    target = path.with_suffix(".original")
+    target.write_text(json.dumps(registry))
+    original = Path.lstat
+    changed = False
+    def replace(self, *args, **kwargs):
+        nonlocal changed
+        result = original(self, *args, **kwargs)
+        if self == path and not changed:
+            path.unlink()
+            path.symlink_to(target)
+            changed = True
+        return result
+    monkeypatch.setattr(Path, "lstat", replace)
+    code, report = run(active, registry, capsys)
+    assert changed and code == 1 and not report["ready"]
+    assert kinds(report) & {"invalid_registry", "registry_changed_during_capture", "registry_unavailable_after_capture"}

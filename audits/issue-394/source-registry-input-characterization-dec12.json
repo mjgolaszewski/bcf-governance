@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "baseline_production_commit": "4ec5ae1777a0744ab2eebe468f05f60cc5c8100f",
+  "production_sha256": {
+    "bcf_governance/tooling/ci_graph_commands.py": "7a23ed2e4534b79bdd9e7948047bfc68e57fa41c4b4171b7195480ce8fc9e281",
+    "bcf_governance/tooling/source_continuity.py": "fac677a2f93578a9b74a48ef65c9d493312468830bf0017680178e83f180845b",
+    "bcf_governance/tooling/source_continuity_inventory.py": "80a63a7c59d1d87b864c7fe4a2a3ea9f6b2e872afe91ba8d0fe7e915d5c989fb",
+    "bcf_governance/tooling/source_work_lineage.py": "1ca8f356f897b4120fa377015aeba3f71c52d5ccb26d54de54ca8aea12bfd627"
+  },
+  "contract_tests_sha256": "ae08c7686046fa4c1c08806856c6973f5bac3a796f4588fd303d26b3ea571fe4",
+  "results": {
+    "new_controls": 10,
+    "expected_feature_failures": 8,
+    "compatibility_passes": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classification": "Raw duplicate keys reached the dependent graph fixture; identical-byte and symlink replacements were admitted by local query; unbounded I/O requests were intercepted by the public I/O fixture. These are local fixture observations, not provider/native approval, memory-exhaustion execution or whole source conservation.",
+  "raw": [
+    {
+      "path": "audits/issue-394/raw/source-registry-input-dec12/registry-contract-red.xml.gz",
+      "raw_sha256": "e36c90210a0ebed6c1e7c640fd548c17fd03029f38a39e9c2de0afe714ef4f11",
+      "compressed_sha256": "b01ade2dd8dfd1a532997eb9a727e742cd34c0b5a08f0bf24dda2dbecd529fcd"
+    },
+    {
+      "path": "audits/issue-394/raw/source-registry-input-dec12/command-1.stdout.gz",
+      "raw_sha256": "4f4ce7eb9626b18a728d0b7e4b215b1ed279c8d3d78e5ea4b8111eecba1b5971",
+      "compressed_sha256": "15255268a0c5d2cda7d1989ecd38635f4d14be562ec64dab1c48b5cd0166468f"
+    },
+    {
+      "path": "audits/issue-394/raw/source-registry-input-dec12/command-1.stderr.gz",
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compressed_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    }
+  ],
+  "source_test_context": "Exact new test bytes ran against unchanged4ec5 production before implementation; tests were not yet committed at execution and are preserved in this contract checkpoint.",
+  "whole_requirements_closed": 0
+}
