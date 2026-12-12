@@ -7,7 +7,7 @@ from bcf_governance.tooling.evidence_storage_github_api import GitHubEvidenceAPI
 from bcf_governance.tooling.protection_inspection_client import ProtectionInspectionClient
 
 @pytest.mark.parametrize("consumer", ["json", "release", "evidence", "protection"])
-@pytest.mark.parametrize("raw", [b'{"id":1,"id":2}', b'{"id":1,"\\u0069d":1}', b'{"value":NaN}', b'{"value":1e9999}', b'"\xff"', b'[' * 20000 + b'0' + b']' * 20000])
+@pytest.mark.parametrize("raw", [b'{"id":1,"id":2}', b'{"id":1,"\\u0069d":1}', b'{"value":NaN}', b'{"value":1e9999}', b'"\xff"', b'[' * 20000 + b'0' + b']' * 20000], ids=['duplicate', 'escaped-alias', 'nan', 'overflow', 'encoding', 'recursion'])
 def test_consumer_json_refusal_retires_response(monkeypatch, tmp_path, consumer, raw):
     body = BytesIO(raw)
     calls = []
