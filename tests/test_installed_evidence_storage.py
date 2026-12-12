@@ -281,7 +281,7 @@ def _provider(tmp_path: Path, api):
                 payload = api.releases.get(tag)
             elif path.startswith(prefix + "git/ref/tags/"):
                 tag = path.removeprefix(prefix + "git/ref/tags/")
-                payload = {"object": {"type": "commit", "sha": api.tags[tag]}}
+                payload = {"ref": f"refs/tags/{tag}", "object": {"type": "commit", "sha": api.tags[tag]}}
             elif path.startswith(prefix + "attestations/"):
                 payload = {"attestations": [{"subject_digest": path.rsplit("/", 1)[-1]}]}
             elif path.startswith(prefix + "releases/assets/"):

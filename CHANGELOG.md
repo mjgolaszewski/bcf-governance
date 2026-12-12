@@ -16,6 +16,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
+- Bound local source registry payload reads and reject duplicate JSON keys or file replacement during observation.
+
 - Bind returned provider commit and ref identities to their exact requested selectors. Reject opener changes to GET method or URL before retry, success-body consumption or optional release-absence mapping; unchanged valid reads retain their result shapes.
 
 - Reject fixed serial gate groups whose declared body budgets plus headroom exceed their outer job deadline. Fresh reference graphs partition these groups under the existing 45-minute budgets, adding deterministic producer and artifact parts; existing authored graphs require explicit reconciliation and inadequate singleton budgets refuse. This is necessary body admission, not complete deadline certification.
