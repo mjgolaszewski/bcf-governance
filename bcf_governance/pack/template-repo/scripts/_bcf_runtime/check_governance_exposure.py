@@ -13,6 +13,7 @@ from typing import Any
 
 import yaml
 
+from .nested_cli_runtime import cli_arguments
 from .repository_discovery import _SKIPPED_DIRECTORY_NAMES
 
 OUTPUT_FORMATS = {"text", "json"}
@@ -200,6 +201,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     args = _parser().parse_args(argv)
     report = scan_exposures(args.repo_root, paths=args.path)
     if args.output_format == "json":

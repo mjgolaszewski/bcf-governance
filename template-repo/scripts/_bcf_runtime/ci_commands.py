@@ -51,6 +51,7 @@ from .local_pr_context import (
     LocalPRError,
     run_local_pr_validation,
 )
+from .nested_cli_runtime import cli_arguments
 from .ordinary_protection_projection import (
     apply_ordinary_protection_projection,
     project_ordinary_protection,
@@ -295,6 +296,7 @@ def main(
     *,
     provider_settings: GitHubProviderSettings | None=None,
 ) -> None:
+    argv = cli_arguments(argv)
     provider_settings = _default_github_provider_settings() if provider_settings is None else provider_settings
     args = _parser().parse_args(argv)
     try:

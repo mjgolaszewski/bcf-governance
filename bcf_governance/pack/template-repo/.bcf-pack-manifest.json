@@ -564,7 +564,7 @@
     },
     "scripts/_bcf_runtime/check_governance_exposure.py": {
       "operation": "copy",
-      "sha256": "6366e641235c7f68f178308f583c9f7b83071b3736bda9f92cafa2c06c9dc7eb"
+      "sha256": "306d0a49ef373bb077afe3fde7552ae0beafd584c4d9b5ac3141b8fcc383bc87"
     },
     "scripts/_bcf_runtime/ci_adopt_github.py": {
       "operation": "copy",
@@ -612,7 +612,7 @@
     },
     "scripts/_bcf_runtime/ci_commands.py": {
       "operation": "copy",
-      "sha256": "403f27d6ab408fccc9db6c4073203860b02521cee25e26c6e9d29878337a9fc0"
+      "sha256": "279e76c32162a3367a1af0ad3e7616bb42428b09e528186d7c64687e237382fa"
     },
     "scripts/_bcf_runtime/ci_controller_adoption.py": {
       "operation": "copy",
@@ -620,7 +620,7 @@
     },
     "scripts/_bcf_runtime/ci_controller_builder.py": {
       "operation": "copy",
-      "sha256": "47983935fe7857ffef14b9ffbdd5bccc9fabbe3463c1846d24e2be6560e9624c"
+      "sha256": "ee7d4049239fca29b56d92093708d180609878d5f740b2272203423e72acd7d8"
     },
     "scripts/_bcf_runtime/ci_controller_custody_auth.py": {
       "operation": "copy",
@@ -712,7 +712,7 @@
     },
     "scripts/_bcf_runtime/ci_github_commands.py": {
       "operation": "copy",
-      "sha256": "f9c14ebd63e66c4bf33b0bb5019f4ab6cd8288ecfa5d0cbdc137dc01bd54de03"
+      "sha256": "5c486ba7f7c759bdb4de075fd68ff91ed11e657739abe0beaab670d844ce2f1c"
     },
     "scripts/_bcf_runtime/ci_github_controller.py": {
       "operation": "copy",
@@ -956,11 +956,11 @@
     },
     "scripts/_bcf_runtime/cleanup_ci_resources.py": {
       "operation": "copy",
-      "sha256": "76671fd8a2cd97fb1b790ee10c749abce723370934ac1b3f4ec824a26d45e31a"
+      "sha256": "db4b962c4a7890a60de7910c34e403cb4064a672ea9dc8e4e119355d2b62e5a4"
     },
     "scripts/_bcf_runtime/cleanup_governance_pack.py": {
       "operation": "copy",
-      "sha256": "925400d00273a9cc2f38a8ad29b7b74662d77db2c92923bc4e2b04b3595f4787"
+      "sha256": "c3d313231fe84819795229e00331d0b8de0fb2cf9b189d44a430db20dbdee4af"
     },
     "scripts/_bcf_runtime/controller_custody.py": {
       "operation": "copy",
@@ -980,7 +980,7 @@
     },
     "scripts/_bcf_runtime/doctor_governance_pack.py": {
       "operation": "copy",
-      "sha256": "34e01ff9acdc60785dddcdacf79c8a5549b30da96e03d16c26cd1cad7aa0bc17"
+      "sha256": "b5a3d5116d18fcc50bd092e336e4d8df7483883dd485eaf33a3156e2712862a6"
     },
     "scripts/_bcf_runtime/editorial_audit_projection.py": {
       "operation": "copy",
@@ -1072,7 +1072,7 @@
     },
     "scripts/_bcf_runtime/evidence_storage_commands.py": {
       "operation": "copy",
-      "sha256": "89643509a30be1a372ea179c1055e897be68b09d17b01d53894fab7b760dce63"
+      "sha256": "13a9cb377ee9ff5bd6aeff1bb79c4dfb66981df2c41cb90a5c2d942e9e89f8e6"
     },
     "scripts/_bcf_runtime/evidence_storage_contracts.py": {
       "operation": "copy",
@@ -1156,7 +1156,7 @@
     },
     "scripts/_bcf_runtime/governance_evidence.py": {
       "operation": "copy",
-      "sha256": "7913f1b14274c934f4eb7bbc16562cd96392fd02b731e87c2f1ef65839070267"
+      "sha256": "87d4cce6c8f0f21ad54dec889f77df37cc4c396a6b571fc8f252b9da8645aed7"
     },
     "scripts/_bcf_runtime/governance_install/__init__.py": {
       "operation": "copy",
@@ -1176,7 +1176,7 @@
     },
     "scripts/_bcf_runtime/governance_install/cli.py": {
       "operation": "copy",
-      "sha256": "c8004e4c12cd7b0c5c9cf0190a5b6a429f1750865faf454fd319d4a1c1b3b525"
+      "sha256": "a002a75e3c1be59e1587d9fc57b819873f64f91d05e46f3643de49307dd94bc0"
     },
     "scripts/_bcf_runtime/governance_install/existing_adoption.py": {
       "operation": "copy",
@@ -1240,7 +1240,7 @@
     },
     "scripts/_bcf_runtime/governance_truth_cli.py": {
       "operation": "copy",
-      "sha256": "4ab1758b1bb7d38282d562877859eeecd3e61461208f3346c722b69490fe1f52"
+      "sha256": "c423593005dba936b1466303980a5ba1236bad0ea73d5935b0aa3a3a5d8149e8"
     },
     "scripts/_bcf_runtime/governance_truth_support.py": {
       "operation": "copy",
@@ -1350,7 +1350,7 @@
     },
     "scripts/_bcf_runtime/governance_validation/runner.py": {
       "operation": "copy",
-      "sha256": "b3cf3d632ceba5339b74c6f141c3bb8fe027355f4aeada0fbcede2fa8a56392b"
+      "sha256": "61be121465969ed67c7199ae796ce1600a910e2b4adc0e303f32caee35b88dbc"
     },
     "scripts/_bcf_runtime/governance_validation/runtime_custody.py": {
       "operation": "copy",
@@ -1392,7 +1392,7 @@
     },
     "scripts/_bcf_runtime/interpreter_environment.py": {
       "operation": "copy",
-      "sha256": "b43caf3e5372f3cbb3c7a4fea2504793371e8affd45470ca2aec1ed42dd0a075"
+      "sha256": "5bace55b7ae259e470265104ed475a4f7e90965880edafbff186cd1ed04ba391"
     },
     "scripts/_bcf_runtime/interpreter_environment_launchers.py": {
       "operation": "copy",
@@ -1428,11 +1428,11 @@
     },
     "scripts/_bcf_runtime/migrate_contracts.py": {
       "operation": "copy",
-      "sha256": "4c65929a04e6a3ec2384b92cddaf8716cd0fec46b4c5ffd9c6228323719a4848"
+      "sha256": "955693da0200a94ada03b8fcbf22edb8615821db472d54074994fd06c5be2f53"
     },
     "scripts/_bcf_runtime/migrate_governance_evidence.py": {
       "operation": "copy",
-      "sha256": "0a0606ba63715f58ff364d3f53e54cd735d849e98e0bdf2eb743b1cf58d75335"
+      "sha256": "00d5d09cb57efb6308a2e1c3433b0d674fdc9b76cd4561f416234f9d45553f4b"
     },
     "scripts/_bcf_runtime/native_archive_subject.py": {
       "operation": "copy",
@@ -1456,7 +1456,7 @@
     },
     "scripts/_bcf_runtime/nested_cli_runtime.py": {
       "operation": "copy",
-      "sha256": "6098c4bdcfceabb8461b212e0e81d0fbebb9f7d8d71c8a7a28c21f453e82d9c2"
+      "sha256": "0aacbeb6b3df717fcc42a8e7487a55aceab84d79a9be0a868c3f069a4c9c02d6"
     },
     "scripts/_bcf_runtime/operational_observations.py": {
       "operation": "copy",
@@ -1472,7 +1472,7 @@
     },
     "scripts/_bcf_runtime/preflight.py": {
       "operation": "copy",
-      "sha256": "186c11285f2832c6b75a672832ac8edd3f4a0c4b9d9b53e5904c2e1eca3b368d"
+      "sha256": "759766f38712b072be99eaebad6b94575bb7c5d417de813ab25031bec0cc12fa"
     },
     "scripts/_bcf_runtime/prior_evidence_receipts.py": {
       "operation": "copy",
@@ -1488,7 +1488,7 @@
     },
     "scripts/_bcf_runtime/profile_governance.py": {
       "operation": "copy",
-      "sha256": "bb9fc0065ee734d938349ccf2984ed44d0cd52b4be38a2278f5e097bf94c2b54"
+      "sha256": "b81831d00f1ba1d4338a37e5393b336515b986aa769841e6a5ff4f5223c588fa"
     },
     "scripts/_bcf_runtime/profile_surface_generation.py": {
       "operation": "copy",
@@ -1528,7 +1528,7 @@
     },
     "scripts/_bcf_runtime/publish_audit.py": {
       "operation": "copy",
-      "sha256": "63abb8dfd3f2acae183bc0b6b8b315aad401c20e32a3bc9ed8955a7a4359dc5e"
+      "sha256": "d3481202a74f393cb56aaedba69f27438f55053b5bcf8961b73c6d577ef9b0ab"
     },
     "scripts/_bcf_runtime/python_runtime_selection.py": {
       "operation": "copy",
@@ -1885,7 +1885,7 @@
     },
     "scripts/_bcf_runtime/scaffold_governance_artifacts.py": {
       "operation": "copy",
-      "sha256": "be133285a09853714b39511e7bd60a2593634e5d4e3c2446bd38198d283f66e5"
+      "sha256": "47871782ec0d0a84da508051b255fa97d78031d252a0560b9fa16300ef8dd966"
     },
     "scripts/_bcf_runtime/scheduled_control_execution.py": {
       "operation": "copy",
@@ -1977,7 +1977,7 @@
     },
     "scripts/_bcf_runtime/semantic_ownership_scan.py": {
       "operation": "copy",
-      "sha256": "e732ad902552a6db2c8bfaf0a1f63e80341249e5bf44cab8ea3ec47ad33ad277"
+      "sha256": "262475308c6853d102df24bf3149f2655e82633a35cb442fed93df95e6f42500"
     },
     "scripts/_bcf_runtime/semantic_ownership_typescript.mjs": {
       "operation": "copy",
@@ -2061,7 +2061,7 @@
     },
     "scripts/_bcf_runtime/test_manifests.py": {
       "operation": "copy",
-      "sha256": "471a998766329cd6028a29c40a3271f5e52739f2079352c5aa3c06b234408894"
+      "sha256": "4a49e66d9463d50e83d10b6c9385462ab2fed99cdf91432c876d7d0a9bdd5d10"
     },
     "scripts/_bcf_runtime/test_splinter_proofs.py": {
       "operation": "copy",

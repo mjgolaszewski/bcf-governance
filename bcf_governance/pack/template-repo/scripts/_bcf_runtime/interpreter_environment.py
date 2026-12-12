@@ -43,6 +43,7 @@ from .interpreter_locked_project import (
     verify_locked_runtime,
     verify_locked_source,
 )
+from .nested_cli_runtime import cli_arguments
 from .python_runtime_selection import (
     PythonRuntimeSelectionError,
     select_materialization_base,
@@ -736,6 +737,7 @@ def _sha256_text(value: str) -> str:
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     parser = argparse.ArgumentParser(
         description="Check or apply the governed interpreter dependency projection."
     )

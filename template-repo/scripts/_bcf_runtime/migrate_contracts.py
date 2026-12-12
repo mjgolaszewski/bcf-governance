@@ -15,6 +15,7 @@ import yaml
 from .governance_install.transaction import apply_transaction
 from .governance_install.validation import run_validation
 from .governance_profiles import apply_profile_contract, load_contract, promote
+from .nested_cli_runtime import cli_arguments
 from .profile_governance import MANAGED_PROFILE_PATHS
 
 
@@ -168,6 +169,7 @@ def apply_contract_migration(repo_root: Path) -> ContractMigrationPlan:
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     parser = argparse.ArgumentParser(description="Migrate readable legacy BCF contracts.")
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     mode = parser.add_mutually_exclusive_group(required=True)
