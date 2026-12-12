@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "document": {
+    "kind": "bounded-development-contract",
+    "name": "Immediate controller continuity validity admission",
+    "status": "contract_first"
+  },
+  "phase": "P32",
+  "workitem": "P32-P0-01",
+  "priority": "immediate_implementation",
+  "requirements": [
+    "I31",
+    "AC27",
+    "AC28",
+    "AC30"
+  ],
+  "integration_base": "a8fe517d218cc1931d6481c12358ae97c5e0b219",
+  "invariant": "Required controller inputs must cover the consuming operation horizon; malformed or inadequate declared retention cannot admit downstream work.",
+  "owner": "existing controller_custody lifetime law, routine_controller_provider collection and ci_authority_contracts timestamp parser",
+  "primitive": "exact string timestamp admission and comparison against an explicitly requested validity horizon",
+  "operation": "existing controller-rotation resolve, optional --valid-through tightening",
+  "producer": "existing authenticated transition collection and exact selected-controller artifact inventory",
+  "consumer": "existing resolver and CLI; existing chain, digest, role and identity checks remain mandatory",
+  "targets": [
+    "bcf_governance/tooling/controller_custody.py",
+    "bcf_governance/tooling/routine_controller_provider.py",
+    "bcf_governance/tooling/routine_controller_commands.py"
+  ],
+  "tests": [
+    "tests/test_routine_controller_provider.py"
+  ],
+  "positive": [
+    "Unchanged legacy resolve shape and behavior without horizon",
+    "Complete authenticated inputs strictly outlive requested horizon",
+    "Obsolete absorbed transitions excluded before lifetime checks"
+  ],
+  "negative": [
+    "Malformed or callback-bearing expiry",
+    "Missing expiry for requested horizon",
+    "Expiry before or exactly at horizon before artifact download",
+    "Invalid horizon before provider discovery",
+    "Missing duplicate expired or wrong-provenance selected controller artifact"
+  ],
+  "evidence_limits": [
+    "Fixture authority is not live provider certification",
+    "Unsupported new option RED is not an unsafe-acceptance counterfactual",
+    "Malformed expiry accepted by current source is a distinct genuine refusal counterfactual"
+  ],
+  "next_required_bindings": [
+    "Derive horizon from approved full execution/queue/approval envelope at canonical admission",
+    "Event-driven due scheduling and canonical normalization before earliest required expiry",
+    "Qualified protected recovery/new-base producer and consumer conformance"
+  ],
+  "operator_authority": {
+    "condition": "If original chain cannot be restored",
+    "action": "Restore environment with a new base link",
+    "conditions": [
+      "New break-glass controller resolves incident",
+      "Continuity prevention enters immediate implementation",
+      "Assurance remains paramount"
+    ],
+    "release_certification": false
+  },
+  "forbidden": [
+    "Guessed predecessor or fabricated provider receipt",
+    "Hand-edited pins or metadata",
+    "Changing chain validation or legacy published format fallback",
+    "Declaring automatic scheduling or whole requirement closure from this first admission slice"
+  ],
+  "authority": false,
+  "whole_requirement_closure": false,
+  "contract_red": {
+    "tests": 26,
+    "failures": 25,
+    "passes": 1,
+    "malformed_expiry_acceptance_cases": 6,
+    "unsupported_new_boundary_failures": 19,
+    "preparation_permission_failure_is_not_RED": true,
+    "authority": false
+  }
+}

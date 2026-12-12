@@ -1340,3 +1340,240 @@ def test_obsolete_transition_artifact_is_excluded_before_expired_bytes(
             api, "mjgolaszewski/bcf-governance", current=MAIN,
             normalization_subject=OLD,
         )
+# Controller continuity: exact provider retention and explicit operation horizon.
+VALIDITY_HORIZON = "2090-01-01T00:00:00Z"
+
+
+class _ExpiryText(str):
+    def replace(self, *_args, **_kwargs):
+        raise AssertionError("retention string callback must not execute")
+
+
+def _validity_transition_api(monkeypatch, *, expiry="2091-01-01T00:00:00Z"):
+    active = _active()
+    raw = _transition_zip(active)
+    artifact = {
+        "id": 50,
+        "name": provider.TRANSITION_ARTIFACT_PREFIX + active["transition_id"],
+        "digest": "sha256:" + provider._sha256(raw),
+        "expired": False,
+        "workflow_run": {
+            "id": 30,
+            "repository_id": int(MAIN.repository_id),
+            "head_repository_id": int(MAIN.repository_id),
+            "head_branch": MAIN.default_branch,
+            "head_sha": NEW,
+        },
+    }
+    if expiry != "absent":
+        artifact["expires_at"] = expiry
+    downloads = []
+
+    def download(*_args, **_kwargs):
+        downloads.append(True)
+        return raw
+
+    api = SimpleNamespace(
+        repository_artifacts=lambda *_a, **_k: (artifact,), artifact_bytes=download
+    )
+    monkeypatch.setattr(provider, "_is_ancestor", lambda *_a, **_k: True)
+    monkeypatch.setattr(provider, "resolve_run_subject", lambda *_a, **_k: MAIN)
+    monkeypatch.setattr(provider, "load_authority", lambda *_a, **_k: {})
+    monkeypatch.setattr(provider, "authenticate_role_run", lambda *_a, **_k: None)
+    return api, artifact, downloads
+
+
+@pytest.mark.parametrize(
+    "expiry",
+    (None, True, 0, "bad", "2091-01-01T00:00:00", _ExpiryText("2091-01-01T00:00:00Z")),
+)
+def test_controller_validity_malformed_expiry_refuses_before_download(
+    monkeypatch, expiry
+):
+    api, _artifact, downloads = _validity_transition_api(monkeypatch, expiry=expiry)
+    with pytest.raises(GitHubControllerError, match="expiry"):
+        provider._active_receipts(
+            api, "mjgolaszewski/bcf-governance", current=MAIN, normalization_subject=OLD
+        )
+    assert downloads == []
+
+
+@pytest.mark.parametrize("expiry", ("2089-12-31T23:59:59Z", VALIDITY_HORIZON, "absent"))
+def test_controller_validity_short_or_unknown_transition_refuses_before_download(
+    monkeypatch, expiry
+):
+    api, _artifact, downloads = _validity_transition_api(monkeypatch, expiry=expiry)
+    with pytest.raises(GitHubControllerError, match="validity|expiry"):
+        provider._active_receipts(
+            api,
+            "mjgolaszewski/bcf-governance",
+            current=MAIN,
+            normalization_subject=OLD,
+            valid_through=VALIDITY_HORIZON,
+        )
+    assert downloads == []
+
+
+def test_controller_validity_sufficient_transition_retains_authentication(monkeypatch):
+    api, _artifact, downloads = _validity_transition_api(monkeypatch)
+    result = provider._active_receipts(
+        api,
+        "mjgolaszewski/bcf-governance",
+        current=MAIN,
+        normalization_subject=OLD,
+        valid_through=VALIDITY_HORIZON,
+    )
+    assert result == (_active(),)
+    assert downloads == [True]
+
+
+@pytest.mark.parametrize(
+    "horizon", (True, 1, "bad", "2090-01-01T00:00:00", _ExpiryText(VALIDITY_HORIZON))
+)
+def test_controller_validity_invalid_horizon_precedes_provider_discovery(
+    monkeypatch, horizon
+):
+    def unexpected(*_args, **_kwargs):
+        raise AssertionError("provider discovery allocated for invalid horizon")
+
+    monkeypatch.setattr(provider, "_resolve_effective_controller_state", unexpected)
+    with pytest.raises(GitHubControllerError, match="validity"):
+        provider.resolve_effective_controller(
+            SimpleNamespace(),
+            repository="mjgolaszewski/bcf-governance",
+            valid_through=horizon,
+        )
+
+
+def _validity_selected_api(monkeypatch, *, expiry="2091-01-01T00:00:00Z"):
+    resolved = _resolved(NEW)
+    seen = []
+
+    def resolve(*_args, **kwargs):
+        seen.append(kwargs)
+        return resolved, ()
+
+    monkeypatch.setattr(provider, "_resolve_effective_controller_state", resolve)
+    pin = resolved["pin"]
+    artifact = {
+        "id": 20,
+        "name": pin["BCF_BOOTSTRAP_ARTIFACT_NAME"],
+        "digest": pin["BCF_BOOTSTRAP_ARTIFACT_DIGEST"],
+        "expired": False,
+        "expires_at": expiry,
+        "workflow_run": {
+            "id": 10,
+            "repository_id": 1207503211,
+            "head_repository_id": 1207503211,
+            "head_sha": NEW,
+        },
+    }
+    api = SimpleNamespace(artifacts=lambda *_a, **_k: (artifact,))
+    return api, artifact, resolved, seen
+
+
+@pytest.mark.parametrize(
+    "failure",
+    (
+        "expiry",
+        "missing",
+        "digest",
+        "name",
+        "repository",
+        "head",
+        "expired",
+        "duplicate",
+    ),
+)
+def test_controller_validity_selected_artifact_keeps_exact_custody(
+    monkeypatch, failure
+):
+    api, artifact, _resolved_value, _seen = _validity_selected_api(monkeypatch)
+    if failure == "expiry":
+        artifact["expires_at"] = VALIDITY_HORIZON
+    elif failure == "missing":
+        artifact.pop("expires_at")
+    elif failure == "digest":
+        artifact["digest"] = "sha256:" + "0" * 64
+    elif failure == "name":
+        artifact["name"] = "other-artifact"
+    elif failure == "repository":
+        artifact["workflow_run"]["repository_id"] = 7
+    elif failure == "head":
+        artifact["workflow_run"]["head_sha"] = OLD
+    elif failure == "expired":
+        artifact["expired"] = True
+    else:
+        api.artifacts = lambda *_a, **_k: (artifact, artifact)
+    with pytest.raises(GitHubControllerError, match="validity|expiry|artifact"):
+        provider.resolve_effective_controller(
+            api,
+            repository="mjgolaszewski/bcf-governance",
+            valid_through=VALIDITY_HORIZON,
+        )
+
+
+def test_controller_validity_selected_artifact_sufficient_and_legacy_shape(monkeypatch):
+    api, _artifact, resolved, seen = _validity_selected_api(monkeypatch)
+    assert (
+        provider.resolve_effective_controller(
+            api,
+            repository="mjgolaszewski/bcf-governance",
+            valid_through=VALIDITY_HORIZON,
+        )
+        == resolved
+    )
+    assert seen == [
+        {
+            "repository": "mjgolaszewski/bcf-governance",
+            "valid_through": VALIDITY_HORIZON,
+        }
+    ]
+
+
+def test_controller_validity_default_has_no_new_discovery_or_shape(monkeypatch):
+    api, _artifact, resolved, seen = _validity_selected_api(monkeypatch)
+    api.artifacts = lambda *_a, **_k: (_ for _ in ()).throw(
+        AssertionError("legacy new artifact discovery")
+    )
+    assert (
+        provider.resolve_effective_controller(
+            api, repository="mjgolaszewski/bcf-governance"
+        )
+        == resolved
+    )
+    assert seen == [{"repository": "mjgolaszewski/bcf-governance"}]
+
+
+def test_controller_validity_cli_forwards_explicit_horizon(monkeypatch, capsys):
+    from bcf_governance.tooling import routine_controller_commands as commands
+
+    seen = []
+    monkeypatch.setattr(commands, "environment_api", lambda: "api")
+    monkeypatch.setattr(commands, "github_output_path", lambda: None)
+    monkeypatch.setattr(commands, "github_output", lambda *_a, **_k: None)
+
+    def resolve(api, **kwargs):
+        seen.append((api, kwargs))
+        return _resolved()
+
+    monkeypatch.setattr(commands, "resolve_effective_controller", resolve)
+    commands.run_controller_rotation_command(
+        [
+            "resolve",
+            "--repository",
+            "mjgolaszewski/bcf-governance",
+            "--valid-through",
+            VALIDITY_HORIZON,
+        ]
+    )
+    assert seen == [
+        (
+            "api",
+            {
+                "repository": "mjgolaszewski/bcf-governance",
+                "valid_through": VALIDITY_HORIZON,
+            },
+        )
+    ]
+    assert json.loads(capsys.readouterr().out) == _resolved()
