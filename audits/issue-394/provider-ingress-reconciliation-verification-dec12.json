@@ -88,5 +88,12 @@
   ],
   "whole_requirements_closed": 0,
   "whole_requirements_open": 82,
-  "authority": false
+  "authority": false,
+  "canonical_initial_admission": {
+    "returncode": 1,
+    "seconds": 5.685386998113245,
+    "reason": "same-candidate state matrix missing",
+    "producer_or_provider_work": false,
+    "correction": "Add actual provider ingress and custody state matrix plus changelog; source owners unchanged"
+  }
 }
