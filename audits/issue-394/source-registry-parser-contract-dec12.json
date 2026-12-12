@@ -1,0 +1,7 @@
+{
+  "authority": false,
+  "baseline_commit": "69edb41ce4d03bbaac7cd2575b125d0d5aa8b59a",
+  "production_sha256": "94472cf2ae096c72d582439dfdddb798e7cd96f646dba64088c80edfc73172af",
+  "expected_red": 2,
+  "scope": "Typed malformed input refusal before graph; no authorization or whole requirement closure"
+}

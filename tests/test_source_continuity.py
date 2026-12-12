@@ -586,3 +586,20 @@ def test_registry_symlink_replacement_cannot_be_a_stable_input(workspace, capsys
     code, report = run(active, registry, capsys)
     assert changed and code == 1 and not report["ready"]
     assert kinds(report) & {"invalid_registry", "registry_changed_during_capture", "registry_unavailable_after_capture"}
+
+
+@pytest.mark.parametrize("malformation", ["deep_json", "cyclic_path"])
+def test_malformed_registry_returns_typed_refusal_before_graph(workspace, capsys, monkeypatch, malformation):
+    active, registry = workspace
+    def forbidden_graph(*args, **kwargs):
+        pytest.fail("malformed registry reached graph work")
+    monkeypatch.setattr(ci_graph_commands, "audit_ci_graph", forbidden_graph)
+    if malformation == "deep_json":
+        registry = '{"unexpected":' + '[' * 10000 + '0' + ']' * 10000 + '}'
+    else:
+        loop = active.parent / "cyclic-source"
+        loop.symlink_to(loop.name)
+        registry["discovery_roots"].append(str(loop))
+    code, report = run(active, registry, capsys)
+    assert code == 1 and not report["ready"]
+    assert kinds(report) == {"invalid_registry"}
