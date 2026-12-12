@@ -32,3 +32,7 @@ def test_consumer_json_refusal_retires_response(monkeypatch, tmp_path, consumer,
             ProtectionInspectionClient(token="fixture", repository="acme/project", repository_id=1, installation_id=2, observed_installation_id=2)._request("GET", "/repos/acme/project")
     assert body.closed
     assert calls == ["GET" if consumer in {"json", "protection"} else "POST"]
+
+@pytest.mark.parametrize("consumer", ["release", "evidence", "protection"])
+def test_empty_object_response_remains_invalid(monkeypatch, tmp_path, consumer):
+    test_consumer_json_refusal_retires_response(monkeypatch, tmp_path, consumer, b"")

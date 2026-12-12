@@ -61,6 +61,7 @@ execution_evidence:
   - bcf reconcile --repo-root . --python .venv/bin/python --apply
   - bcf cleanup --repo-root . --phase-retention-mode git-history --apply --yes --format json
   notes:
+  - Dec12 retained provider-ingress source533affected/5architecture/5owner strictmypy/lint/BanditPASS; real JSON ambiguity, limit-allocation and HTTP error retirement REDs repaired without new workers. Canonical/installed/fullCI/provider pending;0/82wholeclosed. audits/issue-394/provider-ingress-reconciliation-verification-dec12.json
   - Dec08 exact54ee canonical7producers/3986positive/204testcontrols+8othercontrols PASS; freshinstalled481PASS/817exactfiles, consolidatedreviewaccepted; PR452provider remains independent. No strict2.5or releasecredit. audits/issue-394/controller-support-terminal-verification-dec08.json
   - Dec08 followupmutation applicability d6ed RED6fail4pass,04d implementation,c3efe38affected+6architecture/lint/3filemypy PASS; existingpureownershared, actualoracles unchanged. Canonicalmirrors/fullfollowupqualification OPEN. audits/issue-394/mutation-admission-parity-verification-dec08.json
   - Dec08 actual0d10c1d2 admission refused incomplete providerinventory445declared/443returned beforetests; fourbounded reads retained. No sourcepin fallback or fullqualification. Remaining82requirements/dependencies refreshed in audits/issue-394/resume-assurance-status-dec08.json
