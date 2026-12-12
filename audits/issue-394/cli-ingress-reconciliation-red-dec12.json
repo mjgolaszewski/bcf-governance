@@ -1,0 +1,18 @@
+{
+  "subject": "785dc15ef807e17347181e857784a48e55ed14db",
+  "stage": "preimplementation source contract RED",
+  "tests": 188,
+  "failures": 159,
+  "errors": 0,
+  "skipped": 0,
+  "baseline_positive_observations": 29,
+  "seconds": 19.271142977988347,
+  "raw_junit_sha256": "fde9b6b85a2034d6b97403caa14d8249db3c16643ec08d42122f668513cbe2c1",
+  "limits": [
+    "Failure population includes missing cli_arguments helper and actual late argument/parser consumers; not every failure is an unsafe-acceptance counterfactual",
+    "New installed mutation fixtures are authored but unexecuted until canonical private/package projection",
+    "Strict source body store at ci_commands.py:461 and complete native/frame/model qualification remain unresolved"
+  ],
+  "authority": false,
+  "whole_requirement_advancement": false
+}
