@@ -30,7 +30,8 @@ from bcf_governance.tooling import (
 from bcf_governance.tooling.governance_install import cli as governance_install_cli
 from bcf_governance.tooling.nested_cli_runtime import cli_arguments
 
-COMMANDS: dict[str, Callable[[list[str] | None], object]] = {
+COMMANDS: dict[str, Callable[[list[str] | None], object]]
+COMMANDS = {
     "ci": ci_commands.main,
     "ci-github": ci_github_commands.main,
     "cleanup": cleanup_governance_pack.main,

@@ -12,6 +12,7 @@ phase:
 summary:
   outcome: planned
   highlights:
+  - "Dec12 CLI anchor repair contract658a0ea2: actual baseline search-count=0 reproduced; missing/ambiguous anchor controls preserved. Separate strict annotation restores original COMMANDS assignment;222 affected source/4architecture controls plus lint/strictmypy/BanditPASS. Prior6b6 freshinstalled1549PASS remains exact-subject only; submit preflight failure retained. Corrected canonical/installed/fullCI pending;0/82wholeclosed. audits/issue-394/cli-mutation-anchor-repair-verification-dec12.json"
   - "Dec12 retained CLI ingress contract1597404:188cases159RED/29baselinePASS to207unique affected sourcePASS including6architecture controls;23owners lint/strictmypy/BanditPASS. Existing shared helper guards21catalog routes plus package/builder/generated dispatch; launcher flags and handlers preserved. Canonical projection/fresh installed/fullCI pending; no native/frame/body or phase credit, all82wholeOPEN. audits/issue-394/cli-ingress-reconciliation-verification-dec12.json"
   - "Dec12 registry parser follow-up contract: two causal REDs on69edb; typed invalid-registry handling for nesting and cyclic paths under qualification, no fullCI or phase credit."
   - "Dec12 contracte1f1bffe10controls8RED/2PASS to47registry/92source-consumer-architecturePASS; bounded snapshots and duplicate-key refusal. Canonical4ec5 failed8installed fixture cases; tag fixture repaired, fresh installed/corrected fullCI pending. All82wholeOPEN. audits/issue-394/source-registry-input-contract-dec11.json"

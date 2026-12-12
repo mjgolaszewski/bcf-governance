@@ -12,10 +12,10 @@ import yaml
 from bcf_governance import cli
 from bcf_governance.tooling import ci_controller_builder
 from bcf_governance.tooling import nested_cli_runtime as owner
+from bcf_governance.tooling.governance_validation.common import GovernanceValidationError
 from bcf_governance.tooling.governance_validation.evidence_contracts import (
     _validate_gate_contract_registry,
 )
-from bcf_governance.tooling.governance_validation.common import GovernanceValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRYPOINTS = [
