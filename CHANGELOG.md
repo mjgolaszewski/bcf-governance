@@ -16,7 +16,7 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
-- Bound local source registry payload reads and reject duplicate JSON keys or file replacement during observation.
+- Bound local source registry payload reads, reject duplicate JSON keys or file replacement, and return typed refusals for excessive JSON nesting or cyclic source paths.
 
 - Bind returned provider commit and ref identities to their exact requested selectors. Reject opener changes to GET method or URL before retry, success-body consumption or optional release-absence mapping; unchanged valid reads retain their result shapes.
 

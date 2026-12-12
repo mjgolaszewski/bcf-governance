@@ -1,18 +1,20 @@
 {
+  "parser_contract": "Two causal REDs on69edb, excessive nested JSON and cyclic source paths; typed refusal before graph",
+  "prior_installed_exact_subject": "69edb862PASS/47registry/21installedstorage/890exactpackagefiles350tooling; no transfer to changed parser",
   "schema_version": "1.0",
   "authority": false,
-  "contract_commit": "e1f1bffe28362bcfdc3d9a59e78508f12115da20",
+  "contract_commit": "cb7641cfa0bd50a63ffe7315f4933f8592041632",
   "implementation_sha256": {
-    "bcf_governance/tooling/source_continuity.py": "94472cf2ae096c72d582439dfdddb798e7cd96f646dba64088c80edfc73172af",
+    "bcf_governance/tooling/source_continuity.py": "9369b7e4c4c94a4a7258e6efa06bb9612eedac8c68f33447e76ce66b1c73d8bb",
     "bcf_governance/tooling/source_continuity_inventory.py": "80a63a7c59d1d87b864c7fe4a2a3ea9f6b2e872afe91ba8d0fe7e915d5c989fb",
     "bcf_governance/tooling/source_work_lineage.py": "1ca8f356f897b4120fa377015aeba3f71c52d5ccb26d54de54ca8aea12bfd627",
     "bcf_governance/tooling/ci_graph_commands.py": "7a23ed2e4534b79bdd9e7948047bfc68e57fa41c4b4171b7195480ce8fc9e281",
-    "tests/test_source_continuity.py": "ae08c7686046fa4c1c08806856c6973f5bac3a796f4588fd303d26b3ea571fe4",
+    "tests/test_source_continuity.py": "5954910cf1dd6279e05b67ee65556e3f12c8c8800e010c0910892b1bfce09eab",
     "tests/test_installed_evidence_storage.py": "c69486ee7de5ec681564ea20a8f90d98d7f1c3f3eb264c62fb544288bd3541f4"
   },
   "source_results": {
-    "registry": 47,
-    "consolidated": 92,
+    "registry": 49,
+    "consolidated": 94,
     "legacy_consumers": 40,
     "actual_repository_architecture": 5,
     "ruff": "PASS",
@@ -22,10 +24,10 @@
     "semantic_blockers": 0
   },
   "semantic_subject": {
-    "commit_sha": "e1f1bffe28362bcfdc3d9a59e78508f12115da20",
+    "commit_sha": "cb7641cfa0bd50a63ffe7315f4933f8592041632",
     "discovery_preceded_registry_load": true,
-    "tree_sha": "90861c4ccf4f231b8b56f618b60aabf9ba2a23b9",
-    "workspace_source_sha256": "f00569a2fbcc20bd8e95d8a45109fcb590bcedec3157787d2b15b5072061d652"
+    "tree_sha": "9743957fa7d25b6c2e9609f98477de0bf6287651",
+    "workspace_source_sha256": "c168ed2ddb8bfaa8ac1b348abe23a6a5974dfecd632d8ff2f2115c9a70e615b7"
   },
   "semantic_scope": "Source observations on these exact working bytes before canonical projections; no post-projection whole-tree qualification or runtime approval is inferred.",
   "installed_fixture": "Canonical tag-ref field restored to fixture, production exact-ref binding and asset/corruption/404/no-partial-output assertions unchanged. Actual fresh installed qualification remains pending.",
@@ -34,67 +36,62 @@
   "corrected_full_CI": "PENDING separate allocation; prior4ec5 ordinary4290results4282PASS/8fixtureFAIL not proof for changed source",
   "raw": [
     {
+      "path": "audits/issue-394/raw/source-registry-input-dec12/parser-red.xml.gz",
+      "raw_sha256": "21ec0b132f3752a5461381910b4d73c5c96aa48f56c22f9159d48b2bbaa6e37c",
+      "compressed_sha256": "c8507b91f84e7d33b070ae50e7f8954615dbf0d568b0bf47c74240fa18f906b2"
+    },
+    {
       "path": "audits/issue-394/raw/source-registry-input-dec12/registry-source-green.xml.gz",
-      "raw_sha256": "dad8b5b167be742a93ddd4818054616ff6b11e1705ca996d9e23b4ebae1e9a33",
-      "compressed_sha256": "d5885afd7ea6c6a13e9bf9d7f7fe01befa599f76261cfcf0f6d0064486fa07e9"
+      "raw_sha256": "29b8a28ae6695c0ace46fd988b439936775168a7b726b8e82b182b17babdfa2b",
+      "compressed_sha256": "ca057b6726d84a884666eeab2571e7a4c9c1a565a76470c8701057f0b22028b6"
     },
     {
       "path": "audits/issue-394/raw/source-registry-input-dec12/final-affected.xml.gz",
-      "raw_sha256": "399b334254dd2efc27911384dbeac8cbeacc8658a630770b548867725d9f7f24",
-      "compressed_sha256": "d6b63efe8fe2fcaf9362430da6797f0fab24c3d0e0483afd0c27f6668c1f111d"
+      "raw_sha256": "30e2b261f1f442402cf25bc1381e4312a0212a635bbef0f94fd65d09b713d33a",
+      "compressed_sha256": "b7a7f2f483dfcd7b2594f4679f3824b620e28a7199fb872d7e700512d3f644ec"
     },
     {
       "path": "audits/issue-394/raw/source-registry-input-dec12/semantic-repair.json.gz",
-      "raw_sha256": "4609b8d940c037f2dd9d99de343e145c52727543102f08d52bcf39aa5ec0ca75",
-      "compressed_sha256": "d15f54eee0fd9a8421453ab46d154797ce4f1da0988a4b07ad24cf51fdf7ffa5"
+      "raw_sha256": "1dba20c1d5131cf020d6a1e2d264701a641b114e62972d314f28301a4b7cb751",
+      "compressed_sha256": "adb5e3515aa9d83386112b382af6bccc5098e9155cc911916eec5899b2460e40"
     },
     {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-4.stdout.gz",
-      "raw_sha256": "53fd61fbd78011594e6ee0696e4f8f96029f88cbeab802e82c1dafe19ea4adbb",
-      "compressed_sha256": "441f17e6291877e5e37330b17a2cbb2f78b5edbd0d576fd35f788dbffdce1aa6"
-    },
-    {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-4.stderr.gz",
-      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "compressed_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
-    },
-    {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-5.stdout.gz",
+      "path": "audits/issue-394/raw/source-registry-input-dec12/parser-ruff.stdout.gz",
       "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
       "compressed_sha256": "47f394a1497b1873bc6e6d6f9bb92aa51b990821f1ddd7770a933ffd29c456cd"
     },
     {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-5.stderr.gz",
+      "path": "audits/issue-394/raw/source-registry-input-dec12/parser-ruff.stderr.gz",
       "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "compressed_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
     },
     {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-6.stdout.gz",
+      "path": "audits/issue-394/raw/source-registry-input-dec12/parser-mypy.stdout.gz",
       "raw_sha256": "71144743c83babea384888a735db0c4daba3d4d7b7942b6839984bd5c21b52bb",
       "compressed_sha256": "526be37fd719f886da29481818416ba9085b3d0d12413a72826d5e9fd6111fa0"
     },
     {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-6.stderr.gz",
+      "path": "audits/issue-394/raw/source-registry-input-dec12/parser-mypy.stderr.gz",
       "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "compressed_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
     },
     {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-7.stdout.gz",
+      "path": "audits/issue-394/raw/source-registry-input-dec12/parser-bandit.stdout.gz",
       "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "compressed_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
     },
     {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-7.stderr.gz",
+      "path": "audits/issue-394/raw/source-registry-input-dec12/parser-bandit.stderr.gz",
       "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "compressed_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
     },
     {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-8.stdout.gz",
+      "path": "audits/issue-394/raw/source-registry-input-dec12/semantic-repair.stdout.gz",
       "raw_sha256": "e6c7817433c5a7c712b517fb69e350aaf33158e1b5990b282e41254ed4cba27f",
       "compressed_sha256": "7a7789776e885ae4d5b3e8b5efdfb0a8ba1df60355e402ad2e5adf73bb338065"
     },
     {
-      "path": "audits/issue-394/raw/source-registry-input-dec12/command-8.stderr.gz",
+      "path": "audits/issue-394/raw/source-registry-input-dec12/semantic-repair.stderr.gz",
       "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "compressed_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
     }

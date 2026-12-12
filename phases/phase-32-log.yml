@@ -12,6 +12,7 @@ phase:
 summary:
   outcome: planned
   highlights:
+  - "Dec12 registry parser follow-up contract: two causal REDs on69edb; typed invalid-registry handling for nesting and cyclic paths under qualification, no fullCI or phase credit."
   - "Dec12 contracte1f1bffe10controls8RED/2PASS to47registry/92source-consumer-architecturePASS; bounded snapshots and duplicate-key refusal. Canonical4ec5 failed8installed fixture cases; tag fixture repaired, fresh installed/corrected fullCI pending. All82wholeOPEN. audits/issue-394/source-registry-input-contract-dec11.json"
   - "Dec11 source continuity contracts092faf95/9aee1131; concurrent ownership and declared work-lineage query under active qualification. No full workspace conservation, automatic preflight, installed/provider or phase credit. audits/issue-394/source-continuity-control-contract-dec11.json"
   - "Dec09 provider binding contractef3:15causalRED/3compatPASS to285source/6arch/lint/strictmypy/BanditPASS. Canonical/installed/provider pending; all82wholeOPEN. audits/issue-394/provider-subject-binding-verification-dec09.json"
