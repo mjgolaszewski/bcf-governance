@@ -11,6 +11,7 @@ import zipfile
 import pytest
 import yaml
 
+from bcf_governance.tooling import ci_github_exact_main, ci_github_membership, ci_github_pr
 from bcf_governance.tooling.ci_github_api import GitHubContent
 from bcf_governance.tooling.ci_github_identity import GitHubControllerError, MainIdentity
 from bcf_governance.tooling.ci_github_pr import finalize_pr
@@ -611,8 +612,8 @@ def test_repaired_controller_and_race_safe_admission_remain_authoritative() -> N
             "probe_run_id", "probe_run_attempt",
         )
     )
-    exact_main = (ROOT / "bcf_governance/tooling/ci_github_exact_main.py").read_text()
-    membership = (ROOT / "bcf_governance/tooling/ci_github_membership.py").read_text()
+    exact_main = Path(ci_github_exact_main.__file__).read_text()
+    membership = Path(ci_github_membership.__file__).read_text()
     assert "trigger_run_id" in exact_main
     assert "trigger_run_attempt" in exact_main
     assert "trigger_run_id" in membership
@@ -698,5 +699,5 @@ def test_successor_topology_and_canonical_publisher_context_are_exact() -> None:
         }
     ]
     assert not (ROOT / ".github/workflows/governance-pack.yml").exists()
-    publisher = (ROOT / "bcf_governance/tooling/ci_github_pr.py").read_text()
+    publisher = Path(ci_github_pr.__file__).read_text()
     assert "require_success=True" in publisher
