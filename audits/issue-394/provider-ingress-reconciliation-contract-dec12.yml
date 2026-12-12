@@ -1,0 +1,49 @@
+{
+  "document": {
+    "kind": "bounded-development-contract",
+    "name": "Retained provider ingress reconciliation",
+    "status": "planned"
+  },
+  "phase": "P32",
+  "retained_source": "7634ec43388489f3ace0bca03a4eb480017c0c36",
+  "integration_base": "5bc3795b0477aea242d9d347db70ee77cb0dc40d",
+  "bounded_context": "tooling",
+  "architectural_layer": "tooling",
+  "side": "provider_query_response_admission_and_mutation_transport_cleanup",
+  "invariants": [
+    "Unique decoded JSON keys and finite numbers before identity consumption",
+    "Exact positive integer byte limits before network, source-file inspection or temporary allocation",
+    "Retire response-bearing HTTP errors before retry, not-found return or domain status translation; failed retirement forbids ordinary conflict continuation"
+  ],
+  "targets": [
+    "bcf_governance/tooling/ci_github_transport.py",
+    "bcf_governance/tooling/ci_github_api.py",
+    "bcf_governance/tooling/evidence_storage_github_api.py",
+    "bcf_governance/tooling/provider_read.py",
+    "bcf_governance/tooling/protection_inspection_client.py"
+  ],
+  "tests": [
+    "tests/test_provider_json_admission.py",
+    "tests/test_provider_byte_limit_admission.py",
+    "tests/test_provider_error_retirement_siblings.py"
+  ],
+  "owner_mapping": "Existing tooling layer and tooling context; transport boundary behind existing opener ports. Parser reused by four actual consumers; custody primitive reused by GET owner, mutations, uploads and protection reads.",
+  "compatibility": [
+    "Preserve valid JSON shapes and empty transport bodies",
+    "Preserve successful status mappings and immutable GET retry taxonomy",
+    "Preserve exact GET method/URL and returned ref identity controls"
+  ],
+  "deferred": [
+    "Approved native producer/model/frame and protected source collection",
+    "Admitted TLS transport and worker retirement before parent parsing",
+    "Whole response body elapsed deadlines and original cumulative budget",
+    "Other provider consumers outside these five owners"
+  ],
+  "forbidden": [
+    "Private HTTPResponse/socket internals",
+    "New transport workers or dependencies",
+    "Workflow pins, policy activation, authority transactions, phase advancement or release publication"
+  ],
+  "authority": false,
+  "whole_requirement_closure": false
+}
