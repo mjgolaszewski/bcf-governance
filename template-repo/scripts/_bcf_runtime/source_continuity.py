@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import stat
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -13,6 +15,36 @@ from .source_continuity_inventory import (
     repository_identity_matches,
 )
 from .source_work_lineage import evaluate_work_lineage, validate_lineage_metadata
+
+_MAX_REGISTRY_BYTES = 8 * 1024**2
+
+
+def _read_registry_snapshot(path: Path) -> tuple[bytes, tuple[int, ...]]:
+    """Use the existing bounded regular-file admission pattern for both observations."""
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, "rb") as stream:
+        before = os.fstat(stream.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_size > _MAX_REGISTRY_BYTES:
+            raise ValueError("registry_requires_bounded_regular_file")
+        raw = stream.read(_MAX_REGISTRY_BYTES + 1)
+        after = os.fstat(stream.fileno())
+    fields = ("st_dev", "st_ino", "st_uid", "st_gid", "st_mode", "st_nlink",
+              "st_size", "st_mtime_ns", "st_ctime_ns")
+    identity = tuple(getattr(before, field) for field in fields)
+    if (len(raw) > _MAX_REGISTRY_BYTES or len(raw) != before.st_size
+            or any(tuple(getattr(value, field) for field in fields) != identity
+                   for value in (after, path.lstat()))):
+        raise ValueError("registry_changed_during_admission")
+    return raw, identity
+
+
+def _registry_pairs(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result: dict[str, Any] = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate_registry_key")
+        result[key] = value
+    return result
 
 
 def _strings(value: object) -> list[str]:
@@ -94,12 +126,8 @@ def source_continuity_decision(repo_root: Path, registry_path: Path, *,
         return report
     root = repo_root.resolve()
     try:
-        if registry_path.is_symlink() or not registry_path.is_file():
-            raise ValueError("registry_not_regular")
-        raw = registry_path.read_bytes()
-        if len(raw) > 8 * 1024 * 1024:
-            raise ValueError("registry_size_budget_exceeded")
-        registry = _registry(json.loads(raw))
+        raw, registry_identity = _read_registry_snapshot(registry_path)
+        registry = _registry(json.loads(raw, object_pairs_hook=_registry_pairs))
         report["registry_sha256"] = hashlib.sha256(raw).hexdigest()
         report["registry_version"] = registry["version"]
     except (OSError, ValueError, UnicodeError) as exc:
@@ -193,8 +221,11 @@ def source_continuity_decision(repo_root: Path, registry_path: Path, *,
     if registry["version"] == "1.1":
         problems.extend(evaluate_work_lineage(registry["workstreams"], copies, root, owner))
     try:
-        if registry_path.read_bytes() != raw:
+        current_raw, current_identity = _read_registry_snapshot(registry_path)
+        if current_raw != raw or current_identity != registry_identity:
             problems.append({"kind": "registry_changed_during_capture"})
+    except ValueError:
+        problems.append({"kind": "registry_changed_during_capture"})
     except OSError:
         problems.append({"kind": "registry_unavailable_after_capture"})
     report["ready"] = not problems

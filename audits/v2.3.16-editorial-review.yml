@@ -33,7 +33,7 @@ documents:
   canonical_topic_owner: CHANGELOG.md
   topic_role: historical
   before_sha256: 93f2d2655127b963ea28f205ec3c1e92d4a055eababc18ffaf3a113fcb0fe882
-  after_sha256: 211dbc0ab98fbd5ac2a57b4ebca0914882481d52fd606587cf9872fbe0b21294
+  after_sha256: e347e9aca85646aac0c53437994db103d3a8f98f5a23b1c5290a756c7a21e248
   findings:
   - collapsed the unpublished 2.0 candidate and 2.1 repair chronology into the released 2.1 product contract
   disposition: historical
@@ -114,7 +114,7 @@ documents:
   canonical_topic_owner: docs/USAGE.md
   topic_role: canonical
   before_sha256: cfc65baaf2f277d7cb4c45f800c56c1e803556fd6adc3eae0705a191cbc6b483
-  after_sha256: c44ed85fea4f01b6a3aac7d0b5789b914df76ee18aac0c73be85d559a7db4acc
+  after_sha256: b7e0457c30690163eb94020e1e9d7f21ac430a2a8b2ced4cd979027c25112802
   findings:
   - replaced obsolete controller ceremony with the canonical 2.1 adopter and semantic-intent operation
   disposition: revised
