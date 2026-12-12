@@ -8,12 +8,17 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Added
 
+- Add an explicit source-ownership decision to `bcf ci graph audit`: preserve concurrent contributors and deferred work while refusing unaccounted source at the selected checkpoint. Optional registry 1.1 tracks declared work lineage and exact retained predecessor refs across branch replacements; it grants no source-conservation, deletion or release authority.
 - Capture an explicitly selected committed application registry once and decode those same bound bytes, preserving existing registry return shapes and ordinary loader calls.
 - Support exact committed-source inventories and captured application-registry bytes while preserving ordinary loader and source-discovery calls.
 - Project and verify private schema resources for standalone runtimes so captured policy uses the executing consumer schema. These observations remain non-authoritative.
 - Prepare optional, isolated observation of the exact current controller and its loaded runtime image; reject unsupported or mismatched subjects without substituting candidate code. Observation does not grant native-model approval or release authority.
 
 ### Fixed
+
+- Bound local source registry payload reads, reject duplicate JSON keys or file replacement, and return typed refusals for excessive JSON nesting or cyclic source paths.
+
+- Bind returned provider commit and ref identities to their exact requested selectors. Reject opener changes to GET method or URL before retry, success-body consumption or optional release-absence mapping; unchanged valid reads retain their result shapes.
 
 - Reject fixed serial gate groups whose declared body budgets plus headroom exceed their outer job deadline. Fresh reference graphs partition these groups under the existing 45-minute budgets, adding deterministic producer and artifact parts; existing authored graphs require explicit reconciliation and inadequate singleton budgets refuse. This is necessary body admission, not complete deadline certification.
 

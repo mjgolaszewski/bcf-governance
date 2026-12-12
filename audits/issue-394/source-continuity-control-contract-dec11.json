@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "status": "contract_before_production",
+  "workitems": [
+    "P32-P0-03",
+    "P32-P0-04"
+  ],
+  "context": "ci_authority",
+  "layer": "tooling",
+  "side": "query",
+  "invariant": "Account for independently discovered project source without conflating owned concurrent development with completed delivery or retirement authority.",
+  "owners": [
+    "ci_graph_commands",
+    "source_continuity",
+    "source_continuity_inventory"
+  ],
+  "consumer": "Existing bcf ci graph audit gains explicit optional --source-registry, --source-boundary and --source-owner inputs. Ordinary audit remains compatible. Requested continuity decision must return typed problems and nonzero when not ready.",
+  "boundaries": {
+    "development": "Owned concurrent branches, detached validation, dirty peers and deferred work are permitted; unknown populations are visible without claiming workspace closure.",
+    "checkpoint": "Selected owner/checkout must be registered and committed clean; independently discovered unregistered project source or unowned local refs block requested checkpoint. Registered dirty or unmerged work belonging to other contributors does not block it.",
+    "retirement": "Read-only decision never grants deletion; protect other-owner/current source and require separate existing custody authority."
+  },
+  "registry": "version1.0; exact repository URL, approved discovery roots, distinctive project source directory markers, explicit source directories for ignored files, copies with owner/purpose/retirement/state, exact non-worktree ref ownership. Registry is intent/ownership, not discovery or certification authority.",
+  "facts": "Read-only Git without ambient Git context/configured hooks/fsmonitor/external diffs; NUL paths; complete requested-root/ref observations; missing/corrupt/shallow facts remain typed uncertainty. Independent clones matched by canonical remote or local source ancestry; Gitless marker roots remain visible.",
+  "compatibility": "No default global all-branches-merged/clean policy; no new preflight enforcement or whole workspace closure in this bounded opt-in command. Existing full source continuity, producer approval, handoff/retirement gates remain open.",
+  "tests": "tests/test_source_continuity.py uses real isolated Git repositories; existing audit graph compilation stub is unrelated consumer prerequisite only. Before implementation option handling is absent, so REDs characterize a missing requested control, not a published CLI exploit or real-provider compromise.",
+  "forbidden": [
+    "automatic merge/reset/deletion/stash drop",
+    "manual workflow pins",
+    "signing/trust/release changes",
+    "rewriting existing safe-Git policies",
+    "whole-phase closure claims"
+  ],
+  "work_lineage_1_1": {
+    "status": "contract_before_implementation",
+    "invariant": "Stable bounded work identity must survive branch restarts; independent contributors and deliberate experiments remain valid.",
+    "identity": [
+      "id",
+      "contract",
+      "requirements",
+      "scope"
+    ],
+    "attempts": "Exact local common-dir/ref identity, contributor, state, relation, predecessor IDs and reason. Each workstream has one initial attempt; subsequent collaboration/experiment/continuation/replacement must link earlier attempts.",
+    "replacement": "Continuation/replacement binds each predecessor to a still-retained exact ref+commit. Dirty predecessor source cannot be conserved by a Git-ref assertion alone; refuse that replacement until independently preserved. Observation never grants deletion or proof reuse.",
+    "compatibility": "Registry1.0 stays ownership-only and explicitly reports lineage unavailable;1.1 requires workstreams and validates selected owner lineage. Similarity heuristics are not implemented or trusted as equivalence."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "authority": false,
+  "status": "contract_before_implementation",
+  "workitem": "P32-P0-03",
+  "context": "ci_authority",
+  "layer": "tooling",
+  "side": "query",
+  "invariant": "Registry input is a bounded unambiguous regular-file snapshot before graph allocation; mutation or replacement remains typed uncertainty.",
+  "owner": "source_continuity.source_continuity_decision",
+  "primitive": "Existing descriptor-based regular-file bounded-read pattern used by evidence_xml/architecture_policy_input; standard JSON object-pairs admission.",
+  "operations": [
+    "Before parsing reject nonregular, symlink or over8MiB input and never request an unbounded payload read.",
+    "After source capture observe the same bounded file identity and bytes; growth/replacement must refuse before graph work.",
+    "Reject duplicate decoded JSON object keys including escaped aliases at any nesting.",
+    "Preserve exact8MiB valid input and existing registry1.0/1.1 contributor concurrency/lineage behavior."
+  ],
+  "fixture_repair": "Installed evidence HTTPS tag-ref fixture must return canonical refs/tags identity; preserve strict production reference binding and existing valid/asset-corruption/missing-asset/no-partial-output assertions.",
+  "negative_controls": "tests/test_source_continuity.py adds raw ambiguous-key, bounded-I/O, growth, same-bytes replacement and symlink race controls. Fixture authority only; no provider/native model approval or whole source conservation.",
+  "predecessor_evidence": "Exact4ec5 canonical4290cases:4282passed/8failed, all exact-ref fixture failures; raw four-shard originals retained in source-control-canonical-submit-retry1-20261211.",
+  "forbidden": [
+    "relaxing exact provider binding",
+    "replacing cause-specific errors with generic failure assertions",
+    "source or history retirement",
+    "manual workflow pins/authority pairs",
+    "phase/release closure"
+  ]
+}

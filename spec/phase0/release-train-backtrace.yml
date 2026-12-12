@@ -325,3 +325,22 @@ necessary_serial_body_contract:
   fresh_reference_partition: unchanged_outer_budget_complete_ordered_gate_population_and_all_producer_artifact_joins
   rejection: [invalid_scalar, insufficient_serial_sum, singleton_cannot_fit]
   exclusions: [setup, controls, probes, cleanup, terminal_work, authenticated_enclosing_expiry, whole_foundation_closure]
+
+provider_subject_binding_contract:
+  normative: true
+  primitive: PRIM-SUBJECT
+  response_owner: bcf_governance/tooling/ci_github_api.py
+  request_owner: bcf_governance/tooling/provider_read.py
+  transport_consumer: bcf_governance/tooling/ci_github_transport.py
+  producer: provider_read_response_and_observed_opener_request_coordinates
+  qualification: fixture_controls_only_without_provider_certification
+  consumers: [resolve_main, resolve_run_subject, optional_release_by_tag]
+  affected_existing_transitions: [TR-005, TR-007, TR-011, TR-014]
+  authority_effect: none
+  inputs: [selected_commit_sha, selected_canonical_ref, original_get_method_and_url]
+  success: exact_returned_selector_and_conserved_observed_request
+  rejection: [missing_selector, null_selector, mismatched_selector, opener_success_drift, transient_request_drift, terminal_optional_absence_drift]
+  earliest_boundary: before_returned_identity_or_body_consumption_repeat_dispatch_or_optional_absence
+  compatibility: unchanged_valid_result_shapes_annotated_tag_targets_and_genuine_optional_404
+  evidence: audits/issue-394/provider-subject-binding-verification-dec09.json
+  exclusions: [context_enter_read_exit_protocol_completeness, observation_hooks, whole_function_purity, complete_deadlines, native_model_approval, provider_certification, release_custody]

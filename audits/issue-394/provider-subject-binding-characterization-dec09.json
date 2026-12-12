@@ -1,0 +1,48 @@
+{
+  "kind": "provider_subject_binding_characterization",
+  "authority": false,
+  "baseline_subject": "a8990f6d3f568f3d4c25028dbf4c0e2bb40ca323",
+  "baseline_tree": "40e52ab3f758b0bf2403be53b5fc74855fe34b89",
+  "baseline": {
+    "tests": 18,
+    "failures": 15,
+    "errors": 0,
+    "skipped": 0
+  },
+  "production_changed": false,
+  "exact_subject_qualification_transferred": false,
+  "raw": [
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/baseline.xml.gz",
+      "sha256": "28211b6181d3d7b8bdded7afb639eeb4848d0af552f1c88af2b13fc623d6aa63",
+      "uncompressed_sha256": "1a7f01bd5abff2a36fc5542c5a81832d669393f7d7f86ae62d0bbd7cf42a806e"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/baseline-contract.stdout.gz",
+      "sha256": "ecf870040688a700e71bf5e818645c6b348a7828915036a3959409c711c9631d",
+      "uncompressed_sha256": "a0feeae6cad39ba99758b1a40e51bbc91b137aa67e47e62492e783ef07ff1d68"
+    },
+    {
+      "path": "audits/issue-394/raw/provider-subject-binding-dec09/baseline-contract.stderr.gz",
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "findings": [
+    "Real maintained GitHubAPI commit/reference readers accept mismatched or absent returned selectors in fixture responses.",
+    "Actual resolve_main/resolve_run_subject consumers accept the injected mismatched commit/ref coordinates; this is bounded fixture-controlled counterfactual evidence.",
+    "Opener-mutated success and transient GET coordinates are not conserved; changed terminal404 can become optional release absence at the API facet."
+  ],
+  "compensating_boundaries": [
+    "Owned HTTPS redirect and credential policy",
+    "Run/repository/attempt/tree/artifact checks at other consumers",
+    "Publication separately scans exact releases and validates tag/asset/attestation state"
+  ],
+  "limits": [
+    "No real provider compromise, false publication or whole-function purity demonstrated",
+    "No context enter/read/exit or observation callback completeness claimed",
+    "No production mechanism implemented; historical controls are specifications, not current authority",
+    "FrozenPR455 remains independently qualified; new contract tree requires own future evidence",
+    "All82whole requirements remain open"
+  ]
+}

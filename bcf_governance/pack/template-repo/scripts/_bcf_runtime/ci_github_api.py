@@ -290,6 +290,8 @@ class GitHubAPI(
         )
         if not isinstance(value, dict):
             raise GitHubAPIError("commit response must be an object")
+        if type(value.get("sha")) is not str or value["sha"] != exact:
+            raise GitHubAPIError("commit response does not match the exact request SHA")
         return value
 
     def compare_commits(
@@ -339,6 +341,8 @@ class GitHubAPI(
         )
         if not isinstance(value, dict):
             raise GitHubAPIError("Git reference response must be an object")
+        if type(value.get("ref")) is not str or value["ref"] != f"refs/{ref}":
+            raise GitHubAPIError("Git reference response does not match the exact request ref")
         return value
 
     def content(self, repository: str, path: str, *, ref: str) -> GitHubContent:

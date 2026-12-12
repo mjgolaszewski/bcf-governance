@@ -78,6 +78,13 @@ def open_provider_get(
     request_sha256 = hashlib.sha256(
         f"GET\0{request.full_url}".encode()
     ).hexdigest()
+
+    def require_original_request() -> None:
+        if request.get_method() != "GET" or hashlib.sha256(
+            f"GET\0{request.full_url}".encode()
+        ).hexdigest() != request_sha256:
+            raise ProviderReadError("provider GET request differs from its original subject")
+
     attempts = len(BACKOFF_SECONDS) + 1
 
     def action(outcome: str) -> str:
@@ -89,9 +96,15 @@ def open_provider_get(
 
     for index in range(attempts):
         ordinal = index + 1
+        require_original_request()
         try:
             response = opener(request, timeout=timeout)
         except HTTPError as exc:
+            try:
+                require_original_request()
+            except ProviderReadError:
+                exc.close()
+                raise
             if exc.code not in RETRYABLE_HTTP:
                 if action("terminal") != "stop":
                     raise AssertionError("terminal provider read selected continuation") from exc
@@ -111,6 +124,7 @@ def open_provider_get(
                 observations.append(ProviderReadAttempt(ordinal, f"http_{exc.code}", request_sha256, delay))
             sleeper(delay)
         except URLError as exc:
+            require_original_request()
             if not _transient_url_error(exc):
                 if action("terminal") != "stop":
                     raise AssertionError("terminal provider transport selected continuation") from exc
@@ -130,6 +144,14 @@ def open_provider_get(
                 observations.append(ProviderReadAttempt(ordinal, "transient_transport", request_sha256, delay))
             sleeper(delay)
         else:
+            try:
+                require_original_request()
+            except ProviderReadError:
+                # Retire the opened context without consuming its response body.
+                # Raise outside it so context suppression cannot accept drift.
+                with response:
+                    pass
+                raise
             if action("success") != "consume_exact_read":
                 raise AssertionError("successful provider read did not select consumption")
             if observations is not None:

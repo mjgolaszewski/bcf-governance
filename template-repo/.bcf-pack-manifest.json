@@ -668,7 +668,7 @@
     },
     "scripts/_bcf_runtime/ci_github_api.py": {
       "operation": "copy",
-      "sha256": "1c5ef6e50d1fd131d9c4e33d120403f2e2832e65056c8fd17b5f7c0008005422"
+      "sha256": "24a751fe1615536b136cbaa1e9093db7c67d989a68a911c9fdd915f1ef9726a3"
     },
     "scripts/_bcf_runtime/ci_github_artifact_inventory.py": {
       "operation": "copy",
@@ -800,7 +800,7 @@
     },
     "scripts/_bcf_runtime/ci_graph_commands.py": {
       "operation": "copy",
-      "sha256": "3eed5ae1e71435be74ca66ac6ec1d7fe908282d60c086df518e5af220fa2ea77"
+      "sha256": "7a23ed2e4534b79bdd9e7948047bfc68e57fa41c4b4171b7195480ce8fc9e281"
     },
     "scripts/_bcf_runtime/ci_graph_compatibility.py": {
       "operation": "copy",
@@ -1516,7 +1516,7 @@
     },
     "scripts/_bcf_runtime/provider_read.py": {
       "operation": "copy",
-      "sha256": "b1fa0e80cea921f06341a5477acdc2321198b5647a91297d6f20fe744291b3dd"
+      "sha256": "d22bfaafa635269ee52b48272f06202d2fe92a5db82ff84d4772d4ff2971a3b3"
     },
     "scripts/_bcf_runtime/provider_reuse_closure.py": {
       "operation": "copy",
@@ -2042,6 +2042,18 @@
     "scripts/_bcf_runtime/semantic_yaml.py": {
       "operation": "copy",
       "sha256": "ecf7739ff3f0a7a44d8bab51dd8682d622f95d772f9b968646dcf026d5adc79b"
+    },
+    "scripts/_bcf_runtime/source_continuity.py": {
+      "operation": "copy",
+      "sha256": "9369b7e4c4c94a4a7258e6efa06bb9612eedac8c68f33447e76ce66b1c73d8bb"
+    },
+    "scripts/_bcf_runtime/source_continuity_inventory.py": {
+      "operation": "copy",
+      "sha256": "80a63a7c59d1d87b864c7fe4a2a3ea9f6b2e872afe91ba8d0fe7e915d5c989fb"
+    },
+    "scripts/_bcf_runtime/source_work_lineage.py": {
+      "operation": "copy",
+      "sha256": "1ca8f356f897b4120fa377015aeba3f71c52d5ccb26d54de54ca8aea12bfd627"
     },
     "scripts/_bcf_runtime/test_duration_observations.py": {
       "operation": "copy",

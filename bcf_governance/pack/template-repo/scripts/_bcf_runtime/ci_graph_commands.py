@@ -7,12 +7,13 @@ import json
 from pathlib import Path
 
 from .ci_graph_audit import audit_ci_graph
-from .ci_graph_contracts import validate_ci_graph
+from .ci_graph_contracts import CIGraphError, validate_ci_graph
 from .ci_graph_diagnostics import diagnose_ci_graph
 from .ci_graph_import import check_workflow_inventory, write_workflow_inventory
 from .ci_graph_locks import apply_ci_graph_locks, check_ci_graph_locks
 from .ci_graph_render import apply_ci_graph, check_ci_graph, diff_ci_graph
 from .governance_install.ci_graph import reconcile_trusted_controller_runtime_topology
+from .source_continuity import source_continuity_decision
 
 
 def add_graph_parser(
@@ -24,6 +25,10 @@ def add_graph_parser(
         parser = operations.add_parser(name)
         parser.add_argument("--repo-root", type=Path, default=Path.cwd())
         parser.add_argument("--format", choices=("text", "json"), default="text")
+        if name == "audit":
+            parser.add_argument("--source-registry", type=Path)
+            parser.add_argument("--source-boundary", choices=("development", "checkpoint", "retirement"))
+            parser.add_argument("--source-owner")
     render = operations.add_parser("render")
     render.add_argument("--repo-root", type=Path, default=Path.cwd())
     mode = render.add_mutually_exclusive_group(required=True)
@@ -96,7 +101,23 @@ def run_graph_command(args: argparse.Namespace) -> None:
         )
         return
     if args.graph_operation == "audit":
+        source_registry = getattr(args, "source_registry", None)
+        source_owner = getattr(args, "source_owner", None)
+        source_boundary = getattr(args, "source_boundary", None)
+        if source_registry is None and (source_owner is not None or source_boundary is not None):
+            raise CIGraphError("source registry is required with source decision options")
+        continuity = None
+        if source_registry is not None:
+            continuity = source_continuity_decision(
+                repo_root, source_registry, boundary=source_boundary or "checkpoint",
+                owner=source_owner or "",
+            )
+            if not continuity["ready"]:
+                _print({"status": "fail", "source_continuity": continuity}, args.format)
+                raise SystemExit(1)
         report = audit_ci_graph(repo_root)
+        if continuity is not None:
+            report["source_continuity"] = continuity
         _print(report, args.format)
         if report["status"] != "pass":
             raise SystemExit(1)

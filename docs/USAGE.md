@@ -1273,3 +1273,36 @@ must pass; replacing its `authorized_constructors_and_factories` with an
 unauthorized owner must fail with `owner must be an authorized constructor`.
 The default root-row control assumes a flat registry. Keep every required gate
 and control; do not suppress a stale selector or edit generated gate contracts.
+
+
+### Local source ownership and work continuity
+
+An ordinary `bcf ci graph audit` keeps its existing behavior. Request a separate local source decision explicitly:
+
+```sh
+bcf ci graph audit --repo-root /workspace/alice --source-registry /workspace/registry.json --source-owner alice --source-boundary checkpoint --format json
+```
+
+The registry is an operator-supplied ownership declaration, not authenticated contributor identity or provider approval. Version 1.0 has these exact fields:
+
+```json
+{
+  "version": "1.0",
+  "repository": "https://github.com/owner/project.git",
+  "discovery_roots": ["/workspace"],
+  "project_directories": ["distinctive_project_package"],
+  "source_directories": ["distinctive_project_package", "tests", "docs", "governance"],
+  "copies": [{"path": "/workspace/alice", "owner": "alice", "purpose": "bounded change", "retirement_boundary": "after reviewed integration", "state": "development"}],
+  "refs": []
+}
+```
+
+Use distinctive project-directory markers: discovery does not treat the copy list as a complete inventory. Independent repositories with the configured remote or local clone ancestry, linked worktrees and marker-bearing Gitless roots remain visible. Environment/cache directory names and symlink traversal are explicit scope exclusions; unavailable discovery is not successful empty discovery. Registry payload reads enforce the 8 MiB limit before allocation. The same regular nonsymlink file must remain stable during the query; duplicate JSON keys, including escaped aliases, and file replacement refuse before dependent graph work. Excessively nested JSON and cyclic source paths return an invalid-registry refusal before graph work. Exactly 8 MiB of valid input remains accepted. Traversal is bounded to 100,000 directories and local-origin chains to 32 repositories; unsupported populations refuse rather than truncate.
+
+Copy states are `development`, `validation` or `deferred`. Every copy needs owner, purpose and retirement boundary. Branches associated with registered worktrees inherit their declared owner. Other local/private refs need exact `common_dir`, `ref`, `owner`, `purpose` and `retirement_boundary` records; remote-tracking refs, tags and the observed stash inventory are not inferred to be contributor work. Full stash-parent/history conservation remains separate.
+
+`development` permits dirty work and reports unknown copies/refs as warnings. `checkpoint` requires the selected owner's registered checkout to be committed clean and its configured repository identity to match; unknown copies and unowned refs refuse before dependent graph work. A registered peer's dirty/unmerged work does not block it. Offline peer work and explicitly deferred offline work stay protected and visible as uncertainty. `retirement` always refuses: this query supplies no deletion authority. None of these results establishes complete workspace reconciliation or immutable release custody, and they do not automatically become a mandatory preflight rule.
+
+Registry 1.1 adds required `workstreams`. Each record contains `id`, `contract`, `requirements`, `scope` and `attempts`; use canonical contract/requirement identities and a bounded operation scope. A workstream has one initial attempt. Each attempt contains `id`, `owner`, `common_dir`, `ref`, `state` (`active`, `paused`, `abandoned`, `completed`), `relation` (`initial`, `collaboration`, `experiment`, `continuation`, `replacement`), `predecessors`, `reason` and `dispositions`. Declared contract/requirements/scope identity cannot be duplicated under another ID. This is an explicit lineage check, not semantic similarity inference or authentication of the declaration.
+
+Collaboration and experiments link their predecessor attempts and leave their source protected. A continuation/replacement needs one disposition per predecessor: `predecessor`, `kind` (`retained`), `ref` and `commit`. Both the predecessor ref and retained ref must still resolve to that exact observed commit. A dirty predecessor cannot be covered by a Git-ref assertion; its independent byte-preservation/retirement decision remains required. Ref equality, AST similarity and a valid lineage do not transfer CI proof or certify all source conserved. Version 1.0 remains ownership-only and reports lineage unavailable.
