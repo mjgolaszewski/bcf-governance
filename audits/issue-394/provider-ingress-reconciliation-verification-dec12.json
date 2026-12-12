@@ -1,0 +1,99 @@
+{
+  "phase": "P32",
+  "status": "source_qualified_canonical_installed_provider_pending",
+  "retained_source": "7634ec43388489f3ace0bca03a4eb480017c0c36",
+  "integration_base": "5bc3795b0477aea242d9d347db70ee77cb0dc40d",
+  "contract_commits": [
+    "2e6fe7eabbaf1a023992fcc518afaff2197a12b1",
+    "4bf7940dbaea93b291e7d877d6339bddf35c0501",
+    "b224dead760516d78ef640b2ffdb05a8983ca4a0"
+  ],
+  "source_sha256": {
+    "bcf_governance/tooling/ci_github_transport.py": "6bc7e1e0d69adf41f684827c055aac0e12db9ce9e2519778c8e3c82a2e4bcee0",
+    "bcf_governance/tooling/ci_github_api.py": "54082220b58ac3172f7ddfad54ad3f7cf9ff454bb0c93d530e62b836494c5e53",
+    "bcf_governance/tooling/evidence_storage_github_api.py": "d1aa84517cd47b63999f9808b97e61da3cba992d88901b8f4ef7583e36d6c890",
+    "bcf_governance/tooling/provider_read.py": "896723651aff964fb9a4e9da551b60f9ca364544f440211639fbe9cd2b988404",
+    "bcf_governance/tooling/protection_inspection_client.py": "9d1cc744f216757a7e0768c7f80080b7a9e4eba3f6c8ad5eb40bb842b7eab4e1",
+    "tests/test_provider_json_admission.py": "396aaafe3d727be4585e42c421007427b4b6c265a9ff0b347364d068b2c42028",
+    "tests/test_provider_byte_limit_admission.py": "049ba5dcd2aaafb94b479480ee31930318713c2a6fa7fce01ad1449cea2b219a",
+    "tests/test_provider_error_retirement_siblings.py": "b61a2194d6d865f2b55dfca9a88a531c0a5fff1b0ac37031ac9f98d72d9d64bc",
+    "tests/test_provider_json_consumers.py": "2c969a027662ca4186bed5a7eb02bb6cbbe8804695cc4898b06ba54b1347d587",
+    "tests/test_provider_error_custody_get.py": "6cca8d1073b9f12885e9c534f402f4044268716e34ac583e1bc4c134e39dd9c8"
+  },
+  "observed_red": {
+    "retained_106": {
+      "failures": 100,
+      "passed": 6,
+      "missing_private_parser_failures": 24,
+      "actual_public_json_acceptance_failures": 5,
+      "byte_limit_failures": 39,
+      "error_retirement_failures": 32
+    },
+    "actual_four_consumer_24": {
+      "failures": 23,
+      "existing_encoding_refusal_pass": 1
+    },
+    "get_error_custody_7": {
+      "failures": 7,
+      "nan_delay_continuation_observed": true
+    },
+    "missing_helper_failure_is_not_unsafe_acceptance": true
+  },
+  "results": {
+    "affected_source": 533,
+    "architecture": 5,
+    "strict_mypy_owners": 5,
+    "lint": true,
+    "bandit_unchanged_ll": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "raw_xml": {
+    "architecture.xml": {
+      "sha256": "79291dbe22c1fbd55a66c638957520ff3b86cb7b2a1cfaaa05ed69b421e2dddc",
+      "bytes": 914
+    },
+    "focused-green.xml": {
+      "sha256": "db25288ba5e4bcafa8a9397b208778f476f5e16b61257abbb7e9ee62c65ab6fe",
+      "bytes": 19880
+    },
+    "affected-source.xml": {
+      "sha256": "c4a8a2fbe7d0df5de3cae2c1d369d0383b20f621215d0de6933eda09cbb3b250",
+      "bytes": 77677
+    },
+    "consumer-contract-red.xml": {
+      "sha256": "ce20f0ede70ed6156bb381fabcee90858af1d23ac2a95ba143500d08a1935f29",
+      "bytes": 211347
+    },
+    "get-contract-red.xml": {
+      "sha256": "c6cf9eee00b126c12d29153192b760e833bcca2265c4088a5046f912d3224aba",
+      "bytes": 11399
+    },
+    "final-affected-source.xml": {
+      "sha256": "754461c98291b822306c255915ef2f77e3bf5448d384e35643b0faa99c858c78",
+      "bytes": 78074
+    },
+    "contract-red.xml": {
+      "sha256": "8d765ced16ba9cd0ed5fe2c835b269e679b3e7c1803ede076beb256ec0b65ca3",
+      "bytes": 261929
+    }
+  },
+  "reuse": "Retained exact tests and parser/custody logic selectively integrated. Historical runtime PASS is not transferred. Unchanged dependency inputs may be rehashed and reused.",
+  "limits": [
+    "No elapsed body deadline, cumulative budget or complete effective-native approval",
+    "No admitted TLS/native worker or protected producer source qualification",
+    "Only these five production owners and their selected actual consumers qualified",
+    "Standard CI, fresh installed and provider proof remain pending"
+  ],
+  "whole_requirements_closed": 0,
+  "whole_requirements_open": 82,
+  "authority": false,
+  "canonical_initial_admission": {
+    "returncode": 1,
+    "seconds": 5.685386998113245,
+    "reason": "same-candidate state matrix missing",
+    "producer_or_provider_work": false,
+    "correction": "Add actual provider ingress and custody state matrix plus changelog; source owners unchanged"
+  }
+}

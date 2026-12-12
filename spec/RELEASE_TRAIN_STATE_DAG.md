@@ -2858,3 +2858,23 @@ implementation has285 unique scoped source tests and six architecture checks;
 this is neither a real-provider compromise demonstration nor whole P32 closure.
 See `audits/issue-394/provider-subject-binding-contract.yml` and
 `audits/issue-394/provider-subject-binding-verification-dec09.json`.
+
+
+### P32 finite unambiguous provider ingress and error custody
+
+| Input state | Required transition or refusal | Downstream boundary |
+| --- | --- | --- |
+| Duplicate decoded JSON keys, nonfinite constants or overflowing float tokens | Refuse in the shared transport parser before identity consumers observe facts | Covers ordinary JSON, release/evidence upload responses and protection inspection; no admitted-worker or native approval |
+| Invalid encoding, excessive integer digits or parser recursion | Translate into the existing domain-specific invalid-JSON error | Response context is already retired; valid scalar types and ordinary empty transport bodies retain behavior |
+| Byte limit is not an exact positive integer | Refuse before input-file inspection, destination creation, network or temporary allocation | Valid positive integer limits retain existing byte caps; no whole-response resource certification |
+| Opener raises an HTTP error | Retire its response body before retry, optional absence or domain status mapping | Immutable GET retries retain their taxonomy; mutations and uploads never gain a retry |
+| Error-body retirement fails or is interrupted | Preserve original HTTP outcome and actual cleanup cause; block ordinary conflict continuation | Cancellation propagates unchanged; no finite cleanup deadline is certified |
+| Retry-After is nonfinite or outside the existing bounded policy | Retire the error body and refuse before sleep or another request | A finite inactivity timeout is not an elapsed body deadline |
+| Scoped source and architecture checks pass | Preserve exact-subject component evidence | Canonical projection, fresh installed consumers, full CI, provider qualification and immutable release custody remain independent |
+
+Executable controls are `tests/test_provider_json_admission.py`,
+`tests/test_provider_json_consumers.py`, `tests/test_provider_byte_limit_admission.py`,
+`tests/test_provider_error_retirement_siblings.py` and
+`tests/test_provider_error_custody_get.py`. The retained contracts were integrated
+selectively from the preserved development branch; historical runtime passes are
+not transferred. See `audits/issue-394/provider-ingress-reconciliation-verification-dec12.json`.

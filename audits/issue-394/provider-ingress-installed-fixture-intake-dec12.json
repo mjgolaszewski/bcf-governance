@@ -1,0 +1,17 @@
+{
+  "phase": "P32",
+  "subject": "9bee301f5d4a08e611104ef2784ae790a803e677",
+  "failure": "Expanded isolated fixture omitted CHANGELOG.md required by automation consumers",
+  "actual_installed_tests": 1309,
+  "passed": 1308,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "raw_xml_sha256": "977b08f3f88f15ea18e70858eb5439152026bea33ffe50a517aad7b95d1a8933",
+  "namespace_retired": true,
+  "source_repair": "Two existing transition controls read the actually imported package module paths instead of assuming an adjacent source checkout. All assertions preserved; production unchanged.",
+  "fixture_repair": "Include exact CHANGELOG.md as declared consumer fixture input; no executable source package overlay.",
+  "evidence_reuse": "Preserve 1308 successful exact package/test observations; qualify the previously failed and unexecuted population separately, with unchanged package bytes and passed test-input bytes verified. No full candidate CI transfer.",
+  "authority": false,
+  "whole_requirements_closed": 0
+}

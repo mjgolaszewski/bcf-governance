@@ -668,7 +668,7 @@
     },
     "scripts/_bcf_runtime/ci_github_api.py": {
       "operation": "copy",
-      "sha256": "24a751fe1615536b136cbaa1e9093db7c67d989a68a911c9fdd915f1ef9726a3"
+      "sha256": "54082220b58ac3172f7ddfad54ad3f7cf9ff454bb0c93d530e62b836494c5e53"
     },
     "scripts/_bcf_runtime/ci_github_artifact_inventory.py": {
       "operation": "copy",
@@ -776,7 +776,7 @@
     },
     "scripts/_bcf_runtime/ci_github_transport.py": {
       "operation": "copy",
-      "sha256": "c284d62a05f8ad61bc0c6e183510a52b0d922348337b48184dda06ed764cf02d"
+      "sha256": "6bc7e1e0d69adf41f684827c055aac0e12db9ce9e2519778c8e3c82a2e4bcee0"
     },
     "scripts/_bcf_runtime/ci_github_values.py": {
       "operation": "copy",
@@ -1084,7 +1084,7 @@
     },
     "scripts/_bcf_runtime/evidence_storage_github_api.py": {
       "operation": "copy",
-      "sha256": "500a96119a13dab7e0a3ce8de7e23e469c45dad607d7457c9b22b206a2aadcc8"
+      "sha256": "d1aa84517cd47b63999f9808b97e61da3cba992d88901b8f4ef7583e36d6c890"
     },
     "scripts/_bcf_runtime/evidence_storage_github_releases.py": {
       "operation": "copy",
@@ -1508,7 +1508,7 @@
     },
     "scripts/_bcf_runtime/protection_inspection_client.py": {
       "operation": "copy",
-      "sha256": "cba6888b60af87c47601040e68c3772fe4c22fbf105270ca7cd64f1c4e75f122"
+      "sha256": "9d1cc744f216757a7e0768c7f80080b7a9e4eba3f6c8ad5eb40bb842b7eab4e1"
     },
     "scripts/_bcf_runtime/provider_job_inventory.py": {
       "operation": "copy",
@@ -1516,7 +1516,7 @@
     },
     "scripts/_bcf_runtime/provider_read.py": {
       "operation": "copy",
-      "sha256": "d22bfaafa635269ee52b48272f06202d2fe92a5db82ff84d4772d4ff2971a3b3"
+      "sha256": "896723651aff964fb9a4e9da551b60f9ca364544f440211639fbe9cd2b988404"
     },
     "scripts/_bcf_runtime/provider_reuse_closure.py": {
       "operation": "copy",

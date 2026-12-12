@@ -16,6 +16,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
+- Reject ambiguous or nonfinite provider JSON, validate byte limits before allocation, and retire HTTP error bodies before retry or status translation. Failed cleanup blocks ordinary conflict continuation; existing valid responses and GET retry policy remain supported.
+
 - Bound local source registry payload reads, reject duplicate JSON keys or file replacement, and return typed refusals for excessive JSON nesting or cyclic source paths.
 
 - Bind returned provider commit and ref identities to their exact requested selectors. Reject opener changes to GET method or URL before retry, success-body consumption or optional release-absence mapping; unchanged valid reads retain their result shapes.

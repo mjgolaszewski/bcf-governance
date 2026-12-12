@@ -6,7 +6,6 @@ it must never be passed to the general GitHubAPI mutation client.
 
 from __future__ import annotations
 
-import json
 import re
 from contextlib import AbstractContextManager
 from http.client import HTTPMessage
@@ -16,7 +15,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from .ci_github_api import GitHubAPIError
 from .ci_github_identity import positive_int
-from .ci_github_transport import ByteResponse
+from .ci_github_transport import ByteResponse, GitHubTransportError, _parse_json_response
+from .provider_read import ProviderReadError, retire_provider_error_response
 
 _REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _MAX_RESPONSE = 1_048_576
@@ -84,14 +84,18 @@ class ProtectionInspectionClient:
             with _open_inspection(request) as response:
                 raw = response.read(_MAX_RESPONSE + 1)
         except HTTPError as exc:
+            try:
+                retire_provider_error_response(exc)
+            except ProviderReadError as cleanup_error:
+                raise GitHubAPIError("protection inspection error response cleanup failed") from cleanup_error
             raise GitHubAPIError(f"protection inspection GET failed: {exc.code}") from exc
         except (OSError, URLError) as exc:
             raise GitHubAPIError("protection inspection GET failed") from exc
         if len(raw) > _MAX_RESPONSE:
             raise GitHubAPIError("protection inspection response is oversized")
         try:
-            return json.loads(raw)
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            return _parse_json_response(raw, allow_empty=False)
+        except GitHubTransportError as exc:
             raise GitHubAPIError("protection inspection response is invalid JSON") from exc
 
     def verify_installation(self) -> None:

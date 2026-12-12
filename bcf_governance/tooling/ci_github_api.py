@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import base64
-import json
 import re
 from dataclasses import asdict, dataclass
 from typing import Any
@@ -24,7 +23,12 @@ from .ci_github_errors import GitHubAPIConflictError as GitHubAPIConflictError
 from .ci_github_errors import GitHubAPIError as GitHubAPIError
 from .ci_github_pr_mutations import GitHubPRMutationMixin
 from .ci_github_release_api import GitHubReleaseAPIMixin
-from .ci_github_transport import GitHubTransportError, request_bytes, request_json
+from .ci_github_transport import (
+    GitHubTransportError,
+    _parse_json_response,
+    request_bytes,
+    request_json,
+)
 from .ci_github_values import (
     GitHubValueError,
 )
@@ -40,7 +44,7 @@ from .ci_github_values import (
 from .ci_github_values import (
     workflow_reference as _provider_workflow_reference,
 )
-from .provider_read import ProviderReadAttempt
+from .provider_read import ProviderReadAttempt, ProviderReadError, retire_provider_error_response
 
 
 @dataclass(frozen=True)
@@ -135,6 +139,10 @@ class GitHubAPI(
             with open_download(request, timeout=60) as response:
                 raw = response.read(1_048_577)
         except HTTPError as exc:
+            try:
+                retire_provider_error_response(exc)
+            except ProviderReadError as cleanup_error:
+                raise GitHubAPIError("GitHub release asset error response cleanup failed") from cleanup_error
             if exc.code in {409, 422}:
                 raise GitHubAPIConflictError(
                     f"GitHub release asset upload returned {exc.code}"
@@ -145,8 +153,8 @@ class GitHubAPI(
         if len(raw) > 1_048_576:
             raise GitHubAPIError("GitHub release asset response is oversized")
         try:
-            value = json.loads(raw)
-        except json.JSONDecodeError as exc:
+            value = _parse_json_response(raw, allow_empty=False)
+        except GitHubTransportError as exc:
             raise GitHubAPIError("GitHub release asset response is invalid JSON") from exc
         if not isinstance(value, dict):
             raise GitHubAPIError("GitHub release asset response must be an object")
