@@ -1,6 +1,8 @@
 """Native string argv is an enforced ingress fact, not a caller annotation."""
 
 import argparse
+import ast
+import copy
 import sys
 from pathlib import Path
 
@@ -10,6 +12,10 @@ import yaml
 from bcf_governance import cli
 from bcf_governance.tooling import ci_controller_builder
 from bcf_governance.tooling import nested_cli_runtime as owner
+from bcf_governance.tooling.governance_validation.evidence_contracts import (
+    _validate_gate_contract_registry,
+)
+from bcf_governance.tooling.governance_validation.common import GovernanceValidationError
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRYPOINTS = [
@@ -17,6 +23,46 @@ ENTRYPOINTS = [
     *sorted(cli.COMMANDS.items()),
     ("controller-builder", ci_controller_builder.main),
 ]
+
+
+@pytest.mark.parametrize("defect", [None, "missing", "ambiguous"])
+def test_actual_cli_negative_control_retains_exact_admission(tmp_path, defect):
+    contracts = yaml.safe_load((ROOT / "governance/gate-contracts.yml").read_text())
+    controls = [control for gate in contracts["gates"].values()
+                for control in gate["negative_controls"]
+                if control["id"] == "unclassified-public-operation-must-fail"]
+    assert len(controls) == 1
+    control = copy.deepcopy(controls[0])
+    mutation = control["mutation"]
+    source = Path(cli.__file__).read_text()
+    if defect == "missing":
+        source = source.replace(mutation["search"], "COMMANDS: dict = {")
+    elif defect == "ambiguous":
+        source = source.replace(mutation["search"], "")
+        source += ("\n# " + mutation["search"]) * 2 + "\n"
+    target = tmp_path / mutation["path"]
+    target.parent.mkdir(parents=True)
+    target.write_text(source)
+    fixture = {"gates": {"cli": {
+        "invocation": {"argv": ["bcf", "validate"], "cwd": "."},
+        "negative_controls": [control],
+    }}}
+    if defect is not None:
+        with pytest.raises(GovernanceValidationError, match="search-count="):
+            _validate_gate_contract_registry(tmp_path, {}, fixture, {})
+        return
+    _validate_gate_contract_registry(tmp_path, {}, fixture, {})
+    mutated = source.replace(mutation["search"], mutation["replace"], 1)
+
+    def keys(text):
+        assignment = next(node for node in ast.parse(text).body
+                          if isinstance(node, ast.Assign)
+                          and any(isinstance(target, ast.Name) and target.id == "COMMANDS"
+                                  for target in node.targets))
+        return {ast.literal_eval(key) for key in assignment.value.keys}
+
+    assert keys(mutated) == keys(source) | {"unclassified-operation"}
+    assert len(keys(mutated)) == len(cli.COMMANDS) + 1
 
 
 class Sequence:
