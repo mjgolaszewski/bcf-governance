@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import ssl
 import time
 from collections.abc import Callable
@@ -30,6 +31,23 @@ class ProviderReadError(ValueError):
     """An immutable provider read exhausted or violated its closed contract."""
 
 
+def valid_provider_byte_limit(value: object) -> bool:
+    """Admit exact positive integer limits before resource allocation."""
+    return type(value) is int and value > 0
+
+
+def retire_provider_error_response(error: HTTPError) -> None:
+    """Retire the owned error body before status mapping or continuation.
+
+    Explicit cause preserves the HTTP outcome; implicit context preserves any
+    cleanup failure. Cancellation propagates unchanged. No deadline is implied.
+    """
+    try:
+        error.close()
+    except Exception:
+        raise ProviderReadError("provider error response cleanup failed") from error
+
+
 @dataclass(frozen=True)
 class ProviderReadAttempt:
     ordinal: int
@@ -46,7 +64,7 @@ def _retry_after(headers: Message | None, fallback: float) -> float:
         seconds = float(value)
     except (TypeError, ValueError) as exc:
         raise ProviderReadError("provider Retry-After is invalid") from exc
-    if seconds < 0 or seconds > MAX_RETRY_AFTER_SECONDS:
+    if not math.isfinite(seconds) or seconds < 0 or seconds > MAX_RETRY_AFTER_SECONDS:
         raise ProviderReadError("provider Retry-After is outside the bounded policy")
     return seconds
 
@@ -100,11 +118,8 @@ def open_provider_get(
         try:
             response = opener(request, timeout=timeout)
         except HTTPError as exc:
-            try:
-                require_original_request()
-            except ProviderReadError:
-                exc.close()
-                raise
+            retire_provider_error_response(exc)
+            require_original_request()
             if exc.code not in RETRYABLE_HTTP:
                 if action("terminal") != "stop":
                     raise AssertionError("terminal provider read selected continuation") from exc

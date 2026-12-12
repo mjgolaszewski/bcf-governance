@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 import re
 import tempfile
@@ -18,7 +17,13 @@ from .ci_github_downloads import (
     build_download_request,
     open_download,
 )
-from .provider_read import ProviderReadError, open_provider_get
+from .ci_github_transport import GitHubTransportError, _parse_json_response
+from .provider_read import (
+    ProviderReadError,
+    open_provider_get,
+    retire_provider_error_response,
+    valid_provider_byte_limit,
+)
 
 EVIDENCE_TAG = re.compile(r"^bcf-evidence-[a-z0-9-]+-[a-f0-9]{64}$")
 
@@ -129,6 +134,8 @@ class GitHubEvidenceAPI(GitHubAPI):
         path: Path,
         maximum_bytes: int,
     ) -> dict[str, Any]:
+        if not valid_provider_byte_limit(maximum_bytes):
+            raise GitHubAPIError("GitHub evidence byte limit must be a positive integer")
         numeric = _positive_id(release_id, field="release ID")
         base = upload_url.split("{", 1)[0]
         expected = (
@@ -160,14 +167,18 @@ class GitHubEvidenceAPI(GitHubAPI):
                 with open_download(request, timeout=300) as response:
                     raw = response.read(1_048_577)
         except HTTPError as exc:
+            try:
+                retire_provider_error_response(exc)
+            except ProviderReadError as cleanup_error:
+                raise GitHubAPIError("GitHub evidence asset error response cleanup failed") from cleanup_error
             raise GitHubAPIError(f"GitHub evidence asset upload returned {exc.code}") from exc
         except (OSError, URLError) as exc:
             raise GitHubAPIError("GitHub evidence asset upload failed") from exc
         if len(raw) > 1_048_576:
             raise GitHubAPIError("GitHub evidence asset response is oversized")
         try:
-            value = json.loads(raw)
-        except json.JSONDecodeError as exc:
+            value = _parse_json_response(raw, allow_empty=False)
+        except GitHubTransportError as exc:
             raise GitHubAPIError("GitHub evidence asset response is invalid JSON") from exc
         if not isinstance(value, dict):
             raise GitHubAPIError("GitHub evidence asset response must be an object")
@@ -181,6 +192,8 @@ class GitHubEvidenceAPI(GitHubAPI):
         destination: Path,
         maximum_bytes: int,
     ) -> None:
+        if not valid_provider_byte_limit(maximum_bytes):
+            raise GitHubAPIError("GitHub evidence byte limit must be a positive integer")
         numeric = _positive_id(asset_id, field="release asset ID")
         if destination.exists() or destination.is_symlink():
             raise GitHubAPIError("evidence asset destination must not already exist")
@@ -203,6 +216,8 @@ class GitHubEvidenceAPI(GitHubAPI):
         destination: Path,
         maximum_bytes: int,
     ) -> None:
+        if not valid_provider_byte_limit(maximum_bytes):
+            raise GitHubAPIError("GitHub evidence byte limit must be a positive integer")
         numeric = _positive_id(artifact_id, field="Actions artifact ID")
         if destination.exists() or destination.is_symlink():
             raise GitHubAPIError("Actions artifact destination must not already exist")
@@ -225,7 +240,7 @@ class GitHubEvidenceAPI(GitHubAPI):
         destination: Path,
         maximum_bytes: int,
     ) -> None:
-        if maximum_bytes < 1:
+        if not valid_provider_byte_limit(maximum_bytes):
             raise GitHubAPIError("GitHub evidence download limit must be positive")
         request = build_download_request(
             api_url=self._api_url,
