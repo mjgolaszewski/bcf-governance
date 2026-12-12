@@ -22,6 +22,7 @@ from .evidence_storage_github_api import GitHubEvidenceAPI
 from .evidence_storage_graph import prepare_graph_artifact
 from .evidence_storage_retention import apply_actions_retention, plan_retention
 from .evidence_storage_topology import compile_migration_plan
+from .nested_cli_runtime import cli_arguments
 
 
 def _schemas(repo_root: Path | None = None) -> Path:
@@ -161,6 +162,7 @@ def run(args: argparse.Namespace) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     try:
         run(_parser().parse_args(argv))
     except (

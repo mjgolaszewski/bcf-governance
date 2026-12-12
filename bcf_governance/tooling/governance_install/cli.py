@@ -17,6 +17,7 @@ from ..install_governance_pack import (
     _title_from_id,
     install,
 )
+from ..nested_cli_runtime import cli_arguments
 from .args import build_parser
 from .reporting import print_summary
 
@@ -45,6 +46,7 @@ def _finalize_args(
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     parser = _parser()
     args = _finalize_args(parser.parse_args(argv), parser)
     try:

@@ -1,0 +1,82 @@
+{
+  "authority": false,
+  "runtime_model_qualified": false,
+  "native_namespace_frame_qualified": false,
+  "whole_requirement_advancement": false,
+  "retained_subject": "7634ec43388489f3ace0bca03a4eb480017c0c36",
+  "integration_base": "785dc15ef807e17347181e857784a48e55ed14db",
+  "contract_commit": "1597404d07c2b0185dd6ab104fe147257c3eee45",
+  "source_sha256": {
+    "bcf_governance/cli.py": "b059ba33c93d574b79e6c045080d73f1212672275869ae38eecf624e76ea2b5b",
+    "bcf_governance/tooling/check_governance_exposure.py": "306d0a49ef373bb077afe3fde7552ae0beafd584c4d9b5ac3141b8fcc383bc87",
+    "bcf_governance/tooling/ci_commands.py": "279e76c32162a3367a1af0ad3e7616bb42428b09e528186d7c64687e237382fa",
+    "bcf_governance/tooling/ci_controller_builder.py": "ee7d4049239fca29b56d92093708d180609878d5f740b2272203423e72acd7d8",
+    "bcf_governance/tooling/ci_github_commands.py": "5c486ba7f7c759bdb4de075fd68ff91ed11e657739abe0beaab670d844ce2f1c",
+    "bcf_governance/tooling/cleanup_ci_resources.py": "db4b962c4a7890a60de7910c34e403cb4064a672ea9dc8e4e119355d2b62e5a4",
+    "bcf_governance/tooling/cleanup_governance_pack.py": "c3d313231fe84819795229e00331d0b8de0fb2cf9b189d44a430db20dbdee4af",
+    "bcf_governance/tooling/doctor_governance_pack.py": "b5a3d5116d18fcc50bd092e336e4d8df7483883dd485eaf33a3156e2712862a6",
+    "bcf_governance/tooling/evidence_storage_commands.py": "13a9cb377ee9ff5bd6aeff1bb79c4dfb66981df2c41cb90a5c2d942e9e89f8e6",
+    "bcf_governance/tooling/governance_evidence.py": "87d4cce6c8f0f21ad54dec889f77df37cc4c396a6b571fc8f252b9da8645aed7",
+    "bcf_governance/tooling/governance_install/cli.py": "a002a75e3c1be59e1587d9fc57b819873f64f91d05e46f3643de49307dd94bc0",
+    "bcf_governance/tooling/governance_truth_cli.py": "c423593005dba936b1466303980a5ba1236bad0ea73d5935b0aa3a3a5d8149e8",
+    "bcf_governance/tooling/governance_validation/runner.py": "61be121465969ed67c7199ae796ce1600a910e2b4adc0e303f32caee35b88dbc",
+    "bcf_governance/tooling/interpreter_environment.py": "5bace55b7ae259e470265104ed475a4f7e90965880edafbff186cd1ed04ba391",
+    "bcf_governance/tooling/migrate_contracts.py": "955693da0200a94ada03b8fcbf22edb8615821db472d54074994fd06c5be2f53",
+    "bcf_governance/tooling/migrate_governance_evidence.py": "00d5d09cb57efb6308a2e1c3433b0d674fdc9b76cd4561f416234f9d45553f4b",
+    "bcf_governance/tooling/nested_cli_runtime.py": "0aacbeb6b3df717fcc42a8e7487a55aceab84d79a9be0a868c3f069a4c9c02d6",
+    "bcf_governance/tooling/preflight.py": "759766f38712b072be99eaebad6b94575bb7c5d417de813ab25031bec0cc12fa",
+    "bcf_governance/tooling/profile_governance.py": "b81831d00f1ba1d4338a37e5393b336515b986aa769841e6a5ff4f5223c588fa",
+    "bcf_governance/tooling/publish_audit.py": "d3481202a74f393cb56aaedba69f27438f55053b5bcf8961b73c6d577ef9b0ab",
+    "bcf_governance/tooling/scaffold_governance_artifacts.py": "47871782ec0d0a84da508051b255fa97d78031d252a0560b9fa16300ef8dd966",
+    "bcf_governance/tooling/semantic_ownership_scan.py": "262475308c6853d102df24bf3149f2655e82633a35cb442fed93df95e6f42500",
+    "bcf_governance/tooling/test_manifests.py": "4a49e66d9463d50e83d10b6c9385462ab2fed99cdf91432c876d7d0a9bdd5d10"
+  },
+  "entrypoint_population": 23,
+  "catalog_population": 21,
+  "actual_generated_dispatcher_exercised": true,
+  "source_results": {
+    "unique_positive_cases": 207,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "all188contract_cases_retained": true,
+    "actual_architecture_controls": 6,
+    "raw_junit_sha256": "4151ede2213e76550f225ea69e14d5971491b226dbb2d09b710497896446d270",
+    "seconds": 184.58173033804633
+  },
+  "static_results": {
+    "ruff": "PASS",
+    "strict_nonincremental_mypy_owners": 23,
+    "bandit_unchanged_severity": "PASS"
+  },
+  "preserved": [
+    "maintained handler bodies",
+    "nested launcher flags",
+    "controller runtime requirements",
+    "public-operation registry and format dispatch",
+    "all surrounding body/native uncertainties"
+  ],
+  "installed": {
+    "status": "PENDING canonical projection and fresh isolated qualification",
+    "new_cases": 10,
+    "actual_predicate_counterfactual_families": 4,
+    "executed": false
+  },
+  "canonical_full_ci": "PENDING separate finite allocation",
+  "strict_diagnosis": {
+    "source_subject": "785dc15ef807e17347181e857784a48e55ed14db",
+    "files": 1385,
+    "functions": 11705,
+    "result": "SemanticAuthorityError unresolved effect at ci_commands.py::main",
+    "scoped_source_row": "subscript object_binding store at original source line461",
+    "guard_closes_body_obligation": false
+  },
+  "source_conservation": {
+    "owners": 23,
+    "existing_handler_and_controller_bodies_preserved": true,
+    "nested_launcher_flags_preserved": true,
+    "existing_dispatch_map_contents_preserved": true,
+    "copied_guard_ast_matches_retained_source": true,
+    "limits": "Declared-delta normalized syntax review only; no whole-function semantic/native or import-side-effect qualification"
+  }
+}

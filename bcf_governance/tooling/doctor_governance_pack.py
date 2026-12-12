@@ -9,6 +9,8 @@ import subprocess
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from .nested_cli_runtime import cli_arguments
+
 if TYPE_CHECKING:
     from . import validate_governance_yaml as validator
     from .governance_install.runtime_custody import (
@@ -319,6 +321,7 @@ def _emit_text(report: dict[str, Any]) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     parser = argparse.ArgumentParser(description="Diagnose governance pack adoption gaps.")
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     parser.add_argument("--format", choices=sorted(DOCTOR_OUTPUT_FORMATS), default="text")

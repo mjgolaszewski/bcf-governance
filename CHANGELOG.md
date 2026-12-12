@@ -16,6 +16,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
+- Admit exact string lists/tuples at every public CLI entrypoint before parser setup. Reject custom containers and string subclasses without invoking their hooks; retain owned argument snapshots and ordinary shell, help and tuple invocation. This is ingress validation, not runtime-model or body-effect qualification.
+
 - Reject ambiguous or nonfinite provider JSON, validate byte limits before allocation, and retire HTTP error bodies before retry or status translation. Failed cleanup blocks ordinary conflict continuation; existing valid responses and GET retry policy remain supported.
 
 - Bound local source registry payload reads, reject duplicate JSON keys or file replacement, and return typed refusals for excessive JSON nesting or cyclic source paths.

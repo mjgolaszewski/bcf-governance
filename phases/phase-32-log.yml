@@ -12,6 +12,7 @@ phase:
 summary:
   outcome: planned
   highlights:
+  - "Dec12 retained CLI ingress contract1597404:188cases159RED/29baselinePASS to207unique affected sourcePASS including6architecture controls;23owners lint/strictmypy/BanditPASS. Existing shared helper guards21catalog routes plus package/builder/generated dispatch; launcher flags and handlers preserved. Canonical projection/fresh installed/fullCI pending; no native/frame/body or phase credit, all82wholeOPEN. audits/issue-394/cli-ingress-reconciliation-verification-dec12.json"
   - "Dec12 registry parser follow-up contract: two causal REDs on69edb; typed invalid-registry handling for nesting and cyclic paths under qualification, no fullCI or phase credit."
   - "Dec12 contracte1f1bffe10controls8RED/2PASS to47registry/92source-consumer-architecturePASS; bounded snapshots and duplicate-key refusal. Canonical4ec5 failed8installed fixture cases; tag fixture repaired, fresh installed/corrected fullCI pending. All82wholeOPEN. audits/issue-394/source-registry-input-contract-dec11.json"
   - "Dec11 source continuity contracts092faf95/9aee1131; concurrent ownership and declared work-lineage query under active qualification. No full workspace conservation, automatic preflight, installed/provider or phase credit. audits/issue-394/source-continuity-control-contract-dec11.json"
