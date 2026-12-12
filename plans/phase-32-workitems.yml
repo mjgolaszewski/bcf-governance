@@ -13,7 +13,7 @@ workitems:
   status: IN_PROGRESS
   summary: Authenticate predecessor closure, installed authority, required adopter qualifications and immutable custody
   acceptance:
-  - Authenticate exact controller baseline and complete cold-resolvable transition chain before expensive fanout; missing or ambiguous inputs select existing protected recovery without guessed predecessors or authority weakening. Issue394 I31 AC27 AC30.
+  - Immediately implement controller authority continuity through existing owners; authenticate exact controller baseline and complete cold-resolvable transition chain before expensive fanout; missing or ambiguous inputs select existing protected recovery without guessed predecessors or authority weakening. Issue394 I31 AC27 AC30.
   - requires-phase-closure:P31
   - Commit complete affected-surface contract and executable bindings before production changes
   - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace

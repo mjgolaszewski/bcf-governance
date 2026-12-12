@@ -5,11 +5,13 @@ from __future__ import annotations
 import re
 import sys
 from collections.abc import Mapping
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from .bootstrap.contracts import CustodySettings
 from .bootstrap.environment import custody_settings as _default_custody_settings
+from .ci_authority_contracts import CIAuthorityContractError, _parse_timestamp
 from .ci_github_identity import GitHubControllerError, exact_sha
 from .ci_self_controller import validate_controller_pin
 
@@ -170,3 +172,30 @@ def require_controller_execution(
         raise GitHubControllerError(
             "executing controller does not match authenticated custody"
         )
+
+
+def _controller_validity_horizon(value: object) -> datetime:
+    """Parse an exact horizon without invoking caller string overrides."""
+    if type(value) is not str:
+        raise GitHubControllerError("controller validity horizon must be exact timestamp text")
+    try:
+        return _parse_timestamp(value, field="controller validity horizon")
+    except CIAuthorityContractError as exc:
+        raise GitHubControllerError(str(exc)) from exc
+
+
+def _require_controller_artifact_validity(
+    artifact: Mapping[str, Any], *, valid_through: str | None = None,
+) -> None:
+    """Tighten artifact admission; never extend its provider-declared validity."""
+    horizon = _controller_validity_horizon(valid_through) if valid_through is not None else None
+    if "expires_at" not in artifact:
+        if horizon is not None:
+            raise GitHubControllerError("controller artifact expiry is unknown for required validity")
+        return
+    try:
+        expiry = _controller_validity_horizon(artifact["expires_at"])
+    except GitHubControllerError as exc:
+        raise GitHubControllerError("controller artifact expiry is malformed") from exc
+    if horizon is not None and expiry <= horizon:
+        raise GitHubControllerError("controller artifact expiry does not cover required validity")

@@ -13,6 +13,7 @@ from .ci_github_cli_io import (
     required_environment,
 )
 from .ci_github_controller import environment_api
+from .controller_custody import _controller_validity_horizon
 from .routine_controller_materialization import materialize_transition_authorization
 from .routine_controller_provider import (
     advance_provider_transition,
@@ -53,7 +54,9 @@ def run_controller_rotation_command(argv: list[str]) -> None:
     advance.add_argument("--rotation-run-id", required=True)
     advance.add_argument("--rotation-run-attempt", required=True)
     advance.add_argument("--output", type=Path, required=True)
-    operations.add_parser("resolve").add_argument("--repository", required=True)
+    resolve = operations.add_parser("resolve")
+    resolve.add_argument("--repository", required=True)
+    resolve.add_argument("--valid-through", help="Require controller inputs to outlive this timezone-qualified ISO-8601 horizon")
     dispatch = operations.add_parser("dispatch-certification")
     dispatch.add_argument("--repository", required=True)
     dispatch.add_argument("--rotation-run-id", required=True)
@@ -62,6 +65,8 @@ def run_controller_rotation_command(argv: list[str]) -> None:
     project.add_argument("--repository", required=True)
     project.add_argument("--output", type=Path, required=True)
     args = parser.parse_args(argv)
+    if args.operation == "resolve" and args.valid_through is not None:
+        _controller_validity_horizon(args.valid_through)
     api = environment_api()
     output_path = github_output_path()
     if args.operation == "authorize":
@@ -119,7 +124,10 @@ def run_controller_rotation_command(argv: list[str]) -> None:
             "state": result["state"],
         }
     elif args.operation == "resolve":
-        result = resolve_effective_controller(api, repository=args.repository)
+        if args.valid_through is None:
+            result = resolve_effective_controller(api, repository=args.repository)
+        else:
+            result = resolve_effective_controller(api, repository=args.repository, valid_through=args.valid_through)
         outputs = {
             "controller_source": result["source"],
             **{key: str(value) for key, value in result["pin"].items()},

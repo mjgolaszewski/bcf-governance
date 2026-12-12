@@ -8,6 +8,7 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Added
 
+- Tighten controller resolution with optional `--valid-through` admission: require exact selected-controller and transition artifacts to outlive the requested horizon, reject malformed retention metadata before downloads, and preserve ordinary result shapes. Automatic policy-derived scheduling and normalization remain required 2.5 work.
 - Add an explicit source-ownership decision to `bcf ci graph audit`: preserve concurrent contributors and deferred work while refusing unaccounted source at the selected checkpoint. Optional registry 1.1 tracks declared work lineage and exact retained predecessor refs across branch replacements; it grants no source-conservation, deletion or release authority.
 - Capture an explicitly selected committed application registry once and decode those same bound bytes, preserving existing registry return shapes and ordinary loader calls.
 - Support exact committed-source inventories and captured application-registry bytes while preserving ordinary loader and source-discovery calls.

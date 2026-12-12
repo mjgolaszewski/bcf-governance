@@ -57,7 +57,7 @@ scope_lock:
   statement: Observed submit admission failure requires existing canonical normalization before exact scope derivation; bounded
     corrective scope is declared in audits/issue-394/submit-normalization-slice.yml
 - order: 7
-  statement: Controller authority continuity and receipt expiry headroom are required for 2.5 under existing foundation admission and deadline workitems; bind Issue394 I31 AC27 AC28 AC30 without weakening chain validation or protected recovery.
+  statement: Immediately implement controller authority continuity and receipt expiry headroom for 2.5 under existing foundation admission and deadline workitems; bind Issue394 I31 AC27 AC28 AC30 without weakening chain validation or protected recovery.
 verification_plan:
 - .venv/bin/python scripts/validate_governance_yaml.py --repo-root .
 - .venv/bin/python -m pytest -q tests

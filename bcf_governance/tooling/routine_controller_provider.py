@@ -43,6 +43,8 @@ from .ci_self_controller import (
 )
 from .ci_self_controller import validate_controller_installation as validate_controller_installation
 from .controller_custody import (
+    _controller_validity_horizon,
+    _require_controller_artifact_validity,
     compile_controller_custody,
     require_controller_execution,
     validate_controller_custody,
@@ -203,7 +205,10 @@ def _active_receipts(
     *,
     current: MainIdentity,
     normalization_subject: str,
+    valid_through: str | None = None,
 ) -> tuple[dict[str, Any], ...]:
+    if valid_through is not None:
+        _controller_validity_horizon(valid_through)
     receipts: list[dict[str, Any]] = []
     pattern = re.compile(rf"^{TRANSITION_ARTIFACT_PREFIX}([a-f0-9]{{64}})$")
     for artifact in api.repository_artifacts(
@@ -246,6 +251,7 @@ def _active_receipts(
             continue
         if artifact.get("expired") is not False:
             raise GitHubControllerError("active controller transition artifact expired")
+        _require_controller_artifact_validity(artifact, valid_through=valid_through)
         raw = api.artifact_bytes(
             repository, artifact_id, maximum_bytes=1_048_576
         )
@@ -311,7 +317,7 @@ def _active_receipts(
 
 
 def _resolve_effective_controller_state(
-    api: GitHubAPI, *, repository: str
+    api: GitHubAPI, *, repository: str, valid_through: str | None = None
 ) -> tuple[dict[str, Any], tuple[dict[str, Any], ...]]:
     """Resolve the public controller projection and its authenticated chain once."""
 
@@ -340,6 +346,7 @@ def _resolve_effective_controller_state(
         repository,
         current=current,
         normalization_subject=installation["subject_commit_sha"],
+        valid_through=valid_through,
     )
     ancestors = [
         value["subject"]["commit_sha"] for value in receipts
@@ -367,12 +374,46 @@ def _resolve_effective_controller_state(
     )
 
 
-def resolve_effective_controller(
-    api: GitHubAPI, *, repository: str
-) -> dict[str, Any]:
-    """Resolve source baseline plus the unique provider-authenticated active chain."""
+def _require_selected_controller_validity(
+    api: GitHubAPI, resolved: Mapping[str, Any], *, repository: str, valid_through: str,
+) -> None:
+    pin = validate_controller_pin(resolved["pin"])
+    selected = [
+        value for value in api.artifacts(repository, pin["BCF_BOOTSTRAP_RUN_ID"])
+        if str(value.get("id")) == pin["BCF_BOOTSTRAP_ARTIFACT_ID"]
+        and value.get("name") == pin["BCF_BOOTSTRAP_ARTIFACT_NAME"]
+        and value.get("digest") == pin["BCF_BOOTSTRAP_ARTIFACT_DIGEST"]
+    ]
+    if len(selected) != 1:
+        raise GitHubControllerError("controller validity artifact inventory is not exact")
+    artifact = selected[0]
+    run = artifact.get("workflow_run")
+    if not isinstance(run, dict) or (
+        str(run.get("id")) != pin["BCF_BOOTSTRAP_RUN_ID"]
+        or str(run.get("repository_id")) != pin["BCF_BOOTSTRAP_REPOSITORY_ID"]
+        or str(run.get("head_repository_id")) != pin["BCF_BOOTSTRAP_REPOSITORY_ID"]
+        or run.get("head_sha") != pin["BCF_BOOTSTRAP_COMMIT_SHA"]
+    ):
+        raise GitHubControllerError("controller validity artifact subject is not exact")
+    if artifact.get("expired") is not False:
+        raise GitHubControllerError("controller validity artifact is expired")
+    _require_controller_artifact_validity(artifact, valid_through=valid_through)
 
-    resolved, _ = _resolve_effective_controller_state(api, repository=repository)
+
+def resolve_effective_controller(
+    api: GitHubAPI, *, repository: str, valid_through: str | None = None,
+) -> dict[str, Any]:
+    """Resolve exact custody, optionally requiring complete input lifetime."""
+    if valid_through is None:
+        resolved, _ = _resolve_effective_controller_state(api, repository=repository)
+    else:
+        _controller_validity_horizon(valid_through)
+        resolved, _ = _resolve_effective_controller_state(
+            api, repository=repository, valid_through=valid_through,
+        )
+        _require_selected_controller_validity(
+            api, resolved, repository=repository, valid_through=valid_through,
+        )
     return resolved
 
 

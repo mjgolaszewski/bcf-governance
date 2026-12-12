@@ -168,6 +168,17 @@ that baseline is already incorporated. Validation and replay checks still apply,
 and successor transitions must form one complete chain. Missing unconsumed links
 require governed recovery; expiration does not authorize a guessed predecessor.
 
+For an explicitly required operation horizon, `bcf ci-github controller-rotation
+resolve --repository OWNER/REPO --valid-through TIMESTAMP` tightens controller
+admission. Use a timezone-qualified ISO-8601 timestamp. Every required transition
+and the exact selected-controller artifact must have a declared expiry strictly
+after that horizon. Missing expiry refuses this requested check; malformed declared
+expiry refuses before transition downloads. Chain, digest, role and subject checks
+still apply, and the ordinary result shape is unchanged. This check is not a new
+certificate or an automatic refresh. Policy-derived execution, queue and human
+approval headroom, due scheduling and canonical normalization remain immediate
+2.5 implementation obligations.
+
 ## Change contract
 
 Every pull request:
