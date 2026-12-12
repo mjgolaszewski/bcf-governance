@@ -56,7 +56,10 @@ def _strings(value: object) -> list[str]:
 def _absolute(value: object) -> Path:
     if type(value) is not str or not Path(value).is_absolute():
         raise ValueError("absolute_source_path_required")
-    return Path(value).resolve()
+    try:
+        return Path(value).resolve()
+    except RuntimeError as exc:
+        raise ValueError("cyclic_source_path") from exc
 
 
 def _registry(value: object) -> dict[str, Any]:
@@ -130,7 +133,7 @@ def source_continuity_decision(repo_root: Path, registry_path: Path, *,
         registry = _registry(json.loads(raw, object_pairs_hook=_registry_pairs))
         report["registry_sha256"] = hashlib.sha256(raw).hexdigest()
         report["registry_version"] = registry["version"]
-    except (OSError, ValueError, UnicodeError) as exc:
+    except (OSError, ValueError, UnicodeError, RecursionError) as exc:
         problems.append({"kind": "invalid_registry", "reason": type(exc).__name__})
         return report
     if registry["version"] == "1.1":
