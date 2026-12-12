@@ -1577,3 +1577,60 @@ def test_controller_validity_cli_forwards_explicit_horizon(monkeypatch, capsys):
         )
     ]
     assert json.loads(capsys.readouterr().out) == _resolved()
+@pytest.mark.parametrize("case", ("transition-short", "selected-short", "sufficient"))
+def test_controller_validity_full_chain_producer_consumer_binding(monkeypatch, case):
+    transition_expiry = (
+        VALIDITY_HORIZON if case == "transition-short" else "2091-01-01T00:00:00Z"
+    )
+    api, _artifact, downloads = _validity_transition_api(
+        monkeypatch, expiry=transition_expiry
+    )
+    monkeypatch.setattr(provider, "resolve_main", lambda *_a, **_k: MAIN)
+    monkeypatch.setattr(
+        provider,
+        "_runner_policy",
+        lambda *_a, **_k: (
+            _pin(OLD),
+            {"installed_commit_sha": OLD, "subject_commit_sha": OLD},
+            {},
+        ),
+    )
+    monkeypatch.setattr(
+        provider,
+        "load_authority",
+        lambda *_a, **_k: {"roles": {"controller_rotation": {}}},
+    )
+    target = _active()["artifact"]
+    selected = {
+        "id": int(target["id"]),
+        "name": target["name"],
+        "digest": target["provider_digest"],
+        "expired": False,
+        "expires_at": VALIDITY_HORIZON
+        if case == "selected-short"
+        else "2091-01-01T00:00:00Z",
+        "workflow_run": {
+            "id": int(target["run_id"]),
+            "repository_id": 1207503211,
+            "head_repository_id": 1207503211,
+            "head_sha": NEW,
+        },
+    }
+    api.artifacts = lambda *_a, **_k: (selected,)
+    if case == "sufficient":
+        resolved = provider.resolve_effective_controller(
+            api,
+            repository="mjgolaszewski/bcf-governance",
+            valid_through=VALIDITY_HORIZON,
+        )
+        assert resolved["pin"]["BCF_BOOTSTRAP_COMMIT_SHA"] == NEW
+        assert resolved["transition_ids"] == [_active()["transition_id"]]
+        assert downloads == [True]
+    else:
+        with pytest.raises(GitHubControllerError, match="expiry|validity"):
+            provider.resolve_effective_controller(
+                api,
+                repository="mjgolaszewski/bcf-governance",
+                valid_through=VALIDITY_HORIZON,
+            )
+        assert downloads == ([] if case == "transition-short" else [True])
