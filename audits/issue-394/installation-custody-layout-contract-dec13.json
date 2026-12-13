@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "kind": "bounded-installation-custody-layout-contract",
+  "requirements": [
+    "I31",
+    "AC27",
+    "AC28",
+    "AC30"
+  ],
+  "scope": {
+    "context": "CI controller custody",
+    "layer": "infrastructure bootstrap and thin CLI",
+    "side": "command",
+    "owners": [
+      "bcf_governance/tooling/ci_github_bootstrap.py",
+      "bcf_governance/tooling/ci_github_commands.py"
+    ],
+    "forbidden": [
+      "workflow pins",
+      "existing installation metadata",
+      "provider authority predicates",
+      "runner volumes",
+      "normalization authorization",
+      "release custody"
+    ]
+  },
+  "invariant": "Opt-in custody-v1 installations have distinct deterministic roots for complete immutable provider custody identities. Legacy commit-v1 layout and stale-custody refusals remain unchanged; no old root is adopted, overwritten or retired.",
+  "reused_contract_commit": "9670b910b773e2dd04ce79bcd2a13a7628674980",
+  "expected_tests": [
+    "existing collision characterization",
+    "coexistence/idempotency/metadata tamper/link parent/invalid layout",
+    "bootstrap and CLI affected tests"
+  ],
+  "limits": [
+    "Source capability only; workflow/probe routing and post-re-entry root restoration remain separate",
+    "No actual runner installation or runtime qualification from fixture subprocesses"
+  ]
+}

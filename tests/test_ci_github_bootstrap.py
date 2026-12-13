@@ -654,3 +654,100 @@ def test_bootstrap_rejects_inexact_custody_before_install(
         )
     assert not (tool_cache / "bcf-governance" / COMMIT).exists()
     assert calls == []
+
+
+@pytest.mark.parametrize("fresh_namespace", [False, True])
+def test_recovery_outer_custody_collision_requires_distinct_cache(
+    cached_controller, tmp_path, fresh_namespace
+):
+    api, arguments, old_root, calls = cached_controller
+    # Fixture authority only: the wheel and subject remain unchanged while the
+    # authenticated outer artifact digest changes, as in a recovery rebuild.
+    def snapshot(root):
+        return {
+            path.relative_to(root).as_posix(): (
+                ("link", str(path.readlink())) if path.is_symlink()
+                else ("file", hashlib.sha256(path.read_bytes()).hexdigest())
+            )
+            for path in root.rglob("*")
+            if path.is_symlink() or path.is_file()
+        }
+
+    old_bytes = snapshot(old_root)
+    new_digest = "sha256:" + "d" * 64
+    api.provider_digest = new_digest
+    selected = {**arguments, "provider_digest": new_digest}
+    if fresh_namespace:
+        cache = tmp_path / "fresh-recovery-cache"
+        cache.mkdir()
+        selected["tool_cache"] = cache
+        result = install_controller(api, **selected)
+        fresh_root = cache / "bcf-governance" / COMMIT
+        assert result == {"status": "installed", "install_root": str(fresh_root)}
+        metadata = json.loads((fresh_root / "INSTALL-METADATA.json").read_text())
+        assert metadata["artifact_digest"] == new_digest
+        assert metadata["wheel_sha256"] == arguments["wheel_sha256"]
+        assert fresh_root != old_root
+        assert any(command[1:3] == ["-m", "venv"] for command in calls)
+    else:
+        with pytest.raises(GitHubControllerError, match="stale custody"):
+            install_controller(api, **selected)
+        assert calls == []
+    assert snapshot(old_root) == old_bytes
+
+
+@pytest.mark.parametrize("layout", ["", "custody-v2", None, True])
+def test_installation_layout_rejects_unknown_before_install(cached_controller, layout):
+    api, arguments, root, calls = cached_controller
+    with pytest.raises(GitHubControllerError, match="installation layout"):
+        install_controller(api, **arguments, installation_layout=layout)
+    assert calls == []
+
+
+def test_exact_custodies_coexist_without_replacing_legacy_install(cached_controller):
+    api, arguments, legacy, calls = cached_controller
+    old_metadata = (legacy / "INSTALL-METADATA.json").read_bytes()
+    first = install_controller(api, **arguments, installation_layout="custody-v1")
+    first_root = Path(first["install_root"])
+    assert first_root.parent == legacy.parent / "custody-v1"
+    assert len(first_root.name) == 64
+    assert first_root != legacy
+    assert first["status"] == "installed"
+    first_metadata = (first_root / "INSTALL-METADATA.json").read_bytes()
+    calls.clear()
+    assert install_controller(api, **arguments, installation_layout="custody-v1")["status"] == "already_installed"
+    assert len(calls) == 1
+    api.provider_digest = "sha256:" + "d" * 64
+    changed = {**arguments, "provider_digest": api.provider_digest}
+    second = install_controller(api, **changed, installation_layout="custody-v1")
+    second_root = Path(second["install_root"])
+    assert second_root != first_root
+    assert second_root.parent == first_root.parent
+    assert (first_root / "INSTALL-METADATA.json").read_bytes() == first_metadata
+    assert (legacy / "INSTALL-METADATA.json").read_bytes() == old_metadata
+    assert json.loads((second_root / "INSTALL-METADATA.json").read_text())["artifact_digest"] == api.provider_digest
+    calls.clear()
+    with pytest.raises(GitHubControllerError, match="stale custody"):
+        install_controller(api, **changed)
+    assert calls == []
+
+
+def test_namespaced_install_still_rejects_tampered_metadata(cached_controller):
+    api, arguments, legacy, calls = cached_controller
+    result = install_controller(api, **arguments, installation_layout="custody-v1")
+    path = Path(result["install_root"]) / "INSTALL-METADATA.json"
+    value = json.loads(path.read_text()); value["artifact_digest"] = "sha256:" + "d" * 64
+    path.write_text(json.dumps(value)); calls.clear()
+    with pytest.raises(GitHubControllerError, match="stale custody"):
+        install_controller(api, **arguments, installation_layout="custody-v1")
+    assert calls == []
+    assert path.exists() and legacy.exists()
+
+
+def test_custody_namespace_rejects_linked_parent(cached_controller, tmp_path):
+    api, arguments, legacy, calls = cached_controller
+    outside = tmp_path / "outside"; outside.mkdir()
+    (legacy.parent / "custody-v1").symlink_to(outside, target_is_directory=True)
+    with pytest.raises(GitHubControllerError, match="regular directory"):
+        install_controller(api, **arguments, installation_layout="custody-v1")
+    assert calls == [] and list(outside.iterdir()) == []
