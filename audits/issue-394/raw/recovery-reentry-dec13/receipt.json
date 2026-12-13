@@ -1,0 +1,123 @@
+{
+  "actor": {
+    "app_id": "4966894",
+    "id": "202175348",
+    "identity_semantics": {
+      "app_id": "configured-token-mint-binding",
+      "installation_id": "configured-expected-not-token-observed",
+      "repository_scope": "provider-installation-token-repository-inventory"
+    },
+    "installation_id": "162228881",
+    "login": "mjgolaszewski",
+    "permission": "admin",
+    "run_attempt": "1",
+    "run_id": "49054136716",
+    "workflow_id": "359360291"
+  },
+  "artifact": {
+    "checksum_inventory": {
+      "CONTROL-METADATA.json": "6d116daa1c9fdd5675ff9f954b950c3910ae6cda121b10fa8a94fa08080b69e8",
+      "attrs-26.1.0-py3-none-any.whl": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+      "bcf_governance-2.3.16-py3-none-any.whl": "92c5a0758359e4590ce26550de6cbfad191aba4a87de1285a3bf7553d43bb748",
+      "defusedxml-0.7.1-py2.py3-none-any.whl": "a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61",
+      "jsonschema-4.26.0-py3-none-any.whl": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "jsonschema_specifications-2025.9.1-py3-none-any.whl": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe",
+      "packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "pyyaml-6.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0",
+      "referencing-0.37.0-py3-none-any.whl": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
+      "rpds_py-2026.9.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "addeda51556dac7c1a2f14cda62db8b621cd12afba3091d03a96c72932387eab",
+      "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    "checksum_inventory_sha256": "6f41b35d1c5fb0b988a255d179b978dd7aa969ca419c585e9fe93925d03c5b35",
+    "control_metadata": {
+      "commit_sha": "785dc15ef807e17347181e857784a48e55ed14db",
+      "extra": "",
+      "implementation_name": "cpython",
+      "implementation_version": "3.12.16",
+      "os_name": "posix",
+      "platform_machine": "x86_64",
+      "platform_python_implementation": "CPython",
+      "platform_release": "7.0.0-1020-azure",
+      "platform_system": "Linux",
+      "platform_version": "#21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026",
+      "python_full_version": "3.12.16",
+      "python_version": "3.12",
+      "schema_version": "1.1",
+      "sys_platform": "linux",
+      "tree_sha": "ddf8254687037bb27ac176351f092c0a3c076ddb",
+      "workflow_run_attempt": "1",
+      "workflow_run_id": "49033554449"
+    },
+    "id": "16642915900",
+    "name": "bcf-break-glass-recovery-build-c8a9740bfb494896b75b21595cf5018b",
+    "provider_digest": "sha256:fabe8ac97e05526750547f78435ebc35854456ab8c34071831c305736b69ca03",
+    "wheel_sha256": "92c5a0758359e4590ce26550de6cbfad191aba4a87de1285a3bf7553d43bb748"
+  },
+  "builder": {
+    "job": "Build exact-main recovery controller",
+    "job_id": "150822980144",
+    "run_attempt": "1",
+    "run_id": "49033554449",
+    "workflow": ".github/workflows/bcf-break-glass-recovery.yml"
+  },
+  "controller_confirmation": {
+    "bootstrap_run_attempt": "1",
+    "bootstrap_run_id": "49048131553",
+    "installed_commit_sha": "785dc15ef807e17347181e857784a48e55ed14db",
+    "probe_run_attempt": "1",
+    "probe_run_id": "49054136716",
+    "schema_version": "1.0",
+    "subject_commit_sha": "785dc15ef807e17347181e857784a48e55ed14db",
+    "subject_tree_sha": "ddf8254687037bb27ac176351f092c0a3c076ddb"
+  },
+  "created_at": "2026-12-13T02:55:25.864627+00:00",
+  "governance_certified": false,
+  "install": {
+    "jobs": {
+      "Install recovered controller / bcf-trusted-control-1": {
+        "id": "150870418509",
+        "runner_name": "bcf-governance-vm-linux-ci-runner-1"
+      },
+      "Install recovered controller / bcf-trusted-control-2": {
+        "id": "150870418384",
+        "runner_name": "bcf-governance-vm-linux-ci-runner-2"
+      }
+    },
+    "run_attempt": "1",
+    "run_id": "49048131553"
+  },
+  "operation_id": "c8a9740bfb494896b75b21595cf5018b",
+  "pre_recovery_controller": "e9a612308f1a4df29db8b66058fcec776d587540",
+  "probe": {
+    "jobs": {
+      "Probe recovered controller / bcf-trusted-control-1": {
+        "id": "150889919536",
+        "runner_name": "bcf-governance-vm-linux-ci-runner-1"
+      },
+      "Probe recovered controller / bcf-trusted-control-2": {
+        "id": "150889919805",
+        "runner_name": "bcf-governance-vm-linux-ci-runner-2"
+      }
+    },
+    "run_attempt": "1",
+    "run_id": "49054136716"
+  },
+  "provider_timestamps": {
+    "builder_created_at": "2026-12-12T22:19:04Z",
+    "install_created_at": "2026-12-13T00:53:53Z",
+    "probe_created_at": "2026-12-13T02:01:17Z"
+  },
+  "reason_code": "ordinary_control_plane_bootstrap_deadlock",
+  "recovery_only": true,
+  "repository": {
+    "branch": "main",
+    "id": "1207503211",
+    "name": "mjgolaszewski/bcf-governance"
+  },
+  "resulting_installed_controller": "785dc15ef807e17347181e857784a48e55ed14db",
+  "schema_version": "1.0",
+  "subject": {
+    "commit": "785dc15ef807e17347181e857784a48e55ed14db",
+    "tree": "ddf8254687037bb27ac176351f092c0a3c076ddb"
+  }
+}

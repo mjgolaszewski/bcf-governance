@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Bounded actual recovery receipt authentication, canonical re-entry projection, focused controls and remaining admission frontier",
+  "tested_subject": "230c1c87ba4dc55659583a1edf9642c91283eaa5",
+  "canonical_transition": {
+    "authority_commit": "230c1c87ba4dc55659583a1edf9642c91283eaa5",
+    "definition_commit": "62a451f75f04e1914e6cc5687e24e364cbdbc903",
+    "rounds": 4,
+    "status": "committed_workflow_authority_transition"
+  },
+  "recovery": {
+    "operation_id": "c8a9740bfb494896b75b21595cf5018b",
+    "exact_main": "785dc15ef807e17347181e857784a48e55ed14db",
+    "build_run": "49033554449",
+    "build_artifact": "16642915900",
+    "install_run": "49048131553",
+    "probe_and_receipt_run": "49054136716",
+    "receipt_artifact": "16653290220",
+    "receipt_zip_sha256": "2de8c9da1a39f353902fec7062755f892e59d39d374378d0dc1f4e3021112de6",
+    "receipt_payload_sha256": "0e7711aeec7b05ecfb645efbd81294b4ffc9cc5f138089d35976fb59ff74b131",
+    "recovery_only": true,
+    "governance_certified": false
+  },
+  "focused_controls": {
+    "command": "python -m pytest -q tests/test_break_glass_recovery.py tests/test_ci_graph_controller_lifecycle.py tests/test_ci_recovery_frontier.py",
+    "passed": 80,
+    "failed": 0,
+    "duration_seconds": 1.54,
+    "xml_sha256": "8930514438fa444911ea68e74b1d56e769e3a9171fe1ae05aca8876a90793629",
+    "retained": "audits/issue-394/raw/recovery-reentry-dec13/focused.xml.gz",
+    "retained_sha256": "54a1bd020ff410d0f7d1b4984922240a4c1ea0498371580347d5b391c64cad6f"
+  },
+  "governance_validation": {
+    "status": "PASS",
+    "output": "governance-yaml-ok",
+    "subject": "230c1c87ba4dc55659583a1edf9642c91283eaa5"
+  },
+  "remaining_frontier": {
+    "certification_authority": false,
+    "error_type": "GitHubControllerError",
+    "observation": "REFUSED",
+    "operation": "Existing optional prospective-normalization capability, standalone exact-source/provider read; NOT full candidate admission",
+    "qualification": false,
+    "reason": "candidate is not one exact pending normalization",
+    "recorded_at": "2026-12-13T03:53:28.083812+00:00",
+    "subject": "230c1c87ba4dc55659583a1edf9642c91283eaa5"
+  },
+  "preserved_failures": [
+    {
+      "kind": "canonical_projection_refusal",
+      "result": 1,
+      "reason": "Nine intermediate projector workflows differed from committed authority and full canonical projection",
+      "repair": "Verified intermediate bytes retained; only generated workflows restored to committed authority; existing canonical reconciler regenerated and owned the pair"
+    },
+    {
+      "kind": "bounded_execution_timeout",
+      "result": 126,
+      "reason": "780-second command cap expired during third/final semantic scan",
+      "consequence": "No promotion; incomplete shadow and unique unpromoted94c186a9 retained; fresh finite allocation used"
+    }
+  ],
+  "continuity": {
+    "retained_feature_head": "ed825ff902a0660cff40141be54425bd559fb06e",
+    "unpublished_feature_commits": 14,
+    "changed_feature_paths": 112,
+    "active_recovery_branch": "repair/394-authenticated-reentry-dec13",
+    "publication": "local/unpublished"
+  },
+  "limits": [
+    "Standalone prospective-normalization capability refusal is not a full candidate admission run. Source trace identifies this as the disconnected-chain fallback; bounded re-entry and fully normalized ordinary custody remain distinct.",
+    "No full CI, new-source installed/adopter qualification, provider certification, merge or release publication.",
+    "Existing runner installations remain exact785; the candidate is not installed or trusted as a production controller.",
+    "No historical provider artifact identity or missing transition link was fabricated; no workflow pin or authority commit pair was hand-authored.",
+    "Actual approved complete native/model/namespace/producer context remains a separate unmet obligation.",
+    "P32 remains active; all82 whole Issue394 requirements remain open. Normal agent/runner posture restoration follows verified repository recovery and coordinated scheduler/custodian handoff."
+  ]
+}
