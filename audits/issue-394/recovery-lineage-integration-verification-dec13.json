@@ -78,9 +78,50 @@
   ],
   "limits": [
     "Source tests only; no new installed/adopter/provider or whole native CI qualification",
-    "Canonical reconciler owns generated outputs; source remains local/unpublished",
+    "Canonical projections now reconciled; source remains local/unpublished",
     "Existing explicit valid-through behavior retained; automatic horizon/due normalization remains immediate open work",
     "Original permanent workbench remains preserved; no source retirement before main integration and dependency verification",
     "P32 active; all82 whole requirements open; fleet posture restoration still requires actual repository recovery"
-  ]
+  ],
+  "canonical_reconciliation": {
+    "projection_commit": "0942e64259a59593ae90ef7eb3f7175356d6e1fe",
+    "status": "converged",
+    "rounds": 2,
+    "convergence_token": "922f370f79fabd54576d20e6974ff067884cc42ad801354ca9a11adb40226483",
+    "workflow_authority_pair_required": false,
+    "changed_paths": [
+      "audits/v2.3.16-editorial-review.yml",
+      "bcf_governance/pack/template-repo/.bcf-pack-manifest.json",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/ci_authority_submit.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/ci_commands.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/ci_github_bootstrap.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/ci_github_commands.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/ci_graph_controller_lifecycle.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/ci_recovery_frontier.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/controller_custody.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/controller_transition_provider_custody.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/routine_controller_capabilities.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/routine_controller_commands.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/routine_controller_prospective.py",
+      "bcf_governance/pack/template-repo/scripts/_bcf_runtime/routine_controller_provider.py",
+      "governance/test-duration-observations.json",
+      "governance/test-manifests/contract-test.txt",
+      "governance/test-manifests/test.txt",
+      "template-repo/.bcf-pack-manifest.json",
+      "template-repo/scripts/_bcf_runtime/ci_authority_submit.py",
+      "template-repo/scripts/_bcf_runtime/ci_commands.py",
+      "template-repo/scripts/_bcf_runtime/ci_github_bootstrap.py",
+      "template-repo/scripts/_bcf_runtime/ci_github_commands.py",
+      "template-repo/scripts/_bcf_runtime/ci_graph_controller_lifecycle.py",
+      "template-repo/scripts/_bcf_runtime/ci_recovery_frontier.py",
+      "template-repo/scripts/_bcf_runtime/controller_custody.py",
+      "template-repo/scripts/_bcf_runtime/controller_transition_provider_custody.py",
+      "template-repo/scripts/_bcf_runtime/routine_controller_capabilities.py",
+      "template-repo/scripts/_bcf_runtime/routine_controller_commands.py",
+      "template-repo/scripts/_bcf_runtime/routine_controller_prospective.py",
+      "template-repo/scripts/_bcf_runtime/routine_controller_provider.py"
+    ],
+    "governance": "PASS",
+    "test_population": 4724
+  }
 }
