@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "scope": "Canonical recovery qualification executor/consumer integration; source-controlled tests only",
+  "contract": "655b967a",
+  "implementation_commit": "ad461cf9e12c43e5e605063494d4fb2ac4d97ba3",
+  "source_sha256": {
+    "bcf_governance/tooling/ci_authority_submit.py": "3e3b7c0319bcab772d0ff3e14192e9e766c70c5440d2f7521cdb7eee3d7697b5",
+    "bcf_governance/tooling/ci_commands.py": "c583a010f98a225acbf1b5cc3b2fc005156246a76d63c56395728a0cd1c255d4",
+    "bcf_governance/tooling/routine_controller_capabilities.py": "cd99cb45780dea23fcfc63c041151e9d4d50e790962bcac8ca86927e2cbe6dfa",
+    "bcf_governance/tooling/routine_controller_prospective.py": "81e1a80098b8557b38cf6fc4d275da110cafa0cc710e8fcfe2e4724a4fffc80f",
+    "bcf_governance/tooling/ci_recovery_frontier.py": "cac90536fe359a457bdc50011c2d31ecdf92e88e4f9bc3584947295fb524890f"
+  },
+  "checks": {
+    "affected_passed": 236,
+    "affected_duration_seconds": 6.36,
+    "strict_mypy_owners": 5,
+    "lint": "PASS",
+    "full_structural_limits": {
+      "context_files": 24,
+      "production_modules": 718
+    },
+    "declared_bandit": "PASS"
+  },
+  "initial_results": {
+    "contract": "12 RED under new/unsupported executor and future consumer-status fixture; not actual provider/candidate unsafe acceptance",
+    "unqualified_test_run": "231 PASS/5 busy-deferred at retained outer fence before intended oracle; historical lock text did not establish current job ownership",
+    "qualified_test_namespace": {
+      "namespace": "bcf-48860205042aaeb09e2f71a2f2c087c2",
+      "lifecycle": "ephemeral",
+      "binding_sha256": "48860205042aaeb09e2f71a2f2c087c2bb78bd5f96c977ac2f61417c57611c16",
+      "preexisting": false,
+      "retired": true,
+      "removal_verified": true
+    }
+  },
+  "behavior": {
+    "canonical_intent_and_subject": true,
+    "existing_complete_local_train": true,
+    "ordinary_provider_authority_substituted": false,
+    "ordinary_proof_reuse_authorized": false,
+    "reauthenticate_after_train": true,
+    "push_PR_merge_release": false,
+    "terminal_status": "protected_root_restoration_review_required",
+    "cli_exit": 3
+  },
+  "raw": {
+    "audits/issue-394/raw/recovery-qualification-executor-dec13/contract-red.xml.gz": "beeec8c241959aa880e10f1fba93c393a0c7d28fafba7e1d04b46d27e14596e1",
+    "audits/issue-394/raw/recovery-qualification-executor-dec13/affected.xml.gz": "e338170e90d657889c3ddc618b893acf94a5fc4e5f8ac2ddfcc420544767710d",
+    "audits/issue-394/raw/recovery-qualification-executor-dec13/canonical-bandit.json.gz": "b22af96db3b24316b99c587ec1963ec2adbf4f7be59a65f4b3fd9e26910e3da5"
+  },
+  "limits": [
+    "No actual full native CI execution in this allocation; standard executor calls in new tests are controlled fixtures.",
+    "No fresh installed/adopter or provider qualification, publication, merge or release.",
+    "Returned local train metadata is non-authoritative observation data; not an ordinary reusable proof bundle.",
+    "Canonical portable projections and closed post-re-entry normalization remain open.",
+    "Source/native/frame qualification remains separate; no new purity or trusted certification claim.",
+    "P32 active, all82 whole requirements open; fleet restoration remains pending actual repository recovery."
+  ]
+}
