@@ -915,8 +915,14 @@ def test_upgrade_reconciles_graph_owned_workflows_before_strict_validation(
 def test_upgrade_plans_generated_paths_from_migrated_provider_permissions(
     tmp_path: Path,
 ) -> None:
+    from bcf_governance.tooling.ci_graph_locks import apply_ci_graph_locks
+    from tests._ordinary_controller_fixture import seed_ordinary_controller_fixture
+
     target = tmp_path / "upgrade-provider-permission"
     transaction.copy_repository_shadow(REPO_ROOT, target)
+    # This permission migration models an ordinary adopter, not recovery admission.
+    seed_ordinary_controller_fixture(target / "governance/self-governance-policy.yml")
+    apply_ci_graph_locks(target)
     graph_path = target / "governance/ci-graph.yml"
     graph = yaml.safe_load(graph_path.read_text(encoding="utf-8"))
     graph["step_components"]["capture-governance-shard"].pop(

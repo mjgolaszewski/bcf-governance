@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-from pathlib import Path
 import shutil
+from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
@@ -17,14 +17,13 @@ from bcf_governance.tooling.ci_github_identity import (
     GitHubControllerError,
     MainIdentity,
 )
+from bcf_governance.tooling.ci_graph_controller_lifecycle import ControllerLifecycleState
 from bcf_governance.tooling.ci_graph_locks import apply_ci_graph_locks
 from bcf_governance.tooling.ci_graph_render import apply_ci_graph
-from bcf_governance.tooling.ci_graph_controller_lifecycle import ControllerLifecycleState
 from bcf_governance.tooling.trusted_controller_compatibility import (
     ordinary_alternate_lane_available,
 )
 from tests._wheel_fixture import write_wheel
-
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 COMMIT = "a" * 40
@@ -73,16 +72,10 @@ def _copy_self_controller_fixture(root: Path) -> dict[str, Any]:
         destination = root / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(REPO_ROOT / relative, destination)
-    policy["runner_security"].pop("trusted_controller_recovery_reentry", None)
-    policy_path = root / "governance/self-governance-policy.yml"
-    policy_path.write_text(
-        "\n".join(
-            line
-            for line in policy_path.read_text(encoding="utf-8").splitlines()
-            if not line.startswith("  trusted_controller_recovery_reentry:")
-        )
-        + "\n",
-        encoding="utf-8",
+    from tests._ordinary_controller_fixture import seed_ordinary_controller_fixture
+
+    policy = seed_ordinary_controller_fixture(
+        root / "governance/self-governance-policy.yml"
     )
     shutil.copytree(REPO_ROOT / ".github/workflows", root / ".github/workflows")
     apply_ci_graph_locks(root)
