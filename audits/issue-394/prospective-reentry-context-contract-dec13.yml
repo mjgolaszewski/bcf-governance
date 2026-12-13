@@ -1,0 +1,41 @@
+schema_version: '1.0'
+status: contract_first
+phase: P32
+scope: authenticated non-certifying recovery context and read-only qualification frontier
+invariant: recovery observation never becomes ordinary controller or candidate authorization
+ownership:
+  primitive: bcf_governance/tooling/ci_graph_controller_lifecycle.py
+  producer: bcf_governance/tooling/routine_controller_prospective.py
+  consumer: bcf_governance/tooling/ci_recovery_frontier.py
+  side: query
+prerequisites:
+  - exact committed candidate descends from unchanged provider main
+  - actual provider receipt bytes and digest authenticate through existing receipt owner
+  - receipt producer and actor match provider-main recovery policy
+  - candidate retains baseline ordinary target and exact receipt installation confirmation
+  - re-entry authorization binds source, receipt, payload and operation
+prohibitions:
+  - ordinary_controller_authority
+  - semantic_evidence_authority
+  - candidate_authorization
+  - governance_certification
+  - merge
+  - release
+compatibility:
+  - existing prospective normalization remains unchanged
+  - ordinary authority transport retains its strict two-field contract
+  - no new public CLI or automatic candidate submission behavior
+forbidden_files:
+  - bcf_governance/tooling/local_pr.py
+  - bcf_governance/tooling/prior_evidence_transport.py
+  - generated workflows and mirrors
+  - preserved ed825ff9 development checkout
+verification:
+  - tests/test_prospective_reentry_context.py
+  - existing recovery and prospective-normalization controls
+  - affected ownership, module-size, lint, strict type and security controls
+evidence_limits:
+  - missing-operation RED is unsupported behavior, not unsafe acceptance
+  - fixtures are not installed or provider certification
+  - standalone source query is not full candidate admission
+terminal_consequence: authenticated context and explicit non-certifying frontier; executor integration and all release custody remain separate open obligations
