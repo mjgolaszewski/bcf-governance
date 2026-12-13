@@ -1,0 +1,27 @@
+schema_version: '1.0'
+status: contract_first
+phase: P32
+scope: consume authenticated recovery context through the existing complete local prospective train
+invariants:
+  - derive intent and subject through existing canonical owners
+  - execute every existing local assurance boundary without selecting a subset
+  - omit ordinary provider authority rather than substitute a recovery identity
+  - retain standard train output as non-authoritative observation data, never an ordinary reusable proof
+  - reauthenticate exact provider context and clean source after the train
+  - stop on failed, partial, changed-subject or authority-claiming results
+  - protected root restoration review remains required; never push merge sign or publish
+owners:
+  operation: bcf_governance/tooling/ci_authority_submit.py
+  optional_port: bcf_governance/tooling/routine_controller_capabilities.py
+  producer: bcf_governance/tooling/routine_controller_prospective.py
+  consumer: bcf_governance/tooling/ci_commands.py
+  standard_executor: existing local_pr.run_prospective_train, unchanged
+compatibility:
+  - ordinary submission and normalization remain unchanged
+  - no caller-selected lifecycle intent or gate order
+  - recovery terminal status is not ordinary submission success
+tests: [tests/test_recovery_qualification_executor.py, existing prospective and CI command controls]
+limits:
+  - source allocation uses controlled test executors, not full CI
+  - full native execution and fresh installed/provider qualification remain separate
+  - non-certifying reports do not authorize ordinary proof reuse
