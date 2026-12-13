@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "kind": "ordinary-controller-test-fixture-verification",
+  "implementation_commit": "734d3ec2895751b953dbeacdc7ce544fd4965c13",
+  "canonical_red_subject": "9b863547519395ef1bdb6c124bd6d438ba2fca51",
+  "canonical_red": {
+    "source_cases": 4740,
+    "passed": 4738,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "failure_bundle": "ff96ccee0c658b39e2d375a0df13c34efe26b8891ef2b70799eeee40582a7ee5"
+  },
+  "fixture_invariant": "Ordinary test scenarios seed matching ordinary target/installation subject tuples and omit recovery admission before canonical graph locks are generated",
+  "checks": {
+    "affected": {
+      "tests": 54,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "private_fixture_strict_mypy": "PASS",
+    "lint": "PASS",
+    "guard_refusal_controls": "Existing pending-rotation and authenticated-source identity refusal controls PASS within54",
+    "production_and_governance_input_hashes_unchanged": true,
+    "byte_identical_package_files": 892,
+    "node_manifest_unchanged": true
+  },
+  "changed_source_sha256": {
+    "tests/_ordinary_controller_fixture.py": "a55117aedcf20beda9df57b248ba6d346744aaf9c1134d7b98317d9efb584980",
+    "tests/test_ci_self_controller.py": "41c83f9f5b5efe3fcbf39e9bae0296b38de3ef5e741f87cfa29b693803af6806",
+    "tests/test_install_governance_pack.py": "bdfa04c4a08287a7916a1bf45e7c6ddd847651d1b13eb3852a60fcb47fd5f210"
+  },
+  "intermediate_refusal": "Initial fixture seed left old graph source digest; existing canonical lock owner refreshed fixture binding, raw failure preserved",
+  "sdk_applicability": {
+    "old_sdk_subject": "9b863547519395ef1bdb6c124bd6d438ba2fca51",
+    "old_sdk_passed": 1843,
+    "package_bytes_unchanged": true,
+    "test_program_inputs_changed": true,
+    "imported_consumer_test_module": "tests/test_install_governance_pack.py is imported by installed evidence storage tests",
+    "decision": "Fresh isolated SDK qualification for changed test-program inputs; reuse unchanged immutable dependency/toolchain inputs, not an automatic old test PASS"
+  },
+  "limits": [
+    "Fixture data only, never actual provider or installed-custody proof",
+    "No production guard, current recovery policy, workflow pin or package behavior change",
+    "Real AUTH upgrade shadows without qualified Git provenance remain refusing; ordinary fixture success does not qualify that separate recovery workflow",
+    "Full native/changed-input installed/provider/root/release qualification remain pending; P32 active and all82whole terminal custody gates open"
+  ]
+}
