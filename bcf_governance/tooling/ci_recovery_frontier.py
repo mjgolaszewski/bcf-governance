@@ -8,6 +8,8 @@ import re
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from .ci_graph_controller_lifecycle import NonCertifyingReentryContext
+
 
 class RecoveryFrontierError(ValueError):
     """Authenticated state does not select one closed legal action."""
@@ -17,6 +19,9 @@ _SHA = re.compile(r"^[a-f0-9]{40}$")
 _DIGEST = re.compile(r"^[a-f0-9]{64}$")
 
 _EDGES = {
+    ("recovery_reentry_context", "authenticated_noncertifying"): (
+        "qualify_noncertifying_recovery_subject", "protected_root_restoration_review_required"
+    ),
     ("candidate_submission", "exact_candidate"): (
         "run_prospective_and_push", "provider_proof_required"
     ),
@@ -115,6 +120,30 @@ def compile_recovery_frontier(
         request = str(identity.get("request_sha256", ""))
         if _DIGEST.fullmatch(request) is None:
             raise RecoveryFrontierError("provider read identity is not exact")
+    if operation == "recovery_reentry_context":
+        required = {
+            "repository_id", "operation_id", "source_commit", "source_tree",
+            "candidate_commit", "candidate_tree", "receipt_artifact_id",
+            "receipt_payload_sha256", "context_sha256",
+        }
+        if (
+            set(identity) != required
+            or any(type(value) is not str for value in identity.values())
+            or any(
+                _SHA.fullmatch(identity[name]) is None
+                for name in {"source_commit", "source_tree", "candidate_commit", "candidate_tree"}
+            )
+            or any(
+                _DIGEST.fullmatch(identity[name]) is None
+                for name in {"receipt_payload_sha256", "context_sha256"}
+            )
+            or any(
+                re.fullmatch(r"[1-9][0-9]*", identity[name]) is None
+                for name in {"repository_id", "receipt_artifact_id"}
+            )
+            or re.fullmatch(r"[a-f0-9]{32}", identity["operation_id"]) is None
+        ):
+            raise RecoveryFrontierError("non-certifying recovery context is not exact")
     if operation == "candidate_submission":
         required = {"repository", "base_sha", "head_sha", "tree_sha"}
         if set(identity) != required or any(
@@ -224,6 +253,36 @@ def provider_read_frontier(*, request_sha256: str, outcome: str) -> dict[str, An
         owner="provider_read.open_provider_get",
         prerequisites=("same_method", "same_url", "bounded_attempt"),
         preserve=("request_identity",),
+    )
+
+
+def reentry_context_frontier(context: NonCertifyingReentryContext) -> dict[str, Any]:
+    """Describe qualification work without authorizing a candidate or executor."""
+
+    if type(context) is not NonCertifyingReentryContext:
+        raise RecoveryFrontierError("re-entry frontier requires a typed recovery context")
+    return compile_recovery_frontier(
+        operation="recovery_reentry_context",
+        state="authenticated_noncertifying",
+        identity={
+            "repository_id": context.repository_id,
+            "operation_id": context.operation_id,
+            "source_commit": context.source_commit,
+            "source_tree": context.source_tree,
+            "candidate_commit": context.candidate_commit,
+            "candidate_tree": context.candidate_tree,
+            "receipt_artifact_id": context.receipt_artifact_id,
+            "receipt_payload_sha256": context.receipt_payload_sha256,
+            "context_sha256": context.as_dict()["context_sha256"],
+        },
+        owner="recovery_qualification_executor",
+        prerequisites=(
+            "fresh_scheduler_admission",
+            "ordinary_or_semantic_authority_not_granted",
+            "candidate_authorization_not_granted",
+            "protected_root_restoration_separate",
+        ),
+        preserve=("source_history", "actual_recovery_receipt"),
     )
 
 
