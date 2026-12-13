@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "kind": "bounded-installation-custody-layout-verification",
+  "implementation_commit": "3bd87025a68026ffae974f3d6962b0929e69052f",
+  "source_sha256": {
+    "bcf_governance/tooling/ci_github_bootstrap.py": "b5ecbe1c147284d91938f9f1a64fc5a8090d12268d3b32027e3044df414dfd1f",
+    "bcf_governance/tooling/ci_github_commands.py": "c83fb10c19c8992ac07b88c4f3d27f879382f51b3e6e46177b6123c8b190de73"
+  },
+  "reused_contract": "9670b910b773e2dd04ce79bcd2a13a7628674980",
+  "checks": {
+    "affected": "see exact retained JUnit",
+    "strict_mypy_owners": 2,
+    "lint": "PASS",
+    "structural": {
+      "context_files": 24,
+      "production_modules": 718
+    },
+    "declared_bandit": "PASS"
+  },
+  "red": "Seven failures from unsupported installation_layout keyword; not unsafe acceptance",
+  "behavior": [
+    "Legacy commit-v1 default preserved",
+    "Opt-in custody-v1 hashes repository, subject and exact provider artifact/run identity",
+    "Distinct custody roots coexist; exact metadata refusal and installed source checks retained",
+    "Thin bootstrap CLI routes opt-in; no workflow/probe path migration"
+  ],
+  "limits": [
+    "Fixture subprocess installs only; no actual fresh isolated runner installation",
+    "No native/model qualification, ordinary normalization, provider admission, merge or release",
+    "Canonical portable projections and consolidated full pipeline remain pending",
+    "P32 active; all82 whole requirements open"
+  ]
+}
