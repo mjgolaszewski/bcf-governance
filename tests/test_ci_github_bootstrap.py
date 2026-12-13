@@ -654,3 +654,43 @@ def test_bootstrap_rejects_inexact_custody_before_install(
         )
     assert not (tool_cache / "bcf-governance" / COMMIT).exists()
     assert calls == []
+
+
+@pytest.mark.parametrize("fresh_namespace", [False, True])
+def test_recovery_outer_custody_collision_requires_distinct_cache(
+    cached_controller, tmp_path, fresh_namespace
+):
+    api, arguments, old_root, calls = cached_controller
+    # Fixture authority only: the wheel and subject remain unchanged while the
+    # authenticated outer artifact digest changes, as in a recovery rebuild.
+    def snapshot(root):
+        return {
+            path.relative_to(root).as_posix(): (
+                ("link", str(path.readlink())) if path.is_symlink()
+                else ("file", hashlib.sha256(path.read_bytes()).hexdigest())
+            )
+            for path in root.rglob("*")
+            if path.is_symlink() or path.is_file()
+        }
+
+    old_bytes = snapshot(old_root)
+    new_digest = "sha256:" + "d" * 64
+    api.provider_digest = new_digest
+    selected = {**arguments, "provider_digest": new_digest}
+    if fresh_namespace:
+        cache = tmp_path / "fresh-recovery-cache"
+        cache.mkdir()
+        selected["tool_cache"] = cache
+        result = install_controller(api, **selected)
+        fresh_root = cache / "bcf-governance" / COMMIT
+        assert result == {"status": "installed", "install_root": str(fresh_root)}
+        metadata = json.loads((fresh_root / "INSTALL-METADATA.json").read_text())
+        assert metadata["artifact_digest"] == new_digest
+        assert metadata["wheel_sha256"] == arguments["wheel_sha256"]
+        assert fresh_root != old_root
+        assert any(command[1:3] == ["-m", "venv"] for command in calls)
+    else:
+        with pytest.raises(GitHubControllerError, match="stale custody"):
+            install_controller(api, **selected)
+        assert calls == []
+    assert snapshot(old_root) == old_bytes

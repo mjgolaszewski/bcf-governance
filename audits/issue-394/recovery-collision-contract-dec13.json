@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0",
+  "kind": "bounded-recovery-contract-characterization",
+  "phase": "P32",
+  "requirements": [
+    "I31",
+    "AC27",
+    "AC28",
+    "AC30"
+  ],
+  "source_base": "0786a0c11f60ebc73fbf9048e2d4df2cbe14706c",
+  "owner": "bcf-394-sentinel",
+  "invariant": "A same-commit recovery rebuild with different authenticated outer custody cannot adopt or overwrite an existing installation; an independently provisioned namespace may install only through unchanged provider checks.",
+  "production_changes": false,
+  "subjects": {
+    "bcf_governance/tooling/ci_github_bootstrap.py": "30ccbed67eedfa8bd38b3caf1dabe43d43dda56d16b4fbd74bb12ed0c174633d",
+    "bcf_governance/tooling/break_glass_recovery.py": "61e877c210dc23b5d27c5e637cad887a72aba8b54607ea351b3d155a5fe53c22",
+    "tests/test_ci_github_bootstrap.py": "5834b57a7ac783479f98fe272492bd5e4f3e184621c3c5ad0ffca057bf5866af"
+  },
+  "evidence": {
+    "characterization_cases": 2,
+    "affected_tests": 98,
+    "result": "PASS",
+    "authority": "fixture-only",
+    "raw_root": "audits/issue-394/raw/recovery-collision-dec13",
+    "initial_collection_failure": "Initial stage cwd could not import tests; corrected by running from declared checkout. That collection error is not a product RED."
+  },
+  "proposed_platform_transaction": {
+    "status": "design_review_only",
+    "mechanism": "Existing Compose external per-slot toolcache volume mappings, quiescent service recreation, unchanged protected recovery install/probe",
+    "preserve": [
+      "Original toolcache volumes and bytes",
+      "Runner state volumes and provider IDs24/25",
+      "Runner labels, trust and pinned image",
+      "Source/history and exact protected approvals"
+    ],
+    "prerequisites": [
+      "Fresh scheduler allocation for actual host work",
+      "Owner-reviewed queued-job admission and current consumer exclusion",
+      "Exact immutable config/mount snapshot and fresh volume ownership",
+      "Fresh-cache Python and offline installation prerequisites",
+      "Post-recreation runner identity and mount readback",
+      "Crash-safe journal; no blind rollback after accepted new custody"
+    ],
+    "forbidden": [
+      "Changing installer stale-custody predicate",
+      "Editing installed metadata",
+      "Treating old unavailable artifact provenance as recovered",
+      "Claiming ordinary jobs stay queued merely because strict guards exist",
+      "Unreviewed hooks or cache retirement",
+      "Provider receipt or release certification fabrication"
+    ]
+  },
+  "current_recovery": {
+    "build_run": "49033554449",
+    "build_artifact": "16642915900",
+    "install_run": "49035835672",
+    "install_result": "failure: existing controller installation has stale custody",
+    "probe": "not run",
+    "new_base_applied": false
+  },
+  "limits": [
+    "Fixture installation subprocesses are simulated by existing test fixture; no actual isolated dependency install or runner execution established",
+    "Platform mechanical support from custodian55658 is not recovery qualification",
+    "Automatic normalization scheduling remains immediate open work",
+    "All82 whole requirements remain open"
+  ],
+  "whole_requirement_closure": false,
+  "release_certification": false
+}
