@@ -12,7 +12,36 @@
     "lint": "PASS",
     "unchanged_registry_ownership_oracle": "PASS",
     "reintroduced_consumer_defaulting_control": "PASS",
-    "post_observation_alias_corruption_control": "PASS"
+    "post_observation_alias_corruption_control": "PASS",
+    "affected_broader_passed": 570,
+    "whole_semantic_ownership": {
+      "subject": {
+        "commit_sha": "14f3c036f2d469d7cd9b42f0ca11d7df43c7dbac",
+        "discovery_preceded_registry_load": true,
+        "tree_sha": "ec62b19d5afcefa4351208320cf83e18a25ba137",
+        "workspace_source_sha256": "f44c00c8cbda5f342bc50d7541a1557ff4e4c3314d466a38582a620bf5d4e0cc"
+      },
+      "verdict": "conformant",
+      "blocking_violation_count": 0
+    },
+    "structural": {
+      "context_files": 24,
+      "production_modules": 720
+    },
+    "declared_bandit": "PASS",
+    "governance": "PASS",
+    "canonical": {
+      "status": "converged",
+      "rounds": 2
+    },
+    "trusted_controller_applicability": {
+      "status": "classified",
+      "result": {
+        "controller_state": "pending_rotation",
+        "semantic_evidence_applicable": false,
+        "target_commit": "785dc15ef807e17347181e857784a48e55ed14db"
+      }
+    }
   },
   "red_classification": {
     "actual_context_ownership_refusal": 1,
@@ -30,7 +59,10 @@
   "limits": [
     "Focused controls are not whole native proof, fresh installed qualification or provider certification",
     "Existing fc47996b installed observations remain exact-subject only; applicability to changed source must be re-evaluated",
-    "Canonical projections, whole ownership preflight and exact compatibility remain pending",
-    "No root publication/protection/merge/release authority, native namespace/frame approval or phase closure"
-  ]
+    "No root publication/protection/merge/release authority, native namespace/frame approval or phase closure",
+    "Compatibility classifies old trusted controller pending_rotation/noncertifying; not runtime/provider approval",
+    "Whole semantic report applies to captured exact source inventory; subsequent audit/MEMORY-only commit changes no source bytes",
+    "New changed-source installed/full native qualification remains pending; old fc installed results are exact-subject only"
+  ],
+  "projection_commit": "14f3c036f2d469d7cd9b42f0ca11d7df43c7dbac"
 }
