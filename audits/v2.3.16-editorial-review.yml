@@ -33,7 +33,7 @@ documents:
   canonical_topic_owner: CHANGELOG.md
   topic_role: historical
   before_sha256: 93f2d2655127b963ea28f205ec3c1e92d4a055eababc18ffaf3a113fcb0fe882
-  after_sha256: 87dbd5599e003fe1e79fc83c552397560ad150f1c64bc785d961c3730d4f55ee
+  after_sha256: 4d5cf1d3884ca3e89c9cbffa18cccc4856d1f7c4b046e202aeb834f13dac7a04
   findings:
   - collapsed the unpublished 2.0 candidate and 2.1 repair chronology into the released 2.1 product contract
   disposition: historical
@@ -96,10 +96,10 @@ documents:
   canonical_topic_owner: docs/MAINTAINING.md
   topic_role: canonical
   before_sha256: 504defccf42696b0494171d9b07d24c3a1e71c30c01bafb4c8b324f8ca1e64cb
-  after_sha256: 504defccf42696b0494171d9b07d24c3a1e71c30c01bafb4c8b324f8ca1e64cb
+  after_sha256: e5dc80906aec14b485a009d9acde12c2c1d76f12a7f794036b40489dcbc85b06
   findings:
-  - reviewed; no currency, consolidation, or pruning change required
-  disposition: retained
+  - removed superseded controller runbooks and retained only routine transition and dormant self-recovery boundaries
+  disposition: revised
 - path: docs/RELIABILITY_MODEL.md
   audience: BCF adopters and maintainers
   canonical_topic_owner: docs/RELIABILITY_MODEL.md

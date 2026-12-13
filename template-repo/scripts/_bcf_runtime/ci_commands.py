@@ -36,6 +36,7 @@ from .ci_graph_commands import add_graph_parser, run_graph_command
 from .ci_graph_contracts import CIGraphError, validate_ci_graph
 from .ci_graph_controller_lifecycle import recovery_builder_route
 from .ci_graph_render import apply_ci_graph, check_ci_graph
+from .ci_recovery_frontier import ROOT_RESTORATION_REVIEW_REQUIRED
 from .ci_self_controller import project_self_controller_pin
 from .governance_install.release_custody import ReleaseCustodyError
 from .governance_install.runtime_custody import RuntimeCustodyError
@@ -491,6 +492,8 @@ def main(
                 remote=args.remote,
             )
             _print(submission_result, args.format)
+            if submission_result.get("status") == ROOT_RESTORATION_REVIEW_REQUIRED:
+                raise SystemExit(3)
             return
         if args.operation == "controller-applicability":
             applicability_result = classify_trusted_controller_applicability(

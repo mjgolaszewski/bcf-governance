@@ -9,11 +9,21 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from jsonschema import ValidationError
 
-from .break_glass_recovery import _safe_archive
-from .break_glass_reentry import authenticate_projection_receipt
+from .break_glass_recovery import POLICY as RECOVERY_POLICY
+from .break_glass_recovery import POLICY_SCHEMA as RECOVERY_POLICY_SCHEMA
+from .break_glass_recovery import RECEIPT_SCHEMA, REENTRY_SCHEMA, _load, _safe_archive
+from .break_glass_reentry import _authorization, authenticate_projection_receipt
 from .ci_github_api import GitHubAPI
 from .ci_github_identity import GitHubControllerError, resolve_main
+from .ci_graph_controller_lifecycle import (
+    ControllerLifecycleState,
+    NonCertifyingReentryContext,
+    compile_recovery_reentry_context,
+    resolve_controller_lifecycle,
+)
+from .ci_recovery_frontier import reentry_context_frontier
 from .ci_self_controller import (
     compile_resolved_self_controller_pin,
     resolve_self_controller_artifact,
@@ -21,6 +31,138 @@ from .ci_self_controller import (
 
 POLICY = Path("governance/self-governance-policy.yml")
 RECEIPT_PREFIX = "bcf-break-glass-recovery-receipt-"
+
+
+def _clean_candidate_subject(root: Path) -> tuple[str, str]:
+    """Observe committed query inputs; this is not an atomic runtime certificate."""
+
+    status = subprocess.run(
+        ["git", "status", "--porcelain=v1"], cwd=root, capture_output=True, check=False
+    )
+    if status.returncode or status.stdout:
+        raise GitHubControllerError("re-entry context requires a clean committed candidate")
+    values = []
+    for revision in ("HEAD", "HEAD^{tree}"):
+        result = subprocess.run(
+            ["git", "rev-parse", revision], cwd=root,
+            capture_output=True, text=True, check=False,
+        )
+        if result.returncode:
+            raise GitHubControllerError("re-entry candidate identity is unavailable")
+        values.append(result.stdout.strip())
+    return values[0], values[1]
+
+
+def authenticated_reentry_context(
+    api: GitHubAPI, *, repository: str, repo_root: Path
+) -> NonCertifyingReentryContext:
+    """Authenticate observation context without granting candidate authorization.
+
+    This query does not execute a train, supply ordinary authority, allocate
+    semantic evidence, certify, merge, or release. Its frontier keeps protected
+    root restoration separate from non-certifying qualification work.
+    """
+
+    root = repo_root.resolve()
+    candidate_subject = _clean_candidate_subject(root)
+    main = resolve_main(api, repository)
+    _require_ancestor(root, main.checkout_sha)
+    for path in (RECOVERY_POLICY, RECOVERY_POLICY_SCHEMA, RECEIPT_SCHEMA, REENTRY_SCHEMA):
+        provider = api.content(repository, path.as_posix(), ref=main.checkout_sha)
+        if (root / path).read_bytes() != provider.content:
+            raise GitHubControllerError("candidate changed provider-main recovery authority")
+    policy = _load(root)
+    if (
+        repository != policy["repository"]["name"]
+        or main.repository_id != policy["repository"]["repository_id"]
+        or main.default_branch != policy["repository"]["default_branch"]
+    ):
+        raise GitHubControllerError("re-entry observation repository is not exact")
+    candidate = _policy(_committed_policy(root))
+    baseline = _policy(api.content(repository, POLICY.as_posix(), ref=main.checkout_sha).content)
+    lifecycle = resolve_controller_lifecycle(root, candidate)
+    if lifecycle.state is not ControllerLifecycleState.AUTHENTICATED_RECOVERY_REENTRY:
+        raise GitHubControllerError("re-entry observation requires authenticated recovery state")
+    authorization = candidate["trusted_controller_recovery_reentry"]
+    if authorization["operation_id"] in policy["operation"]["retired_operation_ids"]:
+        raise GitHubControllerError("re-entry operation is retired")
+    raw = api.artifact_bytes(
+        repository, authorization["receipt_artifact"]["id"], maximum_bytes=1_048_576
+    )
+    with tempfile.TemporaryDirectory(prefix="bcf-prospective-reentry-") as name:
+        extracted = Path(name)
+        _safe_archive(raw, extracted)
+        if [p.relative_to(extracted).as_posix() for p in extracted.rglob("*") if p.is_file()] != ["receipt.json"]:
+            raise GitHubControllerError("re-entry receipt inventory is not exact")
+        try:
+            receipt, artifact, authenticated_main = authenticate_projection_receipt(
+                api, root=root, repository=repository, receipt_path=extracted / "receipt.json"
+            )
+        except ValidationError as exc:
+            raise GitHubControllerError("re-entry receipt violates its governed schema") from exc
+        receipt_bytes = (extracted / "receipt.json").read_bytes()
+    authority = policy["authority"]
+    actor = receipt["actor"]
+    run = api.run(repository, receipt["probe"]["run_id"])
+    provider_actor = run.get("actor", {})
+    allowed_actors = {(value["login"], value["user_id"]) for value in authority["authorized_actors"]}
+    if (
+        (actor["login"], actor["id"]) not in allowed_actors
+        or (provider_actor.get("login"), str(provider_actor.get("id"))) != (actor["login"], actor["id"])
+        or actor["workflow_id"] != authority["workflow_id"]
+        or actor["app_id"] != authority["app_id"]
+        or actor["installation_id"] != authority["installation_id"]
+        or actor["permission"] != authority["required_actor_permission"]
+        or str(run.get("workflow_id")) != authority["workflow_id"]
+        or run.get("path") != authority["workflow_path"]
+        or run.get("event") != authority["event"]
+        or run.get("head_branch") != main.default_branch
+        or api.collaborator_permission(repository, actor["login"]).get("permission")
+        != authority["required_actor_permission"]
+    ):
+        raise GitHubControllerError("re-entry receipt producer authority is not exact")
+    expected = _authorization(
+        root=root, receipt=receipt, receipt_artifact=artifact,
+        source_commit=main.checkout_sha, source_tree=main.tree_sha,
+        receipt_bytes=receipt_bytes,
+    )
+    old_pin = baseline.get("trusted_controller_artifact", {})
+    old_installation = baseline.get("trusted_controller_installation", {})
+    if (
+        authenticated_main != main
+        or receipt["subject"] != {"commit": main.checkout_sha, "tree": main.tree_sha}
+        or receipt["resulting_installed_controller"] != main.checkout_sha
+        or receipt["pre_recovery_controller"] != old_pin.get("BCF_BOOTSTRAP_COMMIT_SHA")
+        or old_installation.get("installed_commit_sha") != old_pin.get("BCF_BOOTSTRAP_COMMIT_SHA")
+        or candidate.get("trusted_controller_artifact") != old_pin
+        or candidate.get("trusted_controller_installation") != receipt["controller_confirmation"]
+        or authorization != expected
+        or receipt["recovery_only"] is not True
+        or receipt["governance_certified"] is not False
+        or _clean_candidate_subject(root) != candidate_subject
+        or resolve_main(api, repository) != main
+    ):
+        raise GitHubControllerError("re-entry observation custody or source changed")
+    context = compile_recovery_reentry_context(
+        lifecycle,
+        repository_id=main.repository_id,
+        operation_id=receipt["operation_id"],
+        candidate_commit=candidate_subject[0], candidate_tree=candidate_subject[1],
+        source_commit=main.checkout_sha, source_tree=main.tree_sha,
+        receipt_artifact_id=str(artifact["id"]),
+        receipt_payload_sha256=hashlib.sha256(receipt_bytes).hexdigest(),
+        controller_wheel_sha256=receipt["artifact"]["wheel_sha256"],
+    )
+    return context
+
+
+def prospective_reentry_observation(
+    api: GitHubAPI, *, repository: str, repo_root: Path
+) -> dict[str, Any]:
+    """Project the authenticated context without changing its authority class."""
+
+    context = authenticated_reentry_context(api, repository=repository, repo_root=repo_root)
+    return {"context": context.as_dict(), "frontier": reentry_context_frontier(context)}
 
 
 def _policy(raw: bytes) -> dict[str, Any]:

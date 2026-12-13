@@ -109,6 +109,8 @@ def _bootstrap(argv: list[str]) -> None:
     parser.add_argument("--wheel-sha256", required=True)
     parser.add_argument("--python", type=Path, required=True)
     parser.add_argument("--tool-cache", type=Path, required=True)
+    parser.add_argument("--installation-layout", choices=("commit-v1", "custody-v1"),
+                        default="commit-v1", help="Select legacy commit or exact custody cache roots.")
     parser.add_argument("--observe-current-runtime", action="store_true",
                         help="Capture an unqualified current-controller executable observation.")
     parser.add_argument("--observe-current-loaded-runtime", action="store_true",
@@ -131,6 +133,7 @@ def _bootstrap(argv: list[str]) -> None:
         wheel_sha256=args.wheel_sha256,
         selected_python=args.python,
         tool_cache=args.tool_cache,
+        installation_layout=args.installation_layout,
         observe_current_runtime=args.observe_current_runtime,
         observe_current_loaded_runtime=args.observe_current_loaded_runtime,
         loaded_runtime_selection=args.loaded_runtime_selection,

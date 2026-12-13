@@ -51,6 +51,102 @@ class ControllerLifecycle:
         return self.state is ControllerLifecycleState.ORDINARY_CURRENT
 
 
+@dataclass(frozen=True)
+class NonCertifyingReentryContext:
+    """Receipt-bound observation data; never an ordinary authority credential."""
+
+    repository_id: str
+    operation_id: str
+    candidate_commit: str
+    candidate_tree: str
+    source_commit: str
+    source_tree: str
+    ordinary_target_commit: str
+    receipt_artifact_id: str
+    receipt_payload_sha256: str
+    controller_wheel_sha256: str
+
+    def __post_init__(self) -> None:
+        for name in ("repository_id", "receipt_artifact_id"):
+            value = getattr(self, name)
+            if type(value) is not str or re.fullmatch(r"[1-9][0-9]*", value) is None:
+                raise CIGraphError(f"recovery context {name} is not exact")
+        for name, pattern in (
+            ("operation_id", r"[a-f0-9]{32}"),
+            ("candidate_commit", r"[a-f0-9]{40}"),
+            ("candidate_tree", r"[a-f0-9]{40}"),
+            ("source_commit", r"[a-f0-9]{40}"),
+            ("source_tree", r"[a-f0-9]{40}"),
+            ("ordinary_target_commit", r"[a-f0-9]{40}"),
+            ("receipt_payload_sha256", r"[a-f0-9]{64}"),
+            ("controller_wheel_sha256", r"[a-f0-9]{64}"),
+        ):
+            value = getattr(self, name)
+            if type(value) is not str or re.fullmatch(pattern, value) is None:
+                raise CIGraphError(f"recovery context {name} is not exact")
+        if self.ordinary_target_commit == self.source_commit:
+            raise CIGraphError("recovery context cannot collapse ordinary and recovered custody")
+
+    def as_dict(self) -> dict[str, Any]:
+        body: dict[str, Any] = {
+            "schema_version": "1.0",
+            "kind": "noncertifying_recovery_reentry_context",
+            "repository_id": self.repository_id,
+            "operation_id": self.operation_id,
+            "candidate": {"commit": self.candidate_commit, "tree": self.candidate_tree},
+            "source": {"commit": self.source_commit, "tree": self.source_tree},
+            "ordinary_target_commit": self.ordinary_target_commit,
+            "controller_wheel_sha256": self.controller_wheel_sha256,
+            "receipt": {
+                "artifact_id": self.receipt_artifact_id,
+                "payload_sha256": self.receipt_payload_sha256,
+            },
+            "authority": {
+                "ordinary_controller": False,
+                "semantic_evidence": False,
+                "candidate_authorization": False,
+                "governance_certification": False,
+                "merge": False,
+                "release": False,
+            },
+        }
+        body["context_sha256"] = hashlib.sha256(
+            json.dumps(body, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        return body
+
+
+def compile_recovery_reentry_context(
+    lifecycle: ControllerLifecycle,
+    *,
+    repository_id: str,
+    operation_id: str,
+    candidate_commit: str,
+    candidate_tree: str,
+    source_commit: str,
+    source_tree: str,
+    receipt_artifact_id: str,
+    receipt_payload_sha256: str,
+    controller_wheel_sha256: str,
+) -> NonCertifyingReentryContext:
+    """Keep observed recovery provenance separate from every ordinary privilege."""
+
+    if (
+        type(lifecycle) is not ControllerLifecycle
+        or lifecycle.state is not ControllerLifecycleState.AUTHENTICATED_RECOVERY_REENTRY
+        or type(lifecycle.installed_commit) is not str
+    ):
+        raise CIGraphError("recovery context requires exact authenticated re-entry")
+    context = NonCertifyingReentryContext(
+        repository_id, operation_id, candidate_commit, candidate_tree,
+        source_commit, source_tree, lifecycle.target_commit,
+        receipt_artifact_id, receipt_payload_sha256, controller_wheel_sha256,
+    )
+    if lifecycle.installed_commit != context.source_commit:
+        raise CIGraphError("recovery context source does not match the recovered controller")
+    return context
+
+
 def _git(repo_root: Path, *args: str) -> str:
     result = subprocess.run(
         ["git", *args],

@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from . import routine_controller_capabilities as recovery_capabilities
 from .candidate_provider_recovery import (
     execute_candidate_provider_recovery,
     resolve_candidate_provider_recovery,
@@ -20,9 +21,15 @@ from .ci_github_identity import GitHubControllerError
 from .ci_github_values import GitHubValueError, remote_repository
 from .ci_graph_contracts import validate_ci_graph
 from .ci_graph_post_merge import authored_candidate_title, post_merge_evaluation
-from .ci_recovery_frontier import protected_merge_frontier, submission_frontier
+from .ci_recovery_frontier import (
+    ROOT_RESTORATION_REVIEW_REQUIRED,
+    protected_merge_frontier,
+    reentry_context_frontier,
+    submission_frontier,
+)
 from .github_protection import load_protection
 from .local_pr import (
+    BOUNDARY_CHAIN,
     CandidateIdentity,
     LocalPRContext,
     ProspectiveValidationError,
@@ -278,6 +285,84 @@ def _request_protected_auto_merge(
     return result, frontier
 
 
+def qualify_recovery_candidate(
+    repo_root: Path,
+    *,
+    context: LocalPRContext,
+    identity: CandidateIdentity,
+    authority: SubmissionAuthority,
+    python_executable: Path,
+    provider_api: GitHubAPI,
+    remote: str,
+) -> dict[str, Any]:
+    """Run the complete existing local train without authorizing submission."""
+
+    root = repo_root.resolve()
+    observed = recovery_capabilities.collect_optional_reentry_context(
+        provider_api, repository=authority.repository, repo_root=root
+    )
+    if (
+        observed.repository_id != str(authority.repository_id)
+        or observed.candidate_commit != identity.commit_sha
+        or observed.candidate_tree != identity.tree_sha
+        or observed.source_commit != context.base_sha
+        or identity.base_sha != context.base_sha
+    ):
+        raise ProspectiveValidationError("recovery qualification subject is not exact")
+    # This is the existing complete local path. No recovery identity is passed
+    # through the ordinary provider-authority or ordinary proof-cache boundary.
+    proof = run_prospective_train(
+        root, semantic_intent=authority.mode, evaluation_target=authority.target,
+        subject_commit=identity.commit_sha, subject_tree=identity.tree_sha,
+        remote=remote, python_executable=python_executable,
+        repository=None, provider_api=None,
+    )
+    boundaries = proof.get("boundaries") if type(proof) is dict else None
+    if (
+        type(proof) is not dict
+        or proof.get("status") != "prospectively_admissible_provider_proof_required"
+        or proof.get("subject") != identity.as_dict()
+        or proof.get("provider_authority_substituted") is not False
+        or type(boundaries) is not list
+        or any(type(item) is not dict for item in boundaries)
+        or tuple(item.get("id") for item in boundaries) != BOUNDARY_CHAIN
+        or any(
+            item.get("state") != "provider_required"
+            for item in boundaries if item.get("id") in {"certification", "merge"}
+        )
+        or proof.get("proof_bundle") != {
+            "status": "not_persisted", "authority": "local_non_authoritative"
+        }
+        or proof.get("ephemeral_state") != {
+            "scope": "exact_prospective_run", "state": "retired"
+        }
+    ):
+        raise ProspectiveValidationError("recovery qualification returned incomplete or authoritative evidence")
+    try:
+        proof_digest = hashlib.sha256(
+            json.dumps(proof, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        ).hexdigest()
+    except (TypeError, ValueError) as exc:
+        raise ProspectiveValidationError("recovery qualification report is not finite JSON") from exc
+    after = recovery_capabilities.collect_optional_reentry_context(
+        provider_api, repository=authority.repository, repo_root=root
+    )
+    if after != observed:
+        raise ProspectiveValidationError("recovery source or provenance changed during qualification")
+    return {
+        "schema_version": "1.0",
+        "kind": "noncertifying_recovery_qualification",
+        "status": ROOT_RESTORATION_REVIEW_REQUIRED,
+        "subject": identity.as_dict(),
+        "context": observed.as_dict(),
+        "frontier": reentry_context_frontier(observed),
+        "standard_train": proof,
+        "standard_train_sha256": proof_digest,
+        "ordinary_submission_performed": False,
+        "ordinary_proof_reuse_authorized": False,
+    }
+
+
 def submit_candidate(
     repo_root: Path,
     *,
@@ -320,6 +405,12 @@ def submit_candidate(
     if semantic_intent is not None and semantic_intent != authority.mode:
         raise ProspectiveValidationError(
             "submitted semantic intent does not match the canonical exact-main intent"
+        )
+    if recovery_capabilities.reentry_authorization_present(root):
+        return qualify_recovery_candidate(
+            root, context=context, identity=identity, authority=authority,
+            python_executable=python_executable, provider_api=provider_api,
+            remote=remote,
         )
     proof = run_prospective_train(
         root,
