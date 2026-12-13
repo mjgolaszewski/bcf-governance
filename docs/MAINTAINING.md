@@ -147,9 +147,12 @@ The source recovery query can bind an authenticated receipt to an exact committe
 re-entry candidate and emit a non-certifying qualification frontier. The context
 grants no ordinary controller, semantic evidence, candidate, certification, merge,
 or release authority. It is an observation, not an execution allocation or a
-runtime certificate. Qualification execution and protected root restoration
-remain separate; normal candidate submission and normalization retain their
-existing gates. Collect fresh context for each changed subject or later use.
+runtime certificate. Canonical candidate submission invokes the existing complete
+local qualification train for an authenticated re-entry context, reauthenticates
+the context after execution, and retains its non-certifying report. Successful
+local qualification still requires protected root restoration review: the CLI
+exits with status 3 and performs no ordinary submission. Normalization retains
+its existing gates. Collect fresh context for each changed subject or later use.
 
 Break Glass is a dormant BCF-self recovery authority, not an adopter workflow.
 It exists only for a control-plane bootstrap deadlock that the ordinary typed

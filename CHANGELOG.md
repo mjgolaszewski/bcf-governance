@@ -8,6 +8,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Added
 
+- Route authenticated recovery candidates through the existing full local qualification train, retaining a non-certifying report and requiring protected root restoration review. The CLI exits with status 3 rather than reporting ordinary submission success.
+
 - Observe an exact protected recovery receipt and committed re-entry subject as a non-certifying context with a separate qualification frontier. This does not authorize a candidate, supply ordinary controller authority, or change normal submission.
 - Add an explicit source-ownership decision to `bcf ci graph audit`: preserve concurrent contributors and deferred work while refusing unaccounted source at the selected checkpoint. Optional registry 1.1 tracks declared work lineage and exact retained predecessor refs across branch replacements; it grants no source-conservation, deletion or release authority.
 - Capture an explicitly selected committed application registry once and decode those same bound bytes, preserving existing registry return shapes and ordinary loader calls.
