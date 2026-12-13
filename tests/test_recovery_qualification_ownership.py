@@ -1,14 +1,18 @@
 from __future__ import annotations
+
 import ast
 import importlib
 import json
 from pathlib import Path
+
 import pytest
+
 from bcf_governance.tooling.local_pr import BOUNDARY_CHAIN
 from bcf_governance.tooling.local_pr_context import CandidateIdentity
 from bcf_governance.tooling.semantic_ownership_inventory import discover_python_source
 from bcf_governance.tooling.semantic_ownership_registry import load_registry
 from bcf_governance.tooling.semantic_ownership_scan import evaluate_discovery
+
 ROOT = Path(__file__).resolve().parents[1]
 OPERATION = "bcf_governance/tooling/ci_authority_submit.py"
 SYMBOL = OPERATION + "::qualify_recovery_candidate"
