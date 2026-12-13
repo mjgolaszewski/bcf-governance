@@ -103,6 +103,12 @@ def test_context_is_frozen_and_each_projection_is_independent() -> None:
     assert value.as_dict()["authority"]["merge"] is False
 
 
+def test_direct_context_construction_cannot_collapse_ordinary_and_recovery() -> None:
+    value = context()
+    with pytest.raises(CIGraphError):
+        dataclasses.replace(value, ordinary_target_commit=value.source_commit)
+
+
 def test_frontier_keeps_qualification_separate_from_root_restoration() -> None:
     value = context()
     result = frontier.reentry_context_frontier(value)
