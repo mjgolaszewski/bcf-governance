@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "kind": "recovery-train-observation-ownership-contract",
+  "base": "fc47996bf73498d9a8ea5af6367b558a840d7895",
+  "scope": {
+    "context": "ci_authority",
+    "layer": "tooling",
+    "operation": "recovery qualification, noncertifying only",
+    "target_modules": [
+      "bcf_governance/tooling/ci_authority_submit.py",
+      "bcf_governance/tooling/ci_recovery_qualification.py"
+    ],
+    "forbidden": [
+      "semantic detector or registry exemptions",
+      "LocalPRContext annotation removal",
+      "local_pr producer behavior",
+      "workflow pins",
+      "provider/merge/release authority"
+    ]
+  },
+  "invariant": "Context-consuming operation delegates complete report interpretation and lossless finite sealing to its CI domain owner; downstream callbacks cannot mutate emitted validated observations.",
+  "native_failure": "Six actual downstream_normalization/get findings in qualify_recovery_candidate; preflight refused before test fanout",
+  "controls": [
+    "Actual discovery/evaluator with unchanged registry on real source",
+    "Reintroduced parameter-derived raw get remains rejected",
+    "Complete/ordered exact boundary and subject, all nonauthority/retirement checks",
+    "JSON tuple array policy explicit; reject nonstring keys, unsupported values, cycles and nonfinite values",
+    "Detached source/returned payload and digest integrity",
+    "All prior refusals retained"
+  ],
+  "authority": false,
+  "limits": [
+    "Focused source/domain controls do not establish whole native PASS or native namespace approval",
+    "Existing fc installed acceptance remains exact-subject only; later input applicability must be assessed",
+    "No root publication authority from local observations"
+  ]
+}

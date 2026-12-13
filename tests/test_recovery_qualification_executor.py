@@ -135,3 +135,21 @@ def test_cli_review_required_status_is_not_success(tmp_path, monkeypatch, capsys
         ci_commands.main(["submit", "--repo-root", str(tmp_path), "--format", "json"])
     assert stopped.value.code == 3
     assert json.loads(capsys.readouterr().out)["status"] == "protected_root_restoration_review_required"
+
+
+def test_post_observation_cannot_change_the_sealed_train_report(executor, monkeypatch):
+    import hashlib
+    run, report, _calls, _observations, observed, *_rest = executor
+    reads = []
+
+    def observe(*_args, **_kwargs):
+        reads.append(True)
+        if len(reads) == 2:
+            report["provider_authority_substituted"] = True
+        return observed
+
+    monkeypatch.setattr(capabilities, "collect_optional_reentry_context", observe)
+    result = run()
+    assert result["standard_train"]["provider_authority_substituted"] is False
+    encoded = json.dumps(result["standard_train"], sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    assert result["standard_train_sha256"] == hashlib.sha256(encoded).hexdigest()
