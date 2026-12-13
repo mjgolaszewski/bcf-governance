@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "kind": "recovery-train-observation-source-verification",
+  "implementation_commit": "493113baa4278a799f97a957db8b2046cf847a3b",
+  "source_sha256": {
+    "bcf_governance/tooling/ci_authority_submit.py": "e88b86aaadc71933f3b762388feef762d48936ee92ee075d393e50996fbb38b2",
+    "bcf_governance/tooling/ci_recovery_qualification.py": "30ec91ed59bf89322968130d69d5ba2e8b558c1707811b5dda2923cb583e0c2f"
+  },
+  "checks": {
+    "affected_passed": 67,
+    "strict_mypy_owners": 2,
+    "lint": "PASS",
+    "unchanged_registry_ownership_oracle": "PASS",
+    "reintroduced_consumer_defaulting_control": "PASS",
+    "post_observation_alias_corruption_control": "PASS"
+  },
+  "red_classification": {
+    "actual_context_ownership_refusal": 1,
+    "causal_local_report_alias_corruption": 1,
+    "unsupported_new_compiler": 13,
+    "other_passes": 13,
+    "unsafe_provider_acceptance_claim": false
+  },
+  "behavior": [
+    "Domain compiler owns all shape, exact subject/boundary order, nonauthority/proof/retirement and finite JSON checks",
+    "Report is detached immutable JSON; tuple observations preserve JSON-array wire semantics; nonstring keys/cycles/unsupported/nonfinite values refuse",
+    "Operation authenticates context before/after unchanged complete native train and emits typed compiled observation",
+    "LocalPRContext type, ownership rule/registry and799line producer remain unchanged"
+  ],
+  "limits": [
+    "Focused controls are not whole native proof, fresh installed qualification or provider certification",
+    "Existing fc47996b installed observations remain exact-subject only; applicability to changed source must be re-evaluated",
+    "Canonical projections, whole ownership preflight and exact compatibility remain pending",
+    "No root publication/protection/merge/release authority, native namespace/frame approval or phase closure"
+  ]
+}
