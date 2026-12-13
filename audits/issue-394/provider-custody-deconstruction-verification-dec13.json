@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "kind": "bounded-provider-custody-deconstruction-verification",
+  "phase": "P32",
+  "contract_commit": "9573cc376df375770f57075958d9575f4fc519de",
+  "source_subjects": {
+    "bcf_governance/tooling/routine_controller_provider.py": "79cbf03a32b12bb80f3116a21ebad6041326480e8577b857e21b4cb760fefff8",
+    "bcf_governance/tooling/controller_transition_provider_custody.py": "2aaf0e3ae28fab6327325fced612bced896857585c5fd66ce725eeac52344d6f",
+    "tests/test_routine_controller_provider.py": "7d40c06063e67f7e335a3d62343253972a453c88e7ef5456869b3f9aae435d45"
+  },
+  "source_counts": {
+    "bcf_governance/tooling/routine_controller_provider.py": 777,
+    "bcf_governance/tooling/controller_transition_provider_custody.py": 116
+  },
+  "exact_function_ast_preserved_except_owner_name": true,
+  "public_provider_aliases_retained": true,
+  "preparation_failure": "First commit refused extra EOF blank line; AST-neutral newline repair preserved, final214 affected rerun and structural typing/security checks use repaired bytes",
+  "policy_cap": 800,
+  "policy_changed": false,
+  "before": {
+    "actual_module_cap_result": "REFUSED canonical production module size validator: provider833 >800",
+    "owner_boundary": "1FAIL: missing proposed owner attribute; structural placement RED, not unsafe-acceptance counterfactual",
+    "prior_focused_scope": "165affected tests and9 inventory cases did not establish module-size clearance; generic governance YAML runner does not invoke the complete structural-limits entrypoint"
+  },
+  "after": {
+    "affected_tests": 214,
+    "result": "PASS",
+    "full_structural_limits": {
+      "production_modules": 718,
+      "context_files": 24,
+      "result": "PASS"
+    },
+    "strict_nonincremental_mypy": "PASS2owners",
+    "bandit": "PASS default severities/confidences, no new suppression",
+    "ruff": "PASS",
+    "governance_yaml": "PASS"
+  },
+  "raw_root": "audits/issue-394/raw/provider-custody-deconstruction-dec13",
+  "limits": [
+    "Source characterization and structural checks only; no fresh installed/controller/provider qualification",
+    "Old positive results remain tied to original exact subjects",
+    "Automatic deadline envelope/scheduling and canonical normalization remain immediate open work",
+    "No whole requirement or phase closure",
+    "Protected install49048131553 remains staged separately with trusted listeners held pending human approval and fresh scheduling"
+  ],
+  "whole_requirement_closure": false,
+  "release_certification": false
+}

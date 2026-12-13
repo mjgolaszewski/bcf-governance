@@ -1638,6 +1638,7 @@ def test_controller_validity_full_chain_producer_consumer_binding(monkeypatch, c
 
 def test_controller_provider_custody_has_one_observation_owner():
     import ast
+
     from bcf_governance.tooling import controller_transition_provider_custody as custody
 
     assert provider._require_selected_controller_validity is custody.require_selected_controller_validity

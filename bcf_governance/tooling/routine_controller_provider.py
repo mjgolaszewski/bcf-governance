@@ -49,12 +49,21 @@ from .controller_custody import (
     require_controller_execution,
     validate_controller_custody,
 )
+from .controller_transition_provider_custody import (
+    STAGE_JOB_PREFIXES as STAGE_JOB_PREFIXES,
+)
 from .controller_transition_provider_custody import TRANSITION_REPORT as TRANSITION_REPORT
 from .controller_transition_provider_custody import (
     github_is_ancestor as _is_ancestor,
 )
 from .controller_transition_provider_custody import (
     receipt_from_zip as _receipt_from_zip,
+)
+from .controller_transition_provider_custody import (
+    require_selected_controller_validity as _require_selected_controller_validity,
+)
+from .controller_transition_provider_custody import (
+    stage_proofs as _stage_proofs,
 )
 from .prior_evidence_transport import (
     _archive_files,
@@ -91,13 +100,6 @@ from .routine_controller_rotation import (
 from .routine_controller_rotation import controller_policy_digest as controller_policy_digest
 
 TRANSITION_ARTIFACT_PREFIX = "bcf-controller-transition-"
-STAGE_JOB_PREFIXES = {
-    "bootstrap": "Bootstrap routine controller / ",
-    "probe": "Probe routine controller / ",
-    "promotion": "Promote routine controller / ",
-}
-
-
 def _no_transition(
     main: MainIdentity,
     *,
@@ -374,32 +376,6 @@ def _resolve_effective_controller_state(
     )
 
 
-def _require_selected_controller_validity(
-    api: GitHubAPI, resolved: Mapping[str, Any], *, repository: str, valid_through: str,
-) -> None:
-    pin = validate_controller_pin(resolved["pin"])
-    selected = [
-        value for value in api.artifacts(repository, pin["BCF_BOOTSTRAP_RUN_ID"])
-        if str(value.get("id")) == pin["BCF_BOOTSTRAP_ARTIFACT_ID"]
-        and value.get("name") == pin["BCF_BOOTSTRAP_ARTIFACT_NAME"]
-        and value.get("digest") == pin["BCF_BOOTSTRAP_ARTIFACT_DIGEST"]
-    ]
-    if len(selected) != 1:
-        raise GitHubControllerError("controller validity artifact inventory is not exact")
-    artifact = selected[0]
-    run = artifact.get("workflow_run")
-    if not isinstance(run, dict) or (
-        str(run.get("id")) != pin["BCF_BOOTSTRAP_RUN_ID"]
-        or str(run.get("repository_id")) != pin["BCF_BOOTSTRAP_REPOSITORY_ID"]
-        or str(run.get("head_repository_id")) != pin["BCF_BOOTSTRAP_REPOSITORY_ID"]
-        or run.get("head_sha") != pin["BCF_BOOTSTRAP_COMMIT_SHA"]
-    ):
-        raise GitHubControllerError("controller validity artifact subject is not exact")
-    if artifact.get("expired") is not False:
-        raise GitHubControllerError("controller validity artifact is expired")
-    _require_controller_artifact_validity(artifact, valid_through=valid_through)
-
-
 def resolve_effective_controller(
     api: GitHubAPI, *, repository: str, valid_through: str | None = None,
 ) -> dict[str, Any]:
@@ -596,38 +572,6 @@ def authorize_transition(
         policy_after=after,
         runners=runners,
     )
-
-
-def _stage_proofs(
-    jobs: tuple[dict[str, Any], ...],
-    *,
-    stage: str,
-    runners: tuple[str, ...],
-    controller_commit: str,
-    run_id: str,
-    run_attempt: int,
-) -> list[dict[str, str]]:
-    prefix = STAGE_JOB_PREFIXES[stage]
-    selected = {
-        str(job.get("name", ""))[len(prefix):]: job
-        for job in jobs
-        if str(job.get("name", "")).startswith(prefix)
-    }
-    if set(selected) != set(runners) or any(
-        job.get("status") != "completed" or job.get("conclusion") != "success"
-        for job in selected.values()
-    ):
-        raise GitHubControllerError(f"{stage} runner proof inventory is not exactly green")
-    return [
-        {
-            "runner": runner,
-            "controller_commit": controller_commit,
-            "run_id": run_id,
-            "run_attempt": str(run_attempt),
-            "job_id": str(positive_int(selected[runner].get("id"), field=f"{stage} job ID")),
-        }
-        for runner in runners
-    ]
 
 
 def advance_provider_transition(
