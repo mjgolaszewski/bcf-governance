@@ -44,5 +44,19 @@
     "Protected install49048131553 remains staged separately with trusted listeners held pending human approval and fresh scheduling"
   ],
   "whole_requirement_closure": false,
-  "release_certification": false
+  "release_certification": false,
+  "implementation_checkpoint": "0fb91fa6346056b2c99db68c6394456a0fec0d0a",
+  "post_commit_custody_observation": {
+    "command_result": 126,
+    "message": "bcf execution infrastructure failure: command left live descendants",
+    "commit_exists": true,
+    "code_check_results_unchanged": true,
+    "gc_marker_at_commit_time": true,
+    "recorded_gc_pid": 467995,
+    "recorded_gc_pid_absent": true,
+    "cause": "Consistent with opportunistic Git GC; exact descendant identity was not returned by supervisor, so not a complete causal proof",
+    "shared_gc_marker_objects_history_preserved": true,
+    "future_bounded_git_commands": "Per-command maintenance.auto=false and gc.auto=0; no global/repository configuration change",
+    "terminal_status": "Outer source allocation remains active until actual process/fence terminal; no full-CI success inferred"
+  }
 }
