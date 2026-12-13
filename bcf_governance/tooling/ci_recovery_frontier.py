@@ -17,10 +17,11 @@ class RecoveryFrontierError(ValueError):
 
 _SHA = re.compile(r"^[a-f0-9]{40}$")
 _DIGEST = re.compile(r"^[a-f0-9]{64}$")
+ROOT_RESTORATION_REVIEW_REQUIRED = "protected_root_restoration_review_required"
 
 _EDGES = {
     ("recovery_reentry_context", "authenticated_noncertifying"): (
-        "qualify_noncertifying_recovery_subject", "protected_root_restoration_review_required"
+        "qualify_noncertifying_recovery_subject", ROOT_RESTORATION_REVIEW_REQUIRED
     ),
     ("candidate_submission", "exact_candidate"): (
         "run_prospective_and_push", "provider_proof_required"

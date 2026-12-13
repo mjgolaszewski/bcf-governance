@@ -19,6 +19,7 @@ from .ci_github_api import GitHubAPI
 from .ci_github_identity import GitHubControllerError, resolve_main
 from .ci_graph_controller_lifecycle import (
     ControllerLifecycleState,
+    NonCertifyingReentryContext,
     compile_recovery_reentry_context,
     resolve_controller_lifecycle,
 )
@@ -52,9 +53,9 @@ def _clean_candidate_subject(root: Path) -> tuple[str, str]:
     return values[0], values[1]
 
 
-def prospective_reentry_observation(
+def authenticated_reentry_context(
     api: GitHubAPI, *, repository: str, repo_root: Path
-) -> dict[str, Any]:
+) -> NonCertifyingReentryContext:
     """Authenticate observation context without granting candidate authorization.
 
     This query does not execute a train, supply ordinary authority, allocate
@@ -152,6 +153,15 @@ def prospective_reentry_observation(
         receipt_payload_sha256=hashlib.sha256(receipt_bytes).hexdigest(),
         controller_wheel_sha256=receipt["artifact"]["wheel_sha256"],
     )
+    return context
+
+
+def prospective_reentry_observation(
+    api: GitHubAPI, *, repository: str, repo_root: Path
+) -> dict[str, Any]:
+    """Project the authenticated context without changing its authority class."""
+
+    context = authenticated_reentry_context(api, repository=repository, repo_root=repo_root)
     return {"context": context.as_dict(), "frontier": reentry_context_frontier(context)}
 
 

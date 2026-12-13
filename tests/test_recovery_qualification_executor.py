@@ -5,15 +5,17 @@ import json
 from pathlib import Path
 
 import pytest
+from test_prospective_reentry_context import context
 
 from bcf_governance.tooling import ci_authority_submit as submit
 from bcf_governance.tooling import ci_commands, ci_github_controller
 from bcf_governance.tooling import routine_controller_capabilities as capabilities
 from bcf_governance.tooling.local_pr import BOUNDARY_CHAIN
 from bcf_governance.tooling.local_pr_context import (
-    CandidateIdentity, LocalPRContext, ProspectiveValidationError,
+    CandidateIdentity,
+    LocalPRContext,
+    ProspectiveValidationError,
 )
-from test_prospective_reentry_context import context
 
 
 @pytest.fixture
