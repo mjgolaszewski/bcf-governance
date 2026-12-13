@@ -1634,3 +1634,22 @@ def test_controller_validity_full_chain_producer_consumer_binding(monkeypatch, c
                 valid_through=VALIDITY_HORIZON,
             )
         assert downloads == ([] if case == "transition-short" else [True])
+
+
+def test_controller_provider_custody_has_one_observation_owner():
+    import ast
+    from bcf_governance.tooling import controller_transition_provider_custody as custody
+
+    assert provider._require_selected_controller_validity is custody.require_selected_controller_validity
+    assert provider._stage_proofs is custody.stage_proofs
+    assert provider.STAGE_JOB_PREFIXES is custody.STAGE_JOB_PREFIXES
+    provider_tree = ast.parse(Path(provider.__file__).read_text())
+    owner_tree = ast.parse(Path(custody.__file__).read_text())
+    provider_functions = {node.name for node in provider_tree.body if isinstance(node, ast.FunctionDef)}
+    owner_functions = {node.name for node in owner_tree.body if isinstance(node, ast.FunctionDef)}
+    assert not {"_require_selected_controller_validity", "_stage_proofs"} & provider_functions
+    assert {"require_selected_controller_validity", "stage_proofs"} <= owner_functions
+    assert not any(
+        isinstance(node, ast.ImportFrom) and node.module == "routine_controller_provider"
+        for node in owner_tree.body
+    ), "provider custody observations must not depend on their orchestration caller"

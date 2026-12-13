@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "kind": "one-fatty-deconstruction-contract",
+  "phase": "P32",
+  "bounded_phase": "P32-P0-01-provider-custody-deconstruction",
+  "priority": "immediate_assurance_repair",
+  "source_base": "9670b910b773e2dd04ce79bcd2a13a7628674980",
+  "fatty": "bcf_governance/tooling/routine_controller_provider.py",
+  "observed_lines": 833,
+  "governed_cap": 800,
+  "invariant": "Unchanged selected-artifact lifetime and stage-proof admission have one existing provider-observation owner; orchestration stays within governed size without weakening checks.",
+  "owner": "bcf_governance/tooling/controller_transition_provider_custody.py",
+  "layer": "existing tooling provider/infrastructure observation",
+  "side": "query; no new mutations",
+  "targets": [
+    "bcf_governance/tooling/routine_controller_provider.py",
+    "bcf_governance/tooling/controller_transition_provider_custody.py",
+    "tests/test_routine_controller_provider.py"
+  ],
+  "sequence": [
+    "Characterization and actual existing cap refusal before production edit",
+    "Move two exact existing function bodies and stage-prefix inventory to existing owner",
+    "Retain provider aliases and CLI entrypoint",
+    "Affected behavior tests plus AST owner boundary and actual full production module cap",
+    "Strict typing lint security and governance",
+    "Record exact subjects and limitations"
+  ],
+  "forbidden": [
+    "Changing800cap or exclusions",
+    "Compressing lines to evade size",
+    "Workflow/pin/authority or root metadata changes",
+    "New feature behavior, broker, receipt family or architecture layer",
+    "Removing tests or provider validation"
+  ],
+  "limits": [
+    "Prior165 tests and9 inventory cases did not establish module-size gate clearance",
+    "Whole CI/installed/provider/release qualification remains open",
+    "No phase advancement or requirement closure"
+  ]
+}
