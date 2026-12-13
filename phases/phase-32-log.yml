@@ -12,6 +12,7 @@ phase:
 summary:
   outcome: planned
   highlights:
+  - "Dec13 non-certifying recovery context aab4a14d:142affected/3owner strictmypy/lint/718module structural/declared Bandit PASS; actual receipt16653290220 source query PASS, all6authority flagsfalse. Executor/fullCI/installed/provider/root restoration remain OPEN; ordinary normalization unchanged;0/82wholeclosed. audits/issue-394/prospective-reentry-context-verification-dec13.json"
   - "Dec13 recovery re-entry canonical230c1c87:80focused controls/governance PASS; actual protected receipt16653290220 authenticated. Existing prospective-normalization helper refuses re-entry; fullCI/installed/provider/ordinary custody pending. Permanent ed825ff9/14unpublished commits retained;0/82wholeclosed. audits/issue-394/recovery-reentry-projection-verification-dec13.json"
   - "Dec12 registry parser follow-up contract: two causal REDs on69edb; typed invalid-registry handling for nesting and cyclic paths under qualification, no fullCI or phase credit."
   - "Dec12 contracte1f1bffe10controls8RED/2PASS to47registry/92source-consumer-architecturePASS; bounded snapshots and duplicate-key refusal. Canonical4ec5 failed8installed fixture cases; tag fixture repaired, fresh installed/corrected fullCI pending. All82wholeOPEN. audits/issue-394/source-registry-input-contract-dec11.json"

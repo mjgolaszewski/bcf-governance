@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "phase": "P32",
+  "scope": "Read-only receipt-bound non-certifying recovery context and qualification frontier; no public submission/executor integration",
+  "contract_commits": [
+    "8948b1111dc40717bcd789e4985f87d2089b1030",
+    "b6f36874"
+  ],
+  "constructor_contract": "893556c4",
+  "implementation_commit": "aab4a14dc6e0cf629c9220a36cd41a56c784dfb8",
+  "source_hashes": {
+    "bcf_governance/tooling/ci_graph_controller_lifecycle.py": "6be14641bc187b9fdeeb00e4e7933294a7db199bf2bcc9bc2cbb93a8cec22969",
+    "bcf_governance/tooling/ci_recovery_frontier.py": "29d2aaeb36490e8eb0b59ca2c06a9a6c4c79ef04192ec30a8693bf40a6d185a4",
+    "bcf_governance/tooling/routine_controller_prospective.py": "f18d1ddc994e67624ea663bbacb4142117213b6ad798dfaa2213e790222e54c0",
+    "tests/test_prospective_reentry_context.py": "8f46f69f872275bce59651a8ab97e77952b3f4783bb2e72f7e809b4aea5d88a3",
+    "tests/test_prospective_reentry_producer.py": "a05f3cf5bf14429c1f1004e63a21603b7b97054d327bf63e73aa37ce5807bf4e"
+  },
+  "source_lines": {
+    "bcf_governance/tooling/ci_graph_controller_lifecycle.py": 332,
+    "bcf_governance/tooling/ci_recovery_frontier.py": 414,
+    "bcf_governance/tooling/routine_controller_prospective.py": 296
+  },
+  "checks": {
+    "affected_tests": 142,
+    "affected_duration_seconds": 5.51,
+    "strict_mypy_owners": 3,
+    "lint": "PASS",
+    "structural_limits": {
+      "production_modules": 718,
+      "context_files": 24,
+      "status": "PASS"
+    },
+    "canonical_bandit": {
+      "status": "PASS",
+      "findings": 0,
+      "command": "python -m bandit -r bcf_governance -ll -f json -q",
+      "owner": ".github/scripts/run_self_governance_gate.py"
+    },
+    "legacy_normalization_function_ast": {
+      "unchanged_functions": [
+        "_committed_policy",
+        "_policy",
+        "_require_ancestor",
+        "prospective_normalized_controller_authority"
+      ],
+      "baseline": "8fa8777b",
+      "scope": "Function AST only; no broad runtime or purity claim"
+    },
+    "governance_yaml": {
+      "returncode": 0,
+      "status": "PASS",
+      "stdout": "governance-yaml-ok\n",
+      "stderr": ""
+    }
+  },
+  "initial_results": {
+    "context_contract": "16 missing-operation RED; unsupported behavior, not unsafe acceptance",
+    "producer_contract": "8 missing-operation RED; unsupported behavior, not unsafe acceptance",
+    "constructor_contract": "1 causal DID NOT RAISE on hashed initial uncommitted implementation bytes; accepted logically collapsed context, all authority flags remained false",
+    "constructor_source": {
+      "source_sha256": "f7f7697dc6c17eecb18d78affef31c776db1150b61b9b0b6f6b4d86049ff5831",
+      "subject": "initial uncommitted implementation bytes, not contract HEAD",
+      "authority_flags": "all remain false; logical classification acceptance only"
+    },
+    "schema_error": "Forged workflow refused by governed schema; raw schema error translated to query domain error",
+    "initial_extra_security_diagnostic": "Default-severity extra diagnostic reported14 low subprocess advisories; declared canonical severity policy was then used unchanged; no policy or suppression added"
+  },
+  "actual_provider_observation": {
+    "status": "PASS read-only context query",
+    "subject": "aab4a14dc6e0cf629c9220a36cd41a56c784dfb8",
+    "observed_at": "2026-12-13T04:28:54.435058+00:00",
+    "context_sha256": "831fc0f8646a9649c9351c96a69d9f55202fbf4b3cd36f068d0ef26905284e08",
+    "frontier_sha256": "ebc42dc35c2bef7cfb91d721bd7a7152590392659aebcac7fa6eb5bf916f3024",
+    "authority": {
+      "ordinary_controller": false,
+      "semantic_evidence": false,
+      "candidate_authorization": false,
+      "governance_certification": false,
+      "merge": false,
+      "release": false
+    },
+    "receipt_artifact": "16653290220"
+  },
+  "raw": {
+    "audits/issue-394/raw/prospective-reentry-context-dec13/context-contract-red.xml.gz": "66e34bb114a8b06159deeaa7a9c010f17b49d6f3531bc6bc9e291364b825acbe",
+    "audits/issue-394/raw/prospective-reentry-context-dec13/producer-contract-red.xml.gz": "49533bd8e913091fa50c86b0c55a0783990e7981e12dba435bd6e1dede28c38e",
+    "audits/issue-394/raw/prospective-reentry-context-dec13/constructor-contract-red.xml.gz": "32260da364a14ea2098e12152970077e40ac04cad08ade2c10f7fdbb0bc049b9",
+    "audits/issue-394/raw/prospective-reentry-context-dec13/affected-final.xml.gz": "60a8faeaa86e42efcfffe6c7691a99504f72006b3ea674954ee904d9e6024b79",
+    "audits/issue-394/raw/prospective-reentry-context-dec13/canonical-bandit.json.gz": "e8267559b07c57777af2661c9393c66b844ce008ef57e8d85f3b48e70124c7b7",
+    "audits/issue-394/raw/prospective-reentry-context-dec13/live-observation.json": "5c664f4d0d99697c8b5f56f11226464c22a60e3253e619cc2ef81bacaed621a1"
+  },
+  "limits": [
+    "No full candidate admission, executor integration, fullCI, fresh installed/adopter qualification, provider certification, merge or release.",
+    "Existing normalization and ordinary two-field authority transport remain unchanged; no recovery identity was substituted as ordinary authority.",
+    "Producer source checks are bounded observations, not atomic collection, complete effective-native/model/namespace qualification, or whole-function purity.",
+    "A context is not an unforgeable runtime capability, scheduling allocation, or future reuse authority; consumers require fresh subject/context validation.",
+    "Generated projections remain canonical-owner work; source results are not portable-runtime qualification.",
+    "P32 remains active and all82 whole requirements remain open. Normal posture restoration remains pending verified repository recovery and scheduler/custodian handoff."
+  ]
+}

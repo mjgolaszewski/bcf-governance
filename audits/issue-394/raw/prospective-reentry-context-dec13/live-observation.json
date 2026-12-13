@@ -1,0 +1,74 @@
+{
+  "observed_at": "2026-12-13T04:28:54.435058+00:00",
+  "subject": "aab4a14dc6e0cf629c9220a36cd41a56c784dfb8",
+  "operation": "Actual provider-backed read-only recovery observation; NOT candidate admission or installed qualification",
+  "result": {
+    "context": {
+      "schema_version": "1.0",
+      "kind": "noncertifying_recovery_reentry_context",
+      "repository_id": "1207503211",
+      "operation_id": "c8a9740bfb494896b75b21595cf5018b",
+      "candidate": {
+        "commit": "aab4a14dc6e0cf629c9220a36cd41a56c784dfb8",
+        "tree": "9cdbffdf60bdf1dda5f659622235aaf3f4ee7d02"
+      },
+      "source": {
+        "commit": "785dc15ef807e17347181e857784a48e55ed14db",
+        "tree": "ddf8254687037bb27ac176351f092c0a3c076ddb"
+      },
+      "ordinary_target_commit": "e9a612308f1a4df29db8b66058fcec776d587540",
+      "controller_wheel_sha256": "92c5a0758359e4590ce26550de6cbfad191aba4a87de1285a3bf7553d43bb748",
+      "receipt": {
+        "artifact_id": "16653290220",
+        "payload_sha256": "0e7711aeec7b05ecfb645efbd81294b4ffc9cc5f138089d35976fb59ff74b131"
+      },
+      "authority": {
+        "ordinary_controller": false,
+        "semantic_evidence": false,
+        "candidate_authorization": false,
+        "governance_certification": false,
+        "merge": false,
+        "release": false
+      },
+      "context_sha256": "831fc0f8646a9649c9351c96a69d9f55202fbf4b3cd36f068d0ef26905284e08"
+    },
+    "frontier": {
+      "schema_version": "1.0",
+      "kind": "ci_recovery_frontier",
+      "operation": "recovery_reentry_context",
+      "state": "authenticated_noncertifying",
+      "identity": {
+        "repository_id": "1207503211",
+        "operation_id": "c8a9740bfb494896b75b21595cf5018b",
+        "source_commit": "785dc15ef807e17347181e857784a48e55ed14db",
+        "source_tree": "ddf8254687037bb27ac176351f092c0a3c076ddb",
+        "candidate_commit": "aab4a14dc6e0cf629c9220a36cd41a56c784dfb8",
+        "candidate_tree": "9cdbffdf60bdf1dda5f659622235aaf3f4ee7d02",
+        "receipt_artifact_id": "16653290220",
+        "receipt_payload_sha256": "0e7711aeec7b05ecfb645efbd81294b4ffc9cc5f138089d35976fb59ff74b131",
+        "context_sha256": "831fc0f8646a9649c9351c96a69d9f55202fbf4b3cd36f068d0ef26905284e08"
+      },
+      "transition_class": "none",
+      "prerequisites": [
+        "candidate_authorization_not_granted",
+        "fresh_scheduler_admission",
+        "ordinary_or_semantic_authority_not_granted",
+        "protected_root_restoration_separate"
+      ],
+      "action": {
+        "kind": "qualify_noncertifying_recovery_subject",
+        "owner": "recovery_qualification_executor"
+      },
+      "effects": {
+        "preserve": [
+          "actual_recovery_receipt",
+          "source_history"
+        ],
+        "invalidate": []
+      },
+      "successor": "protected_root_restoration_review_required",
+      "release_authority": false,
+      "frontier_sha256": "ebc42dc35c2bef7cfb91d721bd7a7152590392659aebcac7fa6eb5bf916f3024"
+    }
+  }
+}

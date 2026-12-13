@@ -38,4 +38,6 @@ evidence_limits:
   - missing-operation RED is unsupported behavior, not unsafe acceptance
   - fixtures are not installed or provider certification
   - standalone source query is not full candidate admission
+  - before-and-after source observations do not establish atomic collection or native namespace qualification
+  - context is not an execution allocation, runtime capability, or authorization for future evidence reuse
 terminal_consequence: authenticated context and explicit non-certifying frontier; executor integration and all release custody remain separate open obligations
