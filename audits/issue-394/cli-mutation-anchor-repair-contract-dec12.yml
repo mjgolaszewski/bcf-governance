@@ -1,0 +1,25 @@
+document:
+  kind: bounded-development-contract
+  name: Preserve public CLI negative-control admission
+  status: contract_first
+phase: P32
+workitem: P32-P0-02
+subject: 6b6ea48c4912719281c1b7d9a9996ddf25b92b14
+bounded_context: operations existing CLI; evidence existing gate-contract admission
+architectural_layer: public CLI and tooling
+side: input_admission_query
+targets: [bcf_governance/cli.py, tests/test_cli_argument_context.py]
+invariants:
+  - Retain strict callable typing and the original literal COMMANDS assignment used by the existing causal mutation
+  - Existing unclassified-public-operation mutation resolves exactly once and adds exactly its declared entry
+  - Missing or ambiguous anchors remain failures through the existing gate-contract owner
+  - Preserve late mutation-freshness ordering during semantic negative-control execution
+qualification:
+  - Record actual RED before declaration repair, then affected source and strict typing checks
+  - Run existing governance preflight after canonical normalization and before expensive installed qualification in the consolidated executor
+forbidden:
+  - No changes to gate-contract mutation or oracle
+  - No new validator, gate family, policy-format fallback, workflow pin or authority transaction
+  - No transfer of prior installed pass claims to changed candidate without qualification
+authority: false
+whole_requirement_closure: false

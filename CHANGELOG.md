@@ -13,6 +13,7 @@ All notable changes to BCF Governance are recorded here. This file follows
 - Route authenticated recovery candidates through the existing full local qualification train, retaining a non-certifying report and requiring protected root restoration review. The CLI exits with status 3 rather than reporting ordinary submission success.
 
 - Observe an exact protected recovery receipt and committed re-entry subject as a non-certifying context with a separate qualification frontier. This does not authorize a candidate, supply ordinary controller authority, or change normal submission.
+- Tighten controller resolution with optional `--valid-through` admission: require exact selected-controller and transition artifacts to outlive the requested horizon, reject malformed retention metadata before downloads, and preserve ordinary result shapes. Automatic policy-derived scheduling and normalization remain required 2.5 work.
 - Add an explicit source-ownership decision to `bcf ci graph audit`: preserve concurrent contributors and deferred work while refusing unaccounted source at the selected checkpoint. Optional registry 1.1 tracks declared work lineage and exact retained predecessor refs across branch replacements; it grants no source-conservation, deletion or release authority.
 - Capture an explicitly selected committed application registry once and decode those same bound bytes, preserving existing registry return shapes and ordinary loader calls.
 - Support exact committed-source inventories and captured application-registry bytes while preserving ordinary loader and source-discovery calls.
@@ -20,6 +21,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 - Prepare optional, isolated observation of the exact current controller and its loaded runtime image; reject unsupported or mismatched subjects without substituting candidate code. Observation does not grant native-model approval or release authority.
 
 ### Fixed
+
+- Admit exact string lists/tuples at every public CLI entrypoint before parser setup. Reject custom containers and string subclasses without invoking their hooks; retain owned argument snapshots and ordinary shell, help and tuple invocation. This is ingress validation, not runtime-model or body-effect qualification.
 
 - Reject ambiguous or nonfinite provider JSON, validate byte limits before allocation, and retire HTTP error bodies before retry or status translation. Failed cleanup blocks ordinary conflict continuation; existing valid responses and GET retry policy remain supported.
 

@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "document": {
+    "kind": "bounded-development-contract",
+    "name": "Retained public CLI argument ingress reconciliation",
+    "status": "contract_first"
+  },
+  "phase": "P32",
+  "workitem": "P32-P0-02",
+  "retained_contract": "7634ec43388489f3ace0bca03a4eb480017c0c36:audits/issue-394/cli-argument-context-contract.yml",
+  "retained_source": "7634ec43388489f3ace0bca03a4eb480017c0c36",
+  "integration_base": "785dc15ef807e17347181e857784a48e55ed14db",
+  "bounded_context": "operations existing shared CLI helper; existing source owners retain their domains",
+  "architectural_layer": "tooling",
+  "side": "entrypoint_input_admission",
+  "targets": [
+    "bcf_governance/cli.py",
+    "bcf_governance/tooling/check_governance_exposure.py",
+    "bcf_governance/tooling/ci_commands.py",
+    "bcf_governance/tooling/ci_controller_builder.py",
+    "bcf_governance/tooling/ci_github_commands.py",
+    "bcf_governance/tooling/cleanup_ci_resources.py",
+    "bcf_governance/tooling/cleanup_governance_pack.py",
+    "bcf_governance/tooling/doctor_governance_pack.py",
+    "bcf_governance/tooling/evidence_storage_commands.py",
+    "bcf_governance/tooling/governance_evidence.py",
+    "bcf_governance/tooling/governance_install/cli.py",
+    "bcf_governance/tooling/governance_truth_cli.py",
+    "bcf_governance/tooling/governance_validation/runner.py",
+    "bcf_governance/tooling/interpreter_environment.py",
+    "bcf_governance/tooling/migrate_contracts.py",
+    "bcf_governance/tooling/migrate_governance_evidence.py",
+    "bcf_governance/tooling/nested_cli_runtime.py",
+    "bcf_governance/tooling/preflight.py",
+    "bcf_governance/tooling/profile_governance.py",
+    "bcf_governance/tooling/publish_audit.py",
+    "bcf_governance/tooling/scaffold_governance_artifacts.py",
+    "bcf_governance/tooling/semantic_ownership_scan.py",
+    "bcf_governance/tooling/test_manifests.py"
+  ],
+  "actual_catalog_entries": 21,
+  "actual_entrypoints": 23,
+  "invariants": [
+    "Snapshot exact builtin list/tuple containers and exact string members before parser construction or argument callbacks",
+    "None validates actual process argv including program token before dropping that token",
+    "Retain owned fresh list and unchanged valid help/version/default/empty/tuple/dispatch behavior",
+    "Reuse one existing nested_cli_runtime owner across public handlers, nested-command builder and actual generated controller dispatcher"
+  ],
+  "transfer_limits": [
+    "Selectively transfer existing cli_arguments primitive and call-site admissions; preserve maintained entrypoint bodies and current nested launcher flags",
+    "Do not graft strict validator, runtime context, namespace/model profiles, deadline transport or generated workflow pins",
+    "Generated private/package projections belong to canonical reconciliation/submission; standard full qualification remains separately scheduled"
+  ],
+  "tests": [
+    "tests/test_cli_argument_context.py",
+    "tests/test_installed_cli_argument_context.py"
+  ],
+  "test_harness_repairs": [
+    "Use imported owner file for synthetic generated-controller helper fixture, avoiding source-overlay assumptions",
+    "Retained installed mutation fixtures reference an older guard spelling; bind causal list/tuple container and member mutations to the actual preserved predicate forms before implementation"
+  ],
+  "forbidden": [
+    "Policy relabeling or widened published-format fallback",
+    "Whole-function purity or complete namespace/native/frame claims from ingress tests",
+    "New registry/evaluator/receipt family",
+    "Unrelated controller requirements or pycache flag changes",
+    "Phase or whole requirement closure"
+  ],
+  "source_diagnosis": {
+    "current_complete_population_files": 1385,
+    "functions": 11705,
+    "typed_refusal": "governance.cli.ci.v1 unresolved effect at ci_commands.py::main",
+    "scoped_source_row": "line461 subscript object_binding store in interpreters map; guard does not close it",
+    "authority": false
+  },
+  "authority": false,
+  "whole_requirement_closure": false
+}

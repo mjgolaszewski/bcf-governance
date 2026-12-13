@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-import sys
+from collections.abc import Callable
 
 from bcf_governance import __version__
 from bcf_governance.tooling import (
@@ -28,7 +28,9 @@ from bcf_governance.tooling import (
     validate_governance_yaml,
 )
 from bcf_governance.tooling.governance_install import cli as governance_install_cli
+from bcf_governance.tooling.nested_cli_runtime import cli_arguments
 
+COMMANDS: dict[str, Callable[[list[str] | None], object]]
 COMMANDS = {
     "ci": ci_commands.main,
     "ci-github": ci_github_commands.main,
@@ -69,7 +71,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
-    args = list(sys.argv[1:] if argv is None else argv)
+    args = cli_arguments(argv)
     parser = _parser()
     if not args:
         parser.print_help()

@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "subject": {
+    "contract_commit": "4bff8e6969e40396c5e2704fbea4bd30cc5ec6e4",
+    "source_sha256": {
+      "bcf_governance/tooling/controller_custody.py": "fa4ea11accf6e3611261c989ec9b28a62c964f0a08a77ee2686a0be61962b93b",
+      "bcf_governance/tooling/routine_controller_provider.py": "27a9d79494d1982241da1ac0cd2b5c325e8ede36e8701faebc62d0bff8d6be6a",
+      "bcf_governance/tooling/routine_controller_commands.py": "b98e4291ad382582c8d3dfeeb5d7259b2857041f281c135c5586f0401eb494fe"
+    },
+    "initial_tests_sha256": "d00022bd770c37be934143885cfa168f1d3bcb4cbd9a09aa2a8b018fec485849",
+    "final_tests_sha256": "f6a54442cb7d33f96cf14cc7ca274619a4ba1f67cc2f382713eb9cabc77f8c32",
+    "production_implementation_commit": "79e66c9d78e32bf504858e2e6fb32e9e722d12b2"
+  },
+  "priority": "immediate_implementation",
+  "requirements": [
+    "I31",
+    "AC27",
+    "AC28",
+    "AC30"
+  ],
+  "results": {
+    "contract_red": {
+      "tests": 26,
+      "failures": 25,
+      "errors": 0,
+      "skips": 0
+    },
+    "affected": {
+      "tests": 60,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "broader_affected": {
+      "tests": 162,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "architecture": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "counterfactual": {
+      "tests": 26,
+      "failures": 11,
+      "errors": 0,
+      "skips": 0
+    },
+    "ruff": "PASS",
+    "strict_mypy": "PASS: three owners",
+    "bandit": "PASS: default severity/confidence, no suppression changes",
+    "final_broader_affected": {
+      "tests": 165,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "binding_counterfactual": {
+      "tests": 29,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0
+    }
+  },
+  "counterfactual_scope": {
+    "predicate": "Only artifact lifetime admission bypassed in disposable copied source",
+    "failures": 11,
+    "passes": 15,
+    "errors": 0,
+    "source_copy_retired": true,
+    "installed_evidence": false
+  },
+  "limits": [
+    "RED ran before format-only AST-equivalent contract test formatting; not relabeled as execution of committed test bytes",
+    "Six malformed-expiry fixture acceptances are distinct from nineteen unsupported new-boundary REDs; one subclass fixture is not a JSON-produced value",
+    "Explicit caller horizon is a tightening boundary, not policy authority or a trusted scheduling decision",
+    "Automatic policy-derived horizon, queue/approval budget, due scheduling and canonical normalization remain required immediate work",
+    "No installed/provider/runtime/native/model/phase/release certification from this slice",
+    "Existing ordinary controller roots, metadata and authority pins remain unchanged",
+    "Three full resolver/transition/selected-artifact controls added after initial implementation; final 165-case run uses the final test bytes and unchanged production hashes"
+  ],
+  "preparation_failures_retained": [
+    "Root-owned source write refusal; exact two-file ownership repair preserved inode mode and bytes",
+    "Initial zero-selected test run is not contract RED"
+  ],
+  "raw_evidence_sha256": {
+    "audits/issue-394/raw/controller-continuity-dec12/broader-affected.xml.gz": "607e860bc3b73a7c5f924cc894af91bcf4f29bf452cd1a2c98de42b22a5a08cf",
+    "audits/issue-394/raw/controller-continuity-dec12/architecture.xml.gz": "b3d4a106df5d2cd4b2f9fe4cc91c8b838b60c3c1459e0da895e8927882410e9a",
+    "audits/issue-394/raw/controller-continuity-dec12/final-affected.xml.gz": "e78c251bc5e85a247499229b586bd9434074efa14094011ed91fac46bc68f6bd",
+    "audits/issue-394/raw/controller-continuity-dec12/contract-red-actual.xml.gz": "3a489a707513cfbeaae2891a38fee653b32dc74efbc409ec4739fc8395eae755",
+    "audits/issue-394/raw/controller-continuity-dec12/expiry-bypass-counterfactual.xml.gz": "ee258c1ccbcef3f6ec6c6439746dfc8ad3c8098b4e70b283c44827f8b8ecaf5b",
+    "audits/issue-394/raw/controller-continuity-dec12/binding-counterfactual.xml.gz": "a5baa9840191e2f17c499cd2d4c220dac3e609252faf6e2f17ed0fabe00c28e3",
+    "audits/issue-394/raw/controller-continuity-dec12/affected-green.xml.gz": "f58995426a848d7c6ddadbad1a7e8cdc330082398b635812fe481136ac3e9787"
+  },
+  "governance": "PASS after final planning/documentation/evidence changes",
+  "authority": false,
+  "whole_requirement_closure": false,
+  "binding_counterfactual_scope": {
+    "mutation": "Remove only actual requested-horizon forwarding into the authenticated transition collector",
+    "tests": 29,
+    "failures": 1,
+    "passes": 28,
+    "errors": 0,
+    "source_copy_retired": true,
+    "installed_evidence": false
+  }
+}

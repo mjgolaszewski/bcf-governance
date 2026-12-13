@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import sys
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -61,6 +60,7 @@ from .ci_self_controller import (
     compile_self_controller_pin,
     resolve_self_controller_artifact,
 )
+from .nested_cli_runtime import cli_arguments
 from .release_asset_inventory import release_asset_paths
 from .release_runtime_verification import (
     run_release_runtime_verification,
@@ -651,7 +651,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
-    raw = list(sys.argv[1:] if argv is None else argv)
+    raw = cli_arguments(argv)
     try:
         if raw and raw[0] in {
             "automation", "pr", "prior-evidence", "protection", "scheduled-control"

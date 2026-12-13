@@ -13,6 +13,7 @@ workitems:
   status: IN_PROGRESS
   summary: Authenticate predecessor closure, installed authority, required adopter qualifications and immutable custody
   acceptance:
+  - Immediately implement controller authority continuity through existing owners; authenticate exact controller baseline and complete cold-resolvable transition chain before expensive fanout; missing or ambiguous inputs select existing protected recovery without guessed predecessors or authority weakening. Issue394 I31 AC27 AC30.
   - requires-phase-closure:P31
   - Commit complete affected-surface contract and executable bindings before production changes
   - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace
@@ -105,6 +106,7 @@ workitems:
   status: TODO
   summary: Compile complete provider operation deadline envelopes and reject inadequate outer deadlines early
   acceptance:
+  - Derive earliest required controller receipt expiry and compare policy-approved normalization and recovery budgets including measured execution queue and human approval allowance; schedule canonical normalization before expiry. Qualify missing baseline links expiry while queued delayed or failed normalization retention races and approval delays. Issue394 I31 AC27 AC28 AC30.
   - requires-workitem-closure:P32-P0-04
   - Commit complete affected-surface contract and executable bindings before production changes
   - Preserve invariant to owner to primitive to operation to producer to consumer to evidence to terminal trace

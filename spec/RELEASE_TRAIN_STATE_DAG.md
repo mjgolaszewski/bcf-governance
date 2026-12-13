@@ -2878,3 +2878,20 @@ Executable controls are `tests/test_provider_json_admission.py`,
 `tests/test_provider_error_custody_get.py`. The retained contracts were integrated
 selectively from the preserved development branch; historical runtime passes are
 not transferred. See `audits/issue-394/provider-ingress-reconciliation-verification-dec12.json`.
+
+
+### P32 public CLI argument ingress
+
+| Input state | Required transition | Remaining boundary |
+| --- | --- | --- |
+| Exact string list or tuple | Create an owned ordinary string list before parser setup | A later mutation cannot change the original snapshot; subsequent body operations remain separate |
+| Process arguments selected with None | Validate the complete process vector, then drop its program token | Custom program tokens do not bypass admission |
+| Custom container or string subclass | Raise TypeError before invoking argument hooks or constructing the parser | Object lifetime, interpreter/frame and namespace qualification are separate |
+| Public or generated controller dispatch | Use the same existing argument owner | Handler bodies, permissions and controller requirements retain their existing owners |
+| Scoped source controls pass | Retain exact-source component evidence | Canonical projection, fresh installed consumers, full CI and release custody require their own results |
+
+The executable controls are `tests/test_cli_argument_context.py` and
+`tests/test_installed_cli_argument_context.py`. Retained predicate mutation fixtures
+were bound to the actual list/tuple container and member predicates before
+implementation. Source results and explicit qualification limits are recorded in
+`audits/issue-394/cli-ingress-reconciliation-verification-dec12.json`.

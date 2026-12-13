@@ -52,7 +52,7 @@ from .hotfix_scaffolding import (
 )
 from .interpreter_environment import reconcile_interpreter_environment
 from .local_execution_admission import ensure_local_project_python
-from .nested_cli_runtime import exact_nested_cli_command
+from .nested_cli_runtime import cli_arguments, exact_nested_cli_command
 from .profile_surface_generation import reconcile_makefile, reconcile_template_workflow
 from .reconcile_authority_transition import (
     ReconcileAuthorityTransitionError,
@@ -622,6 +622,7 @@ def converge(
 
 
 def reconcile_main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     parser = argparse.ArgumentParser(description="Converge all mechanically derived governance surfaces.")
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     parser.add_argument("--python", type=Path)
@@ -712,6 +713,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     args = _parser().parse_args(argv)
     repo_root = args.repo_root.resolve()
     if args.command == "phase":

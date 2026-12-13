@@ -15,6 +15,7 @@ from .bootstrap.environment import child_process_environment as _default_child_p
 from .check_governance_exposure import PATTERNS as GOVERNANCE_EXPOSURE_PATTERNS
 from .evidence_execution import _selected_python
 from .local_execution_admission import project_python_environment
+from .nested_cli_runtime import cli_arguments
 
 
 class TestManifestError(ValueError):
@@ -522,6 +523,7 @@ def update_all(
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     parser = argparse.ArgumentParser(description="Check or update exact pytest manifests.")
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     parser.add_argument("operation", choices=("check", "update"))

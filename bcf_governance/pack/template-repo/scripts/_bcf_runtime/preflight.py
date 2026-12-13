@@ -82,6 +82,7 @@ from .interpreter_environment import (
     validate_runtime_import_dependencies,
     verify_interpreter_environment_projection,
 )
+from .nested_cli_runtime import cli_arguments
 from .prior_evidence_receipts import (
     load_prior_receipts,
     load_provisional_transport,
@@ -671,6 +672,7 @@ def preflight_mode_for_evaluation(evaluation_mode: str | None) -> str:
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     parser = argparse.ArgumentParser(description="Run cheap governance preflight.")
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     parser.add_argument("--mode", choices=("release", "pr"))

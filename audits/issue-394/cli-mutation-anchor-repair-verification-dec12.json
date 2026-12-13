@@ -1,0 +1,47 @@
+{
+  "authority": false,
+  "whole_requirement_advancement": false,
+  "base_subject": "6b6ea48c4912719281c1b7d9a9996ddf25b92b14",
+  "contract_commit": "658a0ea245c2932b2fac42d3e3add510aae82c9d",
+  "source_sha256": {
+    "bcf_governance/cli.py": "5332a58bb66fad1ce94156d4fc8d322856eb5eb658af2ba7d4269d60c0999545",
+    "tests/test_cli_argument_context.py": "9b734e658f65e8e5ee1a4f6eaca073011e4bd327c8afd038688a79cd87b42f28"
+  },
+  "red": {
+    "initial_raw": "2fail/1pass; ambiguous fixture depended on absent baseline anchor, corrected before implementation",
+    "corrected": "1fail/2pass",
+    "cause": "actual unclassified-public-operation mutation search-count=0; not unsafe acceptance"
+  },
+  "green": {
+    "unique_affected_cases": 222,
+    "architecture_controls": 4,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "junit_sha256": "c6a567bdcdd997e753dcadd87d22acf3a6bdfe3f7041589e018de34bcfe68f27",
+    "seconds": 183.74325258191675
+  },
+  "static": {
+    "ruff": "PASS",
+    "strict_nonincremental_mypy": "PASS:root CLI",
+    "bandit_unchanged_severity": "PASS"
+  },
+  "conservation": {
+    "ast_equal_after_combining_separate_annotation": true,
+    "gate_contract_bytes_unchanged": true
+  },
+  "gate_contract_admission": {
+    "status": "PASS",
+    "gates": 20,
+    "declared_controls": 242,
+    "authority": false
+  },
+  "prior_installed": {
+    "subject": "6b6ea48c4912719281c1b7d9a9996ddf25b92b14",
+    "actual_passes": 1549,
+    "transfer_to_changed_candidate": false
+  },
+  "canonical_full_ci": "PENDING fresh separate allocation",
+  "ordering": "Existing governance validator after canonical normalization before expensive installed qualification; semantic validator retains late freshness ordering",
+  "native_namespace_frame_qualified": false
+}

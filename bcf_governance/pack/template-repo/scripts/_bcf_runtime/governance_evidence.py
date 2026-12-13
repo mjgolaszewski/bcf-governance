@@ -82,6 +82,7 @@ from .negative_control_execution import (
 from .negative_control_execution import (
     NegativeControlOracleExecution as NegativeControlOracleExecution,
 )
+from .nested_cli_runtime import cli_arguments
 from .test_manifests import PytestSelectorMap, TestManifestError
 from .yaml_mutations import (
     YAMLMutationPathError,
@@ -710,6 +711,7 @@ def capture_gate(
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     parser = argparse.ArgumentParser(description="Capture or attest governance evidence.")
     parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     subparsers = parser.add_subparsers(dest="operation", required=True)

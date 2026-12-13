@@ -7,10 +7,12 @@ import json
 import sys
 from pathlib import Path
 
+from .nested_cli_runtime import cli_arguments
 from .release_receipts import ReleaseReceiptError, build_release_receipt, emit_release_receipt
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     from .governance_truth import TruthfulnessError, derive_truth
 
     parser = argparse.ArgumentParser(description="Derive governance truth from evidence.")

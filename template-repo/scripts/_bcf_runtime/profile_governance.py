@@ -5,13 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
 from .governance_install.transaction import apply_transaction, copy_repository_shadow
 from .governance_install.validation import run_validation
 from .governance_profiles import apply_profile_contract, promote
+from .nested_cli_runtime import cli_arguments
 from .semantic_authority_commands import _apply_config, _load_config
 from .semantic_authority_contracts import capability_states
 
@@ -75,7 +75,7 @@ def _check(
 
 
 def main(argv: list[str] | None = None) -> None:
-    raw_args = list(sys.argv[1:] if argv is None else argv)
+    raw_args = cli_arguments(argv)
     if raw_args and raw_args[0] == "promote":
         raw_args = raw_args[1:]
     parser = argparse.ArgumentParser(

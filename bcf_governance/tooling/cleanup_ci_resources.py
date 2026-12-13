@@ -16,6 +16,7 @@ from .evidence_session_cleanup import (
     apply_session_cleanup,
     plan_session_cleanup,
 )
+from .nested_cli_runtime import cli_arguments
 
 LABEL_KEY = "io.bcf-governance.ci-run"
 RUN_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{5,127}$")
@@ -136,6 +137,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> None:
+    argv = cli_arguments(argv)
     args = _parser().parse_args(argv)
     try:
         if args.prune_evidence_sessions:

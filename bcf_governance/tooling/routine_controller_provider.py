@@ -43,9 +43,14 @@ from .ci_self_controller import (
 )
 from .ci_self_controller import validate_controller_installation as validate_controller_installation
 from .controller_custody import (
+    _controller_validity_horizon,
+    _require_controller_artifact_validity,
     compile_controller_custody,
     require_controller_execution,
     validate_controller_custody,
+)
+from .controller_transition_provider_custody import (
+    STAGE_JOB_PREFIXES as STAGE_JOB_PREFIXES,
 )
 from .controller_transition_provider_custody import TRANSITION_REPORT as TRANSITION_REPORT
 from .controller_transition_provider_custody import (
@@ -53,6 +58,12 @@ from .controller_transition_provider_custody import (
 )
 from .controller_transition_provider_custody import (
     receipt_from_zip as _receipt_from_zip,
+)
+from .controller_transition_provider_custody import (
+    require_selected_controller_validity as _require_selected_controller_validity,
+)
+from .controller_transition_provider_custody import (
+    stage_proofs as _stage_proofs,
 )
 from .prior_evidence_transport import (
     _archive_files,
@@ -89,13 +100,6 @@ from .routine_controller_rotation import (
 from .routine_controller_rotation import controller_policy_digest as controller_policy_digest
 
 TRANSITION_ARTIFACT_PREFIX = "bcf-controller-transition-"
-STAGE_JOB_PREFIXES = {
-    "bootstrap": "Bootstrap routine controller / ",
-    "probe": "Probe routine controller / ",
-    "promotion": "Promote routine controller / ",
-}
-
-
 def _no_transition(
     main: MainIdentity,
     *,
@@ -203,7 +207,10 @@ def _active_receipts(
     *,
     current: MainIdentity,
     normalization_subject: str,
+    valid_through: str | None = None,
 ) -> tuple[dict[str, Any], ...]:
+    if valid_through is not None:
+        _controller_validity_horizon(valid_through)
     receipts: list[dict[str, Any]] = []
     pattern = re.compile(rf"^{TRANSITION_ARTIFACT_PREFIX}([a-f0-9]{{64}})$")
     for artifact in api.repository_artifacts(
@@ -246,6 +253,7 @@ def _active_receipts(
             continue
         if artifact.get("expired") is not False:
             raise GitHubControllerError("active controller transition artifact expired")
+        _require_controller_artifact_validity(artifact, valid_through=valid_through)
         raw = api.artifact_bytes(
             repository, artifact_id, maximum_bytes=1_048_576
         )
@@ -311,7 +319,7 @@ def _active_receipts(
 
 
 def _resolve_effective_controller_state(
-    api: GitHubAPI, *, repository: str
+    api: GitHubAPI, *, repository: str, valid_through: str | None = None
 ) -> tuple[dict[str, Any], tuple[dict[str, Any], ...]]:
     """Resolve the public controller projection and its authenticated chain once."""
 
@@ -340,6 +348,7 @@ def _resolve_effective_controller_state(
         repository,
         current=current,
         normalization_subject=installation["subject_commit_sha"],
+        valid_through=valid_through,
     )
     ancestors = [
         value["subject"]["commit_sha"] for value in receipts
@@ -368,11 +377,19 @@ def _resolve_effective_controller_state(
 
 
 def resolve_effective_controller(
-    api: GitHubAPI, *, repository: str
+    api: GitHubAPI, *, repository: str, valid_through: str | None = None,
 ) -> dict[str, Any]:
-    """Resolve source baseline plus the unique provider-authenticated active chain."""
-
-    resolved, _ = _resolve_effective_controller_state(api, repository=repository)
+    """Resolve exact custody, optionally requiring complete input lifetime."""
+    if valid_through is None:
+        resolved, _ = _resolve_effective_controller_state(api, repository=repository)
+    else:
+        _controller_validity_horizon(valid_through)
+        resolved, _ = _resolve_effective_controller_state(
+            api, repository=repository, valid_through=valid_through,
+        )
+        _require_selected_controller_validity(
+            api, resolved, repository=repository, valid_through=valid_through,
+        )
     return resolved
 
 
@@ -555,38 +572,6 @@ def authorize_transition(
         policy_after=after,
         runners=runners,
     )
-
-
-def _stage_proofs(
-    jobs: tuple[dict[str, Any], ...],
-    *,
-    stage: str,
-    runners: tuple[str, ...],
-    controller_commit: str,
-    run_id: str,
-    run_attempt: int,
-) -> list[dict[str, str]]:
-    prefix = STAGE_JOB_PREFIXES[stage]
-    selected = {
-        str(job.get("name", ""))[len(prefix):]: job
-        for job in jobs
-        if str(job.get("name", "")).startswith(prefix)
-    }
-    if set(selected) != set(runners) or any(
-        job.get("status") != "completed" or job.get("conclusion") != "success"
-        for job in selected.values()
-    ):
-        raise GitHubControllerError(f"{stage} runner proof inventory is not exactly green")
-    return [
-        {
-            "runner": runner,
-            "controller_commit": controller_commit,
-            "run_id": run_id,
-            "run_attempt": str(run_attempt),
-            "job_id": str(positive_int(selected[runner].get("id"), field=f"{stage} job ID")),
-        }
-        for runner in runners
-    ]
 
 
 def advance_provider_transition(
