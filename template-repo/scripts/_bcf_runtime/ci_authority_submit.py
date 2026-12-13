@@ -27,9 +27,9 @@ from .ci_recovery_frontier import (
     reentry_context_frontier,
     submission_frontier,
 )
+from .ci_recovery_qualification import TrainObservationError, compile_train_observation
 from .github_protection import load_protection
 from .local_pr import (
-    BOUNDARY_CHAIN,
     CandidateIdentity,
     LocalPRContext,
     ProspectiveValidationError,
@@ -317,33 +317,10 @@ def qualify_recovery_candidate(
         remote=remote, python_executable=python_executable,
         repository=None, provider_api=None,
     )
-    boundaries = proof.get("boundaries") if type(proof) is dict else None
-    if (
-        type(proof) is not dict
-        or proof.get("status") != "prospectively_admissible_provider_proof_required"
-        or proof.get("subject") != identity.as_dict()
-        or proof.get("provider_authority_substituted") is not False
-        or type(boundaries) is not list
-        or any(type(item) is not dict for item in boundaries)
-        or tuple(item.get("id") for item in boundaries) != BOUNDARY_CHAIN
-        or any(
-            item.get("state") != "provider_required"
-            for item in boundaries if item.get("id") in {"certification", "merge"}
-        )
-        or proof.get("proof_bundle") != {
-            "status": "not_persisted", "authority": "local_non_authoritative"
-        }
-        or proof.get("ephemeral_state") != {
-            "scope": "exact_prospective_run", "state": "retired"
-        }
-    ):
-        raise ProspectiveValidationError("recovery qualification returned incomplete or authoritative evidence")
     try:
-        proof_digest = hashlib.sha256(
-            json.dumps(proof, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
-        ).hexdigest()
-    except (TypeError, ValueError) as exc:
-        raise ProspectiveValidationError("recovery qualification report is not finite JSON") from exc
+        train_observation = compile_train_observation(proof, identity=identity)
+    except TrainObservationError as exc:
+        raise ProspectiveValidationError(str(exc)) from exc
     after = recovery_capabilities.collect_optional_reentry_context(
         provider_api, repository=authority.repository, repo_root=root
     )
@@ -356,8 +333,8 @@ def qualify_recovery_candidate(
         "subject": identity.as_dict(),
         "context": observed.as_dict(),
         "frontier": reentry_context_frontier(observed),
-        "standard_train": proof,
-        "standard_train_sha256": proof_digest,
+        "standard_train": train_observation.as_dict(),
+        "standard_train_sha256": train_observation.sha256,
         "ordinary_submission_performed": False,
         "ordinary_proof_reuse_authorized": False,
     }

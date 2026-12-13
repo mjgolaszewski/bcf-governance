@@ -604,7 +604,7 @@
     },
     "scripts/_bcf_runtime/ci_authority_submit.py": {
       "operation": "copy",
-      "sha256": "3e3b7c0319bcab772d0ff3e14192e9e766c70c5440d2f7521cdb7eee3d7697b5"
+      "sha256": "e88b86aaadc71933f3b762388feef762d48936ee92ee075d393e50996fbb38b2"
     },
     "scripts/_bcf_runtime/ci_candidate_pr.py": {
       "operation": "copy",
@@ -945,6 +945,10 @@
     "scripts/_bcf_runtime/ci_recovery_frontier.py": {
       "operation": "copy",
       "sha256": "cac90536fe359a457bdc50011c2d31ecdf92e88e4f9bc3584947295fb524890f"
+    },
+    "scripts/_bcf_runtime/ci_recovery_qualification.py": {
+      "operation": "copy",
+      "sha256": "30ec91ed59bf89322968130d69d5ba2e8b558c1707811b5dda2923cb583e0c2f"
     },
     "scripts/_bcf_runtime/ci_reuse_attestation_verifier.py": {
       "operation": "copy",
