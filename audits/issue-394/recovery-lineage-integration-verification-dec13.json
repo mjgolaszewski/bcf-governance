@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "kind": "retained-source-lineage-integration",
+  "integration_commit": "c4efbc3c3692e36760dd50887481c9f87582e458",
+  "parents": [
+    "44c53829988af45a56bae0488343afc94cefdbac",
+    "ed825ff902a0660cff40141be54425bd559fb06e"
+  ],
+  "retained_development_commits": 14,
+  "base": "785dc15ef807e17347181e857784a48e55ed14db",
+  "checks": {
+    "affected_passed": 554,
+    "duration_seconds": 14.79,
+    "strict_mypy_owners": 33,
+    "lint": "PASS",
+    "structural": {
+      "context_files": 24,
+      "production_modules": 718
+    },
+    "declared_bandit": "PASS"
+  },
+  "source_sha256": {
+    "bcf_governance/cli.py": "5332a58bb66fad1ce94156d4fc8d322856eb5eb658af2ba7d4269d60c0999545",
+    "bcf_governance/tooling/check_governance_exposure.py": "306d0a49ef373bb077afe3fde7552ae0beafd584c4d9b5ac3141b8fcc383bc87",
+    "bcf_governance/tooling/ci_authority_submit.py": "3e3b7c0319bcab772d0ff3e14192e9e766c70c5440d2f7521cdb7eee3d7697b5",
+    "bcf_governance/tooling/ci_commands.py": "a41af1a6a2c97d05c397bb5c6a7a75eae465df31607673a7ee2a606871ae2463",
+    "bcf_governance/tooling/ci_controller_builder.py": "ee7d4049239fca29b56d92093708d180609878d5f740b2272203423e72acd7d8",
+    "bcf_governance/tooling/ci_github_bootstrap.py": "b5ecbe1c147284d91938f9f1a64fc5a8090d12268d3b32027e3044df414dfd1f",
+    "bcf_governance/tooling/ci_github_commands.py": "f6a49c907f687ec227dfeb2a1c119aabd46d7066c25e4a6e90999ab75782a64d",
+    "bcf_governance/tooling/ci_graph_controller_lifecycle.py": "6be14641bc187b9fdeeb00e4e7933294a7db199bf2bcc9bc2cbb93a8cec22969",
+    "bcf_governance/tooling/ci_recovery_frontier.py": "cac90536fe359a457bdc50011c2d31ecdf92e88e4f9bc3584947295fb524890f",
+    "bcf_governance/tooling/cleanup_ci_resources.py": "db4b962c4a7890a60de7910c34e403cb4064a672ea9dc8e4e119355d2b62e5a4",
+    "bcf_governance/tooling/cleanup_governance_pack.py": "c3d313231fe84819795229e00331d0b8de0fb2cf9b189d44a430db20dbdee4af",
+    "bcf_governance/tooling/controller_custody.py": "fa4ea11accf6e3611261c989ec9b28a62c964f0a08a77ee2686a0be61962b93b",
+    "bcf_governance/tooling/controller_transition_provider_custody.py": "2aaf0e3ae28fab6327325fced612bced896857585c5fd66ce725eeac52344d6f",
+    "bcf_governance/tooling/doctor_governance_pack.py": "b5a3d5116d18fcc50bd092e336e4d8df7483883dd485eaf33a3156e2712862a6",
+    "bcf_governance/tooling/evidence_storage_commands.py": "13a9cb377ee9ff5bd6aeff1bb79c4dfb66981df2c41cb90a5c2d942e9e89f8e6",
+    "bcf_governance/tooling/governance_evidence.py": "87d4cce6c8f0f21ad54dec889f77df37cc4c396a6b571fc8f252b9da8645aed7",
+    "bcf_governance/tooling/governance_install/cli.py": "a002a75e3c1be59e1587d9fc57b819873f64f91d05e46f3643de49307dd94bc0",
+    "bcf_governance/tooling/governance_truth_cli.py": "c423593005dba936b1466303980a5ba1236bad0ea73d5935b0aa3a3a5d8149e8",
+    "bcf_governance/tooling/governance_validation/runner.py": "61be121465969ed67c7199ae796ce1600a910e2b4adc0e303f32caee35b88dbc",
+    "bcf_governance/tooling/interpreter_environment.py": "5bace55b7ae259e470265104ed475a4f7e90965880edafbff186cd1ed04ba391",
+    "bcf_governance/tooling/migrate_contracts.py": "955693da0200a94ada03b8fcbf22edb8615821db472d54074994fd06c5be2f53",
+    "bcf_governance/tooling/migrate_governance_evidence.py": "00d5d09cb57efb6308a2e1c3433b0d674fdc9b76cd4561f416234f9d45553f4b",
+    "bcf_governance/tooling/nested_cli_runtime.py": "0aacbeb6b3df717fcc42a8e7487a55aceab84d79a9be0a868c3f069a4c9c02d6",
+    "bcf_governance/tooling/preflight.py": "759766f38712b072be99eaebad6b94575bb7c5d417de813ab25031bec0cc12fa",
+    "bcf_governance/tooling/profile_governance.py": "b81831d00f1ba1d4338a37e5393b336515b986aa769841e6a5ff4f5223c588fa",
+    "bcf_governance/tooling/publish_audit.py": "d3481202a74f393cb56aaedba69f27438f55053b5bcf8961b73c6d577ef9b0ab",
+    "bcf_governance/tooling/routine_controller_capabilities.py": "cd99cb45780dea23fcfc63c041151e9d4d50e790962bcac8ca86927e2cbe6dfa",
+    "bcf_governance/tooling/routine_controller_commands.py": "b98e4291ad382582c8d3dfeeb5d7259b2857041f281c135c5586f0401eb494fe",
+    "bcf_governance/tooling/routine_controller_prospective.py": "81e1a80098b8557b38cf6fc4d275da110cafa0cc710e8fcfe2e4724a4fffc80f",
+    "bcf_governance/tooling/routine_controller_provider.py": "79cbf03a32b12bb80f3116a21ebad6041326480e8577b857e21b4cb760fefff8",
+    "bcf_governance/tooling/scaffold_governance_artifacts.py": "47871782ec0d0a84da508051b255fa97d78031d252a0560b9fa16300ef8dd966",
+    "bcf_governance/tooling/semantic_ownership_scan.py": "262475308c6853d102df24bf3149f2655e82633a35cb442fed93df95e6f42500",
+    "bcf_governance/tooling/test_manifests.py": "4a49e66d9463d50e83d10b6c9385462ab2fed99cdf91432c876d7d0a9bdd5d10"
+  },
+  "conflict_resolution": [
+    {
+      "path": "CHANGELOG.md",
+      "decision": "retain both independent additions"
+    },
+    {
+      "path": "docs/MAINTAINING.md",
+      "decision": "retain both independent additions"
+    },
+    {
+      "path": "phases/phase-32-log.yml",
+      "decision": "retain both independent additions"
+    },
+    {
+      "path": "tests/test_ci_github_bootstrap.py",
+      "decision": "ours contains every theirs AST node unchanged, including original collision characterization; retains new layout cases"
+    },
+    {
+      "path": "governance/test-duration-observations.json",
+      "decision": "retain current committed generated input; canonical reconciler owns next projection; both parent blobs retained in original histories"
+    }
+  ],
+  "limits": [
+    "Source tests only; no new installed/adopter/provider or whole native CI qualification",
+    "Canonical reconciler owns generated outputs; source remains local/unpublished",
+    "Existing explicit valid-through behavior retained; automatic horizon/due normalization remains immediate open work",
+    "Original permanent workbench remains preserved; no source retirement before main integration and dependency verification",
+    "P32 active; all82 whole requirements open; fleet posture restoration still requires actual repository recovery"
+  ]
+}
