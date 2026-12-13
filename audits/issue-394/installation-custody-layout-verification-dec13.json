@@ -15,7 +15,9 @@
       "context_files": 24,
       "production_modules": 718
     },
-    "declared_bandit": "PASS"
+    "declared_bandit": "PASS",
+    "affected_passed": 147,
+    "affected_duration_seconds": 7.43
   },
   "red": "Seven failures from unsupported installation_layout keyword; not unsafe acceptance",
   "behavior": [
