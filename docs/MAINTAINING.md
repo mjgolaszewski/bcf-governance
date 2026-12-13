@@ -179,6 +179,15 @@ that baseline is already incorporated. Validation and replay checks still apply,
 and successor transitions must form one complete chain. Missing unconsumed links
 require governed recovery; expiration does not authorize a guessed predecessor.
 
+The low-level `ci-github bootstrap` command offers opt-in
+`--installation-layout custody-v1`. It derives a cache root from the complete
+immutable provider custody identity, allowing distinct artifacts for one source
+commit to coexist. The default remains `commit-v1`; both layouts retain exact
+provider authentication, installed-source checks and stale-metadata refusal.
+Existing roots are preserved. This option does not migrate compiled workflow or
+recovery-probe paths: those callers continue using their existing layout until a
+separate canonical routing change. It grants no normalization or certification.
+
 ## Change contract
 
 Every pull request:

@@ -710,7 +710,16 @@ def test_exact_custodies_coexist_without_replacing_legacy_install(cached_control
     first = install_controller(api, **arguments, installation_layout="custody-v1")
     first_root = Path(first["install_root"])
     assert first_root.parent == legacy.parent / "custody-v1"
-    assert len(first_root.name) == 64
+    expected_identity = {
+        "layout": "custody-v1", "repository": "owner/repo", "repository_id": "42",
+        "commit_sha": COMMIT, "tree_sha": TREE, "artifact_id": "200",
+        "artifact_name": arguments["artifact_name"], "artifact_digest": arguments["provider_digest"],
+        "artifact_run_id": "100", "artifact_run_attempt": "1",
+        "wheel_sha256": arguments["wheel_sha256"],
+    }
+    assert first_root.name == hashlib.sha256(
+        json.dumps(expected_identity, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
     assert first_root != legacy
     assert first["status"] == "installed"
     first_metadata = (first_root / "INSTALL-METADATA.json").read_bytes()
@@ -736,8 +745,10 @@ def test_namespaced_install_still_rejects_tampered_metadata(cached_controller):
     api, arguments, legacy, calls = cached_controller
     result = install_controller(api, **arguments, installation_layout="custody-v1")
     path = Path(result["install_root"]) / "INSTALL-METADATA.json"
-    value = json.loads(path.read_text()); value["artifact_digest"] = "sha256:" + "d" * 64
-    path.write_text(json.dumps(value)); calls.clear()
+    value = json.loads(path.read_text())
+    value["artifact_digest"] = "sha256:" + "d" * 64
+    path.write_text(json.dumps(value))
+    calls.clear()
     with pytest.raises(GitHubControllerError, match="stale custody"):
         install_controller(api, **arguments, installation_layout="custody-v1")
     assert calls == []
@@ -746,8 +757,36 @@ def test_namespaced_install_still_rejects_tampered_metadata(cached_controller):
 
 def test_custody_namespace_rejects_linked_parent(cached_controller, tmp_path):
     api, arguments, legacy, calls = cached_controller
-    outside = tmp_path / "outside"; outside.mkdir()
+    outside = tmp_path / "outside"
+    outside.mkdir()
     (legacy.parent / "custody-v1").symlink_to(outside, target_is_directory=True)
     with pytest.raises(GitHubControllerError, match="regular directory"):
         install_controller(api, **arguments, installation_layout="custody-v1")
     assert calls == [] and list(outside.iterdir()) == []
+
+
+@pytest.mark.parametrize("layout", [None, "custody-v1"])
+def test_bootstrap_cli_routes_installation_layout(monkeypatch, tmp_path, layout):
+    from bcf_governance.tooling import ci_github_commands as commands
+
+    api = object()
+    captured = []
+    monkeypatch.setattr(commands, "environment_api", lambda: api)
+    monkeypatch.setattr(commands, "_github_output_path", lambda: None)
+    monkeypatch.setattr(commands, "_github_output", lambda *args, **kwargs: None)
+
+    def install(selected_api, **kwargs):
+        assert selected_api is api
+        captured.append(kwargs)
+        return {"status": "installed", "install_root": str(tmp_path)}
+
+    monkeypatch.setattr(commands, "install_controller", install)
+    argv = ["--repository", "owner/repo", "--artifact-dir", str(tmp_path),
+            "--artifact-id", "200", "--artifact-name", "bundle", "--provider-digest", "digest",
+            "--producer-run-id", "100", "--producer-run-attempt", "1", "--repository-id", "42",
+            "--commit", COMMIT, "--tree", TREE, "--wheel-sha256", "digest",
+            "--python", sys.executable, "--tool-cache", str(tmp_path)]
+    if layout is not None:
+        argv += ["--installation-layout", layout]
+    commands._bootstrap(argv)
+    assert captured[0]["installation_layout"] == (layout or "commit-v1")

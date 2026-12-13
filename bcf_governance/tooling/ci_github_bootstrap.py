@@ -226,10 +226,20 @@ def verify_controller_subject_metadata(
     return metadata
 
 
-def _safe_root(root: Path, tool_cache: Path, commit_sha: str) -> Path:
+def _safe_root(
+    root: Path, tool_cache: Path, commit_sha: str, *, custody_key: str | None = None
+) -> Path:
     if tool_cache.is_symlink() or not tool_cache.is_dir():
         raise GitHubControllerError("runner tool cache must be a regular directory")
-    expected = tool_cache.resolve() / "bcf-governance" / commit_sha
+    base = tool_cache.resolve() / "bcf-governance"
+    expected = base / commit_sha
+    if custody_key is not None:
+        if not re.fullmatch(r"[a-f0-9]{64}", custody_key):
+            raise GitHubControllerError("controller custody namespace must be SHA-256")
+        for parent in (base, base / "custody-v1"):
+            if parent.is_symlink() or parent.exists() and not parent.is_dir():
+                raise GitHubControllerError("controller custody parent must be a regular directory")
+        expected = base / "custody-v1" / custody_key
     if root != expected or root == tool_cache.resolve():
         raise GitHubControllerError("controller install root escaped the tool cache")
     return expected
@@ -517,12 +527,15 @@ def install_controller(
     wheel_sha256: str,
     selected_python: Path,
     tool_cache: Path,
+    installation_layout: str = "commit-v1",
     observe_current_runtime: bool = False,
     observe_current_loaded_runtime: bool = False,
     loaded_runtime_selection: Path | None = None,
 ) -> dict[str, Any]:
     """Authenticate one exact controller artifact and install it without network access."""
 
+    if type(installation_layout) is not str or installation_layout not in {"commit-v1", "custody-v1"}:
+        raise GitHubControllerError("controller installation layout is unsupported")
     if type(observe_current_runtime) is not bool:
         raise GitHubControllerError("controller runtime observation request must be boolean")
     if type(observe_current_loaded_runtime) is not bool:
@@ -610,7 +623,27 @@ def install_controller(
         loaded_image = prepare_loaded_runtime_image(loaded_runtime_selection)
     python = _regular(selected_python.resolve(), "selected bootstrap Python")
     cache = tool_cache.resolve()
-    install_root = _safe_root(cache / "bcf-governance" / commit_sha, cache, commit_sha)
+    custody_key = None
+    selected_root = cache / "bcf-governance" / commit_sha
+    if installation_layout == "custody-v1":
+        identity = {
+            "layout": installation_layout,
+            "repository": repository,
+            "repository_id": expected_repository_id,
+            "commit_sha": commit_sha,
+            "tree_sha": tree_sha,
+            "artifact_id": str(positive_int(artifact_id, field="controller artifact ID")),
+            "artifact_name": artifact_name,
+            "artifact_digest": provider_digest,
+            "artifact_run_id": run_id,
+            "artifact_run_attempt": str(attempt),
+            "wheel_sha256": wheel_sha256,
+        }
+        custody_key = hashlib.sha256(
+            json.dumps(identity, sort_keys=True, separators=(",", ":")).encode()
+        ).hexdigest()
+        selected_root = cache / "bcf-governance" / "custody-v1" / custody_key
+    install_root = _safe_root(selected_root, cache, commit_sha, custody_key=custody_key)
     install_metadata = install_root / "INSTALL-METADATA.json"
     expected_install = {
         "artifact_id": str(artifact_id),

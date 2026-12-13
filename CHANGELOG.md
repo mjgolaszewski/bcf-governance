@@ -8,6 +8,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Added
 
+- Offer an opt-in exact-custody cache layout for low-level controller bootstrap, preserving legacy paths and stale-custody refusal. Compiled workflow and recovery-probe routing remain unchanged.
+
 - Route authenticated recovery candidates through the existing full local qualification train, retaining a non-certifying report and requiring protected root restoration review. The CLI exits with status 3 rather than reporting ordinary submission success.
 
 - Observe an exact protected recovery receipt and committed re-entry subject as a non-certifying context with a separate qualification frontier. This does not authorize a candidate, supply ordinary controller authority, or change normal submission.
