@@ -49,7 +49,11 @@
   "next_required_bindings": [
     "Derive horizon from approved full execution/queue/approval envelope at canonical admission",
     "Event-driven due scheduling and canonical normalization before earliest required expiry",
-    "Qualified protected recovery/new-base producer and consumer conformance"
+    "Qualified protected recovery/new-base producer and consumer conformance",
+    "Separate logical A/B equality from authenticated per-runner ordinary metadata readiness before normalization.",
+    "Explicit ordinary runner-stage producer/confirmation; provider-only equality cannot authorize cache replacement.",
+    "Bounded checkpoint reuse and emergency exit; repeated emergency attempts require concrete unavailable-controller capability.",
+    "Reconcile retained full workplan/schema with current issue after preserving and integrating retained2.5 source."
   ],
   "operator_authority": {
     "condition": "If original chain cannot be restored",
@@ -77,5 +81,24 @@
     "unsupported_new_boundary_failures": 19,
     "preparation_permission_failure_is_not_RED": true,
     "authority": false
+  },
+  "source_issue_observation": {
+    "number": 394,
+    "body_sha256": "a066fe98135ad400483ae24b0ecf10d745891124917e3c17f4441ef6c6470a67",
+    "full_retained_catalog_reconciled": false
+  },
+  "observed_recovery_component": {
+    "audit": "audits/issue-394/controller-recovery-closeout-dec13.json",
+    "root_commit": "57b1a852cfc886c67a542e72bfe40812f29e6276",
+    "ordinary_cache_materialized_on_both_slots": true,
+    "normal_posture_readback_pending": false,
+    "whole_requirement_closure": false,
+    "normal_posture_restored_at": "2026-12-14T03:00:06.594570+00:00"
+  },
+  "recovery_exit_contract": {
+    "minimum": "Trustworthy actual controller, authenticated current custody and restored protections, then recorded normal posture.",
+    "ordinary_changes_after_exit": "Use normal assurance gates; full chain certification and2.5 feature completion do not prolong emergency holds.",
+    "repeat_emergency": "Require a concrete unavailable-controller capability or material cause; reuse unchanged completed checkpoints.",
+    "physical_custody": "Same commit/tree/wheel is not exact INSTALL-METADATA equality; preserve stale-custody refusal and require real runner-stage observations."
   }
 }

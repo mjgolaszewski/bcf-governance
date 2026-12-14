@@ -22,6 +22,8 @@ All notable changes to BCF Governance are recorded here. This file follows
 
 ### Fixed
 
+- Document the verified controller recovery and ordinary cache transition, immediate continuity-prevention obligations, and exact evidence limits.
+
 - Admit exact string lists/tuples at every public CLI entrypoint before parser setup. Reject custom containers and string subclasses without invoking their hooks; retain owned argument snapshots and ordinary shell, help and tuple invocation. This is ingress validation, not runtime-model or body-effect qualification.
 
 - Reject ambiguous or nonfinite provider JSON, validate byte limits before allocation, and retire HTTP error bodies before retry or status translation. Failed cleanup blocks ordinary conflict continuation; existing valid responses and GET retry policy remain supported.
