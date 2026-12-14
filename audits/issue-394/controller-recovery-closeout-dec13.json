@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0",
+  "document": {
+    "kind": "bounded_recovery_closeout",
+    "status": "controller_recovered_normal_posture_restored_ordinary_qualification_pending",
+    "authority": false
+  },
+  "observed_root": {
+    "commit": "57b1a852cfc886c67a542e72bfe40812f29e6276",
+    "tree": "9a9fda4165849312cbeee45b29c8df2cdc4f9496"
+  },
+  "qualification_subjects": {
+    "A": {
+      "commit": "a02482023b43f5e0bcf8305c9a987522bace3d24",
+      "tree": "b4557e846368113f8554dd4d783b0423112a1b3d",
+      "complete_mandatory_local_native_train": "PASS",
+      "standard_train_sha256": "8a622e75965a94fb7a6440c40b68640973ea33286e4ff3a16b26df8c9fe4c611",
+      "fresh_installed_cases": 1843,
+      "installed_failures_errors_skips": 0,
+      "sdk_wheel_sha256": "c6bcaab694a764e8741a4e84eb1e42cbaffeea1f95ced3b761b7f16278f144e9",
+      "sdk_junit_sha256": "9e7a7de68b10f897702c8ee4981f5e8f44aad9a91f4ffe5c654b64512cd133ad",
+      "provider_wheel_sha256": "de0a09c4869e73d32e9a85a6ce004272f759b3560f50622341fa0015079b8bb4",
+      "qualified_package_payload_files_equal": 892,
+      "whole_wheel_identities_relabelled": false
+    },
+    "C": {
+      "canonical_definition_commit": "78c4dac438e992bea4145cd3ac385bbd793ac827",
+      "canonical_authority_commit": "57b1a852cfc886c67a542e72bfe40812f29e6276",
+      "canonical_rounds": 4,
+      "fresh_zip_bound_inputs_verified": true,
+      "affected_controls": 86,
+      "affected_failure_error_skip": 0,
+      "junit_sha256": "6429c451fe888ceeb5d39261b1586984e70b8db7daaf4c252b7f8a9235033ab4",
+      "complete_C_native_train_claimed": false
+    }
+  },
+  "provider": {
+    "ordinary_A_build": 49122815805,
+    "ordinary_A_artifact": 16679627693,
+    "recovery_operation": "1e557e5bd43548bc849402440d195458",
+    "recovery_build": 49123063242,
+    "recovery_build_artifact": 16683590293,
+    "recovery_install": 49133053869,
+    "recovery_probe_receipt": 49136639168,
+    "receipt_artifact": 16686179224,
+    "receipt_zip_sha256": "dc0cbcddaa0e3aefc935cb64342e083e01a3d776ddaaaf112083daba9e1d0229",
+    "actual_human_environment_reviews": true,
+    "human_reviewer_id": 202175348
+  },
+  "ordinary_physical_custody": {
+    "runner_ids": [
+      24,
+      25
+    ],
+    "actual_metadata_sha256_both": "b5836cf5f6f2557b3ff1821894522cbaebbae6bf0071d8c8d1aada535e6ebb52",
+    "source_and_cli_verified_by_existing_owner": true,
+    "B_preserved_evidence_only": true,
+    "B_relocated_environment_executed": false,
+    "same_runner_volume_and_state_identities": true,
+    "physical_remote_fence_released_at": "2026-12-13T18:27:00.282172+00:00",
+    "normal_consumer_certification": false
+  },
+  "root_admission": {
+    "new_base_human_authority": true,
+    "old_expired_chain_reconstructed": false,
+    "original_ruleset": 21862678,
+    "original_protections_restored": true,
+    "temporary_bypass_removed": true,
+    "strict_required_context": "bcf/pr-certification",
+    "required_integration_id": 15368,
+    "force_push": false,
+    "synthetic_status_or_certificate": false,
+    "C_terminal_at": "2026-12-13T18:38:26.357877+00:00",
+    "physical_local_fence_released": true
+  },
+  "preserved_non_success": [
+    "Old9b complete manifest4738PASS/2ordinary fixtureFAIL; fixed54controls and fresh A qualification are separate subjects.",
+    "Initial A native attempt exceeded4GiB aggregate envelope; no native PASS transferred;6GiB continuation completed.",
+    "Canonical C owner completed but outer supervisor returned126 for live descendants; native cleanup completed. Separate binding/control followup returned0.",
+    "Final C keeper initially refused before stage/provider mutation because an operator-generated disk-floor literal was wrong; corrected within unused admission; actual transaction0.",
+    "Ordinary C job151188572678 failed before consumer install: current main must identify exactly one merged pull request. Genuine ordinary D submission remains required; no retry/bypass/emergency hold."
+  ],
+  "normal_posture": {
+    "seven_unrelated_runners_restored": true,
+    "BCF_24_25_restore_fresh_GO_issued": true,
+    "actual_BCF_online_restoration_observed": true,
+    "final_posture_record_pending": false,
+    "no_D_or_full_chain_or_2_5_feature_hold_is_authorized": true,
+    "restoration_terminal": "2026-12-14T03:00:06.594570+00:00",
+    "remote_fence": {
+      "device": 47,
+      "inode": 884969
+    },
+    "physical_free_lock_probe": "PASS",
+    "restart_policy": "unless-stopped",
+    "same_original_container_identities_preserved": true,
+    "normal_posture_bus_cursor": 56204
+  },
+  "immediate_requirements": {
+    "ids": [
+      "I31",
+      "AC27",
+      "AC28",
+      "AC30"
+    ],
+    "latest_issue_body_sha256": "a066fe98135ad400483ae24b0ecf10d745891124917e3c17f4441ef6c6470a67",
+    "maintained_owner": "audits/issue-394/controller-continuity-contract-dec12.yml",
+    "remaining": [
+      "Approved complete operation horizon including queue/human review/normalization before prospective fanout.",
+      "Separate logical A/B equality from authenticated per-runner ordinary metadata readiness before normalization.",
+      "Explicit ordinary runner-stage producer/confirmation; provider-only equality cannot authorize cache replacement.",
+      "Bounded checkpoint reuse and emergency exit; repeated emergency attempts require concrete unavailable-controller capability.",
+      "Reconcile retained full workplan/schema with current issue after preserving and integrating retained2.5 source."
+    ]
+  },
+  "scope_limits": {
+    "new_D_qualification_executed": false,
+    "ordinary_provider_certification": false,
+    "phase_advanced": false,
+    "whole_requirements_closed": 0,
+    "whole_requirements_total": 82,
+    "P33_P35_activated": false,
+    "runtime_native_model_or_frame_approval": false,
+    "release_custody": false
+  },
+  "retained_raw": [
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/A-native-pipeline-terminal.json.gz",
+      "sha256": "60cccd03888bf19d8f4f7991da33ac1f98f3c23111193a6f19b2ba0bf4d4ac61",
+      "source_sha256": "97077a1df8572eef1a21006d09e8b629a67b92a747f3ad27024c3213925db2e8",
+      "source_bytes": 2092
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/A-root-terminal.json.gz",
+      "sha256": "227b39d9f67e18e10ddf5bd25a4a273674e07a2739f84ebeed38650a81881096",
+      "source_sha256": "4f207a23efef1e142115194abed84b0054646f5a9115f09a6300aef13fcf1af6",
+      "source_bytes": 331
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/B-authentication.json.gz",
+      "sha256": "ab8392416f67840ce5867ce1f5e716aede758fbe03d8af9c265ad75a3feb3125",
+      "source_sha256": "0dd718bcc1ed728e5dc1995ec44879c6892a6ec24765169db914aeb090727fc9",
+      "source_bytes": 5478
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/B-protected-receipt.json.gz",
+      "sha256": "e2f937ab5d7ca45a9d84d8c162a763aa8ade74e395ade2a22e224b1fe9c388d9",
+      "source_sha256": "719207c7958a26838eae5d53f8a9f23d304d0b8acd71f0441872bb2c1f4c49fd",
+      "source_bytes": 5306
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-canonical-reconciliation.json.gz",
+      "sha256": "b552f6d784d075a892815d5acc153265a2dee200a1498fd6e253a086aeeb0b84",
+      "source_sha256": "20acf7ccf8ea23920c4fab3a9ba683770d1fed8bbbb201a9c23a73239b78a009",
+      "source_bytes": 206
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-canonical-outer-result.json.gz",
+      "sha256": "03cd02a241801aede2ec26c923a6d03c3dd5f07666765c8557c40ce3f238e052",
+      "source_sha256": "41021548e5b753869f3dc4b9a8f95c33f917557d9ab42bd112a50cc37d7f11bb",
+      "source_bytes": 39
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-canonical-outer.stderr.gz",
+      "sha256": "2b33085d072bb78a47115ae52a3d79f86412c2c0e83b396a7c2f71de560530f0",
+      "source_sha256": "75ff65754060402a4af4c3a638217585e1a25d1db8ac975e37e9858925647243",
+      "source_bytes": 67
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-input-binding.json.gz",
+      "sha256": "821ae7cdabbce4780f88a0bfbac870363b6925746981985822ea47314b8dc948",
+      "source_sha256": "e058cd8e1daf1634d076ebc4491a5d6e547cac4eac89e2abdef70d83b79f6a12",
+      "source_bytes": 2653
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-affected-controls.json.gz",
+      "sha256": "e0ff1e856be58073822ac2d4d24d503e4c16f3e0ce892a0b66f8a367ccd3d072",
+      "source_sha256": "c8291c936a03244aae97b0d4e795eab714292374fadabfb9e973121d3b9b6416",
+      "source_bytes": 840
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-affected-controls.xml.gz",
+      "sha256": "2363f5173b64fb890783d1c83177520fb8179a4c0c9910637dd32acc8c53ef7a",
+      "source_sha256": "6429c451fe888ceeb5d39261b1586984e70b8db7daaf4c252b7f8a9235033ab4",
+      "source_bytes": 13285
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/ordinary-A-actual-cache-readout.json.gz",
+      "sha256": "242a1dfd7038cc69fbbc96e5fa4b6d553635f69d3b08e142d3ea1325eb13f120",
+      "source_sha256": "42d2332c0da8ef1b321c7ac219dba8258f7c5d0facf7e8237707ae46ba9a9ebd",
+      "source_bytes": 9518
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-root-terminal.json.gz",
+      "sha256": "12bd4650355c97c7b8508899130618ca52a488577fab5a9399b6cdca2a404e99",
+      "source_sha256": "f2b7d5fe1df2ce75f679d59a117c97583ac2d7fe52d26327200f67a267949bd5",
+      "source_bytes": 452
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-original-protections-restored.json.gz",
+      "sha256": "ae79ae10c34cbe4acf02802ed62ed858fb85f05d8a2e43c8aa2cd0ba2edb2f4e",
+      "source_sha256": "c3a62610e83cd300829c1a3c36d67e6c41c837899cddec285412c0bbf9121d6b",
+      "source_bytes": 1168
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/C-root-keeper-terminal.json.gz",
+      "sha256": "4878f8b628efb846b0d0f924d13234f4d8629c9daacf1b6d95f9e6ca33a2a5a8",
+      "source_sha256": "49165bcee9dca9fc14b554867f6518c85de2776b7b3a0d4a9426c4f864858e8c",
+      "source_bytes": 272
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/normal-posture-restoration-Dec14.json.gz",
+      "sha256": "d1e8230d0e3dbb3ccb1ad813dc535211787b8cef15cbc61932c40575c1e37695",
+      "source_sha256": "1e9b54dcf2753d60241cc154db0d63e95add2b3c611d0d054866995c110c6a50",
+      "source_bytes": 4886
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/ordinary-C-job-Dec14.json.gz",
+      "sha256": "1958333d4ca6c300b6fd2e615da4cba95485a67c5f1f2ee2920327c7b3984709",
+      "source_sha256": "c09c12f42a6a4e09fbef6b50d09573ad2ded0e9575051299806d14e5c440defe",
+      "source_bytes": 3307
+    },
+    {
+      "path": "audits/issue-394/controller-recovery-closeout-dec13-raw/ordinary-C-job-Dec14.log.gz",
+      "sha256": "5f2a5c85e659627714429ac793e1c49307f777305d65870030fe32887531aba7",
+      "source_sha256": "cb9edb4cdbfe0cce37518dac661c906bdf3a82798b9235f9c27ece1b86ca8544",
+      "source_bytes": 7799
+    }
+  ],
+  "recorded_at": "2026-12-14T03:23:30.929958+00:00",
+  "ordinary_C_followup": {
+    "run": 49148070254,
+    "job": 151188572678,
+    "runner": 24,
+    "conclusion": "failure",
+    "boundary": "Authenticate and preserve prior merged-PR evidence",
+    "reason": "current main must identify exactly one merged pull request",
+    "normal_A_consumer_install_qualification": false,
+    "emergency_runner_hold_reopened": false
+  }
+}
