@@ -33,7 +33,7 @@ documents:
   canonical_topic_owner: CHANGELOG.md
   topic_role: historical
   before_sha256: 93f2d2655127b963ea28f205ec3c1e92d4a055eababc18ffaf3a113fcb0fe882
-  after_sha256: 4d5cf1d3884ca3e89c9cbffa18cccc4856d1f7c4b046e202aeb834f13dac7a04
+  after_sha256: 829333c3a55c77e7f356c20fbd15550346abb9a58d6d17b91fc84689b237f183
   findings:
   - collapsed the unpublished 2.0 candidate and 2.1 repair chronology into the released 2.1 product contract
   disposition: historical
